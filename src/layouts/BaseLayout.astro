@@ -24,7 +24,7 @@ const {
 const siteBase = (Astro.site?.toString() || "https://kartesyo.com").replace(/\/$/, "");
 const normalizedPath = canonicalPath.endsWith("/") ? canonicalPath : `${canonicalPath}/`;
 const canonicalUrl = `${siteBase}${normalizedPath === "//" ? "/" : normalizedPath}`;
-const gaId = import.meta.env.PUBLIC_GA_ID || "";
+const gaId = import.meta.env.PUBLIC_GA_ID || "G-7BYYVMM606";
 
 const defaultJsonLd = {
   "@context": "https://schema.org",
