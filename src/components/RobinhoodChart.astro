@@ -1,0 +1,740 @@
+---
+/**
+ * Robinhood-style thin-line SVG chart with Pen Load + Elastic Morph & ELI5:
+ * - Zero-JS initial render (instant LCP, zero CLS, full SEO SVG in HTML)
+ * - Pen-draw trace on initial load (CSS pathLength="1") + subtle live beacon
+ * - Silky 60fps Elastic Morph + RGB color crossfade + rolling delta ticker on timeframe changes
+ * - Touch + mouse scrubbing crosshair inspecting exact underlying data points
+ */
+import type { TimePoint } from "../lib/data";
+
+export interface Eli5Content {
+  summary: string;
+  whenUp: string;
+  whenDown: string;
+}
+
+interface Props {
+  id: string;
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  points: TimePoint[];
+  unit?: "index" | "percent" | "rate" | "currency" | "count";
+  unitLabel?: string;
+  invertSentiment?: boolean;
+  defaultRange?: "6M" | "1Y" | "3Y" | "5Y" | "ALL";
+  eli5?: Eli5Content;
+}
+
+const {
+  id,
+  eyebrow,
+  title,
+  subtitle,
+  points,
+  unit = "index",
+  unitLabel = "",
+  invertSentiment = true,
+  defaultRange = "1Y",
+  eli5,
+} = Astro.props;
+
+const clean = (points || [])
+  .filter((p) => p && typeof p.value === "number" && !Number.isNaN(p.value))
+  .map((p) => ({ date: p.date, label: p.label, value: p.value }));
+
+const nowTs = clean.length ? Date.parse(clean[clean.length - 1].date) : Date.now();
+const firstTs = clean.length ? Date.parse(clean[0].date) : nowTs;
+const spanDays = Math.max(0, (nowTs - firstTs) / 86_400_000);
+
+type RangeKey = "6M" | "1Y" | "3Y" | "5Y" | "ALL";
+const rangeDefs: { key: RangeKey; label: string; days: number }[] = [
+  { key: "6M", label: "Past 6 months", days: 190 },
+  { key: "1Y", label: "Past year", days: 375 },
+  { key: "3Y", label: "Past 3 years", days: 1110 },
+  { key: "5Y", label: "Past 5 years", days: 1840 },
+  { key: "ALL", label: "All tracked", days: 999999 },
+];
+
+const availableRanges = rangeDefs.filter((r) => {
+  if (r.key === "ALL") return true;
+  if (spanDays < r.days * 0.55) return false;
+  const cutoff = nowTs - r.days * 86_400_000;
+  return clean.filter((p) => Date.parse(p.date) >= cutoff).length >= 2;
+});
+
+const initialRangeKey: RangeKey = availableRanges.some((r) => r.key === defaultRange)
+  ? defaultRange
+  : availableRanges[availableRanges.length - 1]?.key ?? "ALL";
+
+function sliceByRange(all: typeof clean, key: RangeKey) {
+  if (key === "ALL" || all.length <= 2) return all;
+  const def = rangeDefs.find((r) => r.key === key);
+  if (!def) return all;
+  const cutoff = nowTs - def.days * 86_400_000;
+  const sliced = all.filter((p) => Date.parse(p.date) >= cutoff);
+  return sliced.length >= 2 ? sliced : all;
+}
+
+const initialSlice = sliceByRange(clean, initialRangeKey);
+const initialFirst = initialSlice[0] ?? { date: "", label: "", value: 0 };
+const initialLast = initialSlice[initialSlice.length - 1] ?? initialFirst;
+
+function formatVal(v: number): string {
+  if (unit === "currency") {
+    if (Math.abs(v) >= 1_000_000) return `$${(v / 1_000_000).toFixed(2)}M`;
+    if (Math.abs(v) >= 1_000) return `$${Math.round(v).toLocaleString("en-US")}`;
+    return `$${v.toFixed(0)}`;
+  }
+  if (unit === "rate") return `${v.toFixed(2)}%`;
+  if (unit === "percent") return `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
+  if (unit === "count") {
+    const rounded = Math.round(v);
+    const lbl = unitLabel
+      ? rounded === 1 && unitLabel.endsWith("s")
+        ? unitLabel.slice(0, -1)
+        : unitLabel
+      : "";
+    return `${rounded.toLocaleString("en-US")}${lbl ? " " + lbl : ""}`;
+  }
+  return `${v.toFixed(1)}${unitLabel ? " " + unitLabel : ""}`;
+}
+
+const initDiff = initialLast.value - initialFirst.value;
+const initPct = initialFirst.value !== 0 ? (initDiff / Math.abs(initialFirst.value)) * 100 : 0;
+const isBad = invertSentiment ? initDiff > 0 : initDiff < 0;
+const isGood = invertSentiment ? initDiff < 0 : initDiff > 0;
+const strokeColor = isBad ? "#FF5000" : isGood ? "#00C805" : "var(--color-ink)";
+const textClass = isBad ? "text-rh-red-text" : isGood ? "text-rh-green-text" : "text-ink-muted";
+const arrow = initDiff > 0 ? "▲" : initDiff < 0 ? "▼" : "•";
+const rangeLabel = rangeDefs.find((r) => r.key === initialRangeKey)?.label ?? "All tracked";
+
+const W = 880;
+const H = 210;
+const PAD_X = 6;
+const PAD_Y = 16;
+
+let lineD = "";
+let areaD = "";
+let baselineY = H / 2;
+let lastX = W - PAD_X;
+let lastY = H / 2;
+
+if (initialSlice.length >= 2) {
+  const vals = initialSlice.map((p) => p.value);
+  const minV = Math.min(...vals);
+  const maxV = Math.max(...vals);
+  const spanV = maxV - minV || 1;
+  const coords = initialSlice.map((p, i) => {
+    const x = PAD_X + (i / (initialSlice.length - 1)) * (W - PAD_X * 2);
+    const y = H - PAD_Y - ((p.value - minV) / spanV) * (H - PAD_Y * 2);
+    return { x, y };
+  });
+  lineD = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+  areaD = `${lineD} L${coords[coords.length - 1].x.toFixed(1)},${H} L${coords[0].x.toFixed(1)},${H} Z`;
+  baselineY = coords[0].y;
+  lastX = coords[coords.length - 1].x;
+  lastY = coords[coords.length - 1].y;
+}
+
+const initDeltaStr =
+  unit === "rate"
+    ? `${initDiff > 0 ? "+" : ""}${initDiff.toFixed(2)} pts`
+    : unit === "percent"
+      ? `${initDiff > 0 ? "+" : ""}${initDiff.toFixed(1)} pts`
+      : unit === "currency"
+        ? `${initDiff > 0 ? "+" : "-"}${formatVal(Math.abs(initDiff))}`
+        : unit === "count"
+          ? `${initDiff > 0 ? "+" : ""}${Math.round(initDiff).toLocaleString("en-US")}`
+          : `${initDiff > 0 ? "+" : ""}${initDiff.toFixed(1)}`;
+
+const initPctStr =
+  unit !== "percent" && initialFirst.value !== 0
+    ? `(${initPct > 0 ? "+" : ""}${initPct.toFixed(2)}%)`
+    : "";
+
+const upDotColor = invertSentiment ? "#FF5000" : "#00C805";
+const downDotColor = invertSentiment ? "#00C805" : "#FF5000";
+
+const chartPayload = JSON.stringify({
+  points: clean,
+  unit,
+  unitLabel,
+  invertSentiment,
+  defaultRange: initialRangeKey,
+});
+---
+
+<section
+  class="rh-chart rounded-2xl border border-line bg-surface p-4 sm:p-6 shadow-[0_1px_2px_rgba(11,15,23,0.03)]"
+  data-rh-chart={id}
+>
+  <div class="flex items-start justify-between gap-2.5">
+    <div class="min-w-0">
+      {eyebrow && (
+        <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-muted mb-1">
+          {eyebrow}
+        </p>
+      )}
+      <h2 class="text-base sm:text-lg font-bold tracking-tight text-ink leading-snug">
+        {title}
+      </h2>
+      {subtitle && (
+        <p class="text-xs text-ink-muted mt-0.5">{subtitle}</p>
+      )}
+    </div>
+
+    <div class="shrink-0 flex items-center gap-1.5">
+      {eli5 && (
+        <button
+          type="button"
+          data-rh-eli5-btn
+          aria-expanded="false"
+          aria-controls={`eli5-${id}`}
+          class="inline-flex items-center gap-1 rounded-full border border-line bg-surface-subtle hover:border-ink/40 hover:bg-surface px-2.5 py-1 text-[11px] font-bold text-ink transition-colors cursor-pointer"
+          title="Explain this index like I'm 5"
+        >
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>ELI5</span>
+        </button>
+      )}
+      <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-subtle px-2.5 py-1 text-[11px] font-medium text-ink-muted">
+        <span class="h-1.5 w-1.5 rounded-full" style={`background:${strokeColor}`} data-rh-dot-badge></span>
+        Live
+      </span>
+    </div>
+  </div>
+
+  <!-- Expandable ELI5 Drawer -->
+  {eli5 && (
+    <div
+      id={`eli5-${id}`}
+      data-rh-eli5-panel
+      class="hidden mt-3 rounded-xl border border-line bg-surface-subtle p-3.5 text-xs leading-relaxed"
+    >
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <span class="font-bold uppercase tracking-wider text-[10px] text-ink">
+          Explain Like I'm 5 · Plain-English Guide
+        </span>
+        <button
+          type="button"
+          data-rh-eli5-close
+          class="text-[11px] font-semibold text-ink-muted hover:text-ink cursor-pointer"
+        >
+          Hide ✕
+        </button>
+      </div>
+      <p class="text-ink mb-3">{eli5.summary}</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="rounded-lg border border-line bg-surface p-2.5">
+          <div class="flex items-center gap-1.5 font-bold text-ink mb-1">
+            <span class="h-2 w-2 rounded-full shrink-0" style={`background:${upDotColor}`}></span>
+            <span>When it goes UP ▲</span>
+          </div>
+          <p class="text-ink-muted leading-snug">{eli5.whenUp}</p>
+        </div>
+        <div class="rounded-lg border border-line bg-surface p-2.5">
+          <div class="flex items-center gap-1.5 font-bold text-ink mb-1">
+            <span class="h-2 w-2 rounded-full shrink-0" style={`background:${downDotColor}`}></span>
+            <span>When it goes DOWN ▼</span>
+          </div>
+          <p class="text-ink-muted leading-snug">{eli5.whenDown}</p>
+        </div>
+      </div>
+    </div>
+  )}
+
+  <!-- Headline Value + Dynamic Robinhood Delta -->
+  <div class="mt-3 sm:mt-4">
+    <div class="text-3xl sm:text-4xl font-bold tracking-tight text-ink tabular leading-none" data-rh-value>
+      {formatVal(initialLast.value)}
+    </div>
+    <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm font-semibold tabular">
+      <span class={textClass} data-rh-delta>
+        {arrow} {initDeltaStr} {initPctStr}
+      </span>
+      <span class="font-normal text-ink-muted text-xs sm:text-sm" data-rh-period>
+        {rangeLabel}
+      </span>
+    </div>
+  </div>
+
+  <!-- Thin-line Robinhood SVG Canvas (Pen Draw on initial load + Live Beacon) -->
+  <div class="relative mt-4 -mx-1 sm:mx-0 select-none">
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      class="w-full h-[185px] sm:h-[215px] touch-pan-y cursor-crosshair overflow-visible"
+      role="img"
+      aria-label={`${title} trend chart`}
+      data-rh-svg
+    >
+      <defs>
+        <linearGradient id={`grad-${id}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color={strokeColor} stop-opacity="0.14" data-rh-grad-stop />
+          <stop offset="100%" stop-color={strokeColor} stop-opacity="0.0" data-rh-grad-end />
+        </linearGradient>
+      </defs>
+
+      <line
+        x1={PAD_X}
+        y1={baselineY.toFixed(1)}
+        x2={W - PAD_X}
+        y2={baselineY.toFixed(1)}
+        stroke="var(--color-line)"
+        stroke-width="1"
+        stroke-dasharray="3 4"
+        data-rh-baseline
+      />
+
+      <path d={areaD} fill={`url(#grad-${id})`} class="rh-pen-area" data-rh-area />
+
+      <path
+        d={lineD}
+        fill="none"
+        stroke={strokeColor}
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        vector-effect="non-scaling-stroke"
+        pathLength="1"
+        class="rh-pen-line"
+        data-rh-line
+      />
+
+      <!-- Subtle live beacon ring -->
+      <circle
+        cx={lastX.toFixed(1)}
+        cy={lastY.toFixed(1)}
+        r="3.5"
+        fill="none"
+        stroke={strokeColor}
+        stroke-width="1.4"
+        class="rh-beacon"
+        data-rh-beacon
+      />
+
+      <!-- Terminal dot -->
+      <circle
+        cx={lastX.toFixed(1)}
+        cy={lastY.toFixed(1)}
+        r="3.5"
+        fill={strokeColor}
+        data-rh-end-dot
+      />
+
+      <!-- Interactive scrub crosshair -->
+      <g class="opacity-0 transition-opacity duration-75" data-rh-scrub>
+        <line
+          x1="0"
+          y1={PAD_Y - 6}
+          x2="0"
+          y2={H - 4}
+          stroke="#94A3B8"
+          stroke-width="1"
+          data-rh-crosshair
+        />
+        <circle
+          cx="0"
+          cy="0"
+          r="5"
+          fill="var(--color-surface)"
+          stroke={strokeColor}
+          stroke-width="2"
+          data-rh-scrub-dot
+        />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Timeframe Selector Tabs (Authentic Robinhood underline bar) -->
+  <div class="mt-3 pt-2 border-t border-line flex items-center justify-between gap-2">
+    <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto py-0.5" role="tablist" aria-label="Chart timeframe">
+      {availableRanges.map((r) => {
+        const active = r.key === initialRangeKey;
+        return (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={active ? "true" : "false"}
+            data-rh-range={r.key}
+            style={active ? `border-color:${strokeColor};color:${isBad ? "var(--color-rh-red-text)" : isGood ? "var(--color-rh-green-text)" : "var(--color-ink)"}` : undefined}
+            class:list={[
+              "px-2.5 py-1.5 text-xs font-bold tracking-wide border-b-2 transition-colors cursor-pointer whitespace-nowrap",
+              active ? "" : "border-transparent text-ink-muted hover:text-ink",
+            ]}
+          >
+            {r.key}
+          </button>
+        );
+      })}
+    </div>
+    <span class="hidden sm:inline text-[11px] text-ink-muted">
+      Drag or hover line to inspect
+    </span>
+  </div>
+
+  <script type="application/json" data-rh-payload set:html={chartPayload}></script>
+</section>
+
+<script>
+  if (!(window as any).__kartesyoRhInit) {
+    (window as any).__kartesyoRhInit = true;
+
+    const RANGE_META: Record<string, { label: string; days: number }> = {
+      "6M": { label: "Past 6 months", days: 190 },
+      "1Y": { label: "Past year", days: 375 },
+      "3Y": { label: "Past 3 years", days: 1110 },
+      "5Y": { label: "Past 5 years", days: 1840 },
+      "ALL": { label: "All tracked", days: 999999 },
+    };
+
+    const W = 880;
+    const H = 210;
+    const PAD_X = 6;
+    const PAD_Y = 16;
+    const MORPH_SAMPLES = 56;
+    const RGB_GREEN: [number, number, number] = [0, 200, 5];
+    const RGB_CORAL: [number, number, number] = [255, 80, 0];
+    const RGB_NEUTRAL: [number, number, number] = [100, 116, 139];
+    const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const initChart = (root: Element) => {
+      // Wire ELI5 drawer toggle
+      const eli5Btn = root.querySelector<HTMLButtonElement>("[data-rh-eli5-btn]");
+      const eli5Close = root.querySelector<HTMLButtonElement>("[data-rh-eli5-close]");
+      const eli5Panel = root.querySelector<HTMLElement>("[data-rh-eli5-panel]");
+      const setEli5Open = (open: boolean) => {
+        if (!eli5Panel || !eli5Btn) return;
+        eli5Panel.classList.toggle("hidden", !open);
+        eli5Btn.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+      eli5Btn?.addEventListener("click", () => {
+        setEli5Open(eli5Btn.getAttribute("aria-expanded") !== "true");
+      });
+      eli5Close?.addEventListener("click", () => setEli5Open(false));
+
+      const payloadEl = root.querySelector("script[data-rh-payload]");
+      if (!payloadEl?.textContent) return;
+      const cfg = JSON.parse(payloadEl.textContent) as {
+        points: { date: string; label: string; value: number }[];
+        unit: "index" | "percent" | "rate" | "currency" | "count";
+        unitLabel: string;
+        invertSentiment: boolean;
+        defaultRange: string;
+      };
+
+      const allPoints = cfg.points || [];
+      if (allPoints.length < 2) return;
+
+      const svg = root.querySelector("[data-rh-svg]") as SVGSVGElement | null;
+      const lineEl = root.querySelector("[data-rh-line]") as SVGPathElement | null;
+      const areaEl = root.querySelector("[data-rh-area]") as SVGPathElement | null;
+      const baseEl = root.querySelector("[data-rh-baseline]") as SVGLineElement | null;
+      const endDotEl = root.querySelector("[data-rh-end-dot]") as SVGCircleElement | null;
+      const beaconEl = root.querySelector("[data-rh-beacon]") as SVGCircleElement | null;
+      const gradStop = root.querySelector("[data-rh-grad-stop]") as SVGStopElement | null;
+      const gradEnd = root.querySelector("[data-rh-grad-end]") as SVGStopElement | null;
+      const dotBadge = root.querySelector("[data-rh-dot-badge]") as HTMLElement | null;
+      const valEl = root.querySelector("[data-rh-value]") as HTMLElement | null;
+      const deltaEl = root.querySelector("[data-rh-delta]") as HTMLElement | null;
+      const periodEl = root.querySelector("[data-rh-period]") as HTMLElement | null;
+      const scrubGroup = root.querySelector("[data-rh-scrub]") as SVGGElement | null;
+      const crosshair = root.querySelector("[data-rh-crosshair]") as SVGLineElement | null;
+      const scrubDot = root.querySelector("[data-rh-scrub-dot]") as SVGCircleElement | null;
+      const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-rh-range]"));
+
+      const nowTs = Date.parse(allPoints[allPoints.length - 1].date);
+
+      const fmtVal = (v: number) => {
+        if (cfg.unit === "currency") {
+          if (Math.abs(v) >= 1_000_000) return `$${(v / 1_000_000).toFixed(2)}M`;
+          if (Math.abs(v) >= 1_000) return `$${Math.round(v).toLocaleString("en-US")}`;
+          return `$${v.toFixed(0)}`;
+        }
+        if (cfg.unit === "rate") return `${v.toFixed(2)}%`;
+        if (cfg.unit === "percent") return `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
+        if (cfg.unit === "count") {
+          const rounded = Math.round(v);
+          const lbl = cfg.unitLabel
+            ? rounded === 1 && cfg.unitLabel.endsWith("s")
+              ? cfg.unitLabel.slice(0, -1)
+              : cfg.unitLabel
+            : "";
+          return `${rounded.toLocaleString("en-US")}${lbl ? " " + lbl : ""}`;
+        }
+        return `${v.toFixed(1)}${cfg.unitLabel ? " " + cfg.unitLabel : ""}`;
+      };
+
+      const fmtDelta = (diff: number) => {
+        if (cfg.unit === "rate") return `${diff > 0 ? "+" : ""}${diff.toFixed(2)} pts`;
+        if (cfg.unit === "percent") return `${diff > 0 ? "+" : ""}${diff.toFixed(1)} pts`;
+        if (cfg.unit === "currency") return `${diff > 0 ? "+" : "-"}${fmtVal(Math.abs(diff))}`;
+        if (cfg.unit === "count") return `${diff > 0 ? "+" : ""}${Math.round(diff).toLocaleString("en-US")}`;
+        return `${diff > 0 ? "+" : ""}${diff.toFixed(1)}`;
+      };
+
+      const getColor = (diff: number) => {
+        const bad = cfg.invertSentiment ? diff > 0 : diff < 0;
+        const good = cfg.invertSentiment ? diff < 0 : diff > 0;
+        return {
+          stroke: bad ? "#FF5000" : good ? "#00C805" : "var(--color-ink)",
+          text: bad ? "var(--color-rh-red-text)" : good ? "var(--color-rh-green-text)" : "var(--color-ink-muted)",
+          rgb: bad ? RGB_CORAL : good ? RGB_GREEN : RGB_NEUTRAL,
+        };
+      };
+
+      const computeCoords = (pts: typeof allPoints) => {
+        const vals = pts.map((p) => p.value);
+        const minV = Math.min(...vals);
+        const maxV = Math.max(...vals);
+        const spanV = maxV - minV || 1;
+        return pts.map((p, i) => ({
+          x: PAD_X + (i / (pts.length - 1)) * (W - PAD_X * 2),
+          y: H - PAD_Y - ((p.value - minV) / spanV) * (H - PAD_Y * 2),
+          p,
+        }));
+      };
+
+      const resampleYs = (pts: { y: number }[]) => {
+        const out: number[] = [];
+        for (let i = 0; i < MORPH_SAMPLES; i++) {
+          const pos = (i / (MORPH_SAMPLES - 1)) * (pts.length - 1);
+          const lo = Math.floor(pos);
+          const hi = Math.min(pts.length - 1, Math.ceil(pos));
+          const t = pos - lo;
+          out.push(pts[lo].y * (1 - t) + pts[hi].y * t);
+        }
+        return out;
+      };
+
+      const applyGeometry = (pts: { x: number; y: number }[]) => {
+        const dLine = pts.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+        const last = pts[pts.length - 1];
+        const first = pts[0];
+        const dArea = `${dLine} L${last.x.toFixed(1)},${H} L${first.x.toFixed(1)},${H} Z`;
+        lineEl?.setAttribute("d", dLine);
+        areaEl?.setAttribute("d", dArea);
+        baseEl?.setAttribute("y1", first.y.toFixed(1));
+        baseEl?.setAttribute("y2", first.y.toFixed(1));
+        endDotEl?.setAttribute("cx", last.x.toFixed(1));
+        endDotEl?.setAttribute("cy", last.y.toFixed(1));
+        beaconEl?.setAttribute("cx", last.x.toFixed(1));
+        beaconEl?.setAttribute("cy", last.y.toFixed(1));
+      };
+
+      const applyStroke = (stroke: string) => {
+        lineEl?.setAttribute("stroke", stroke);
+        endDotEl?.setAttribute("fill", stroke);
+        beaconEl?.setAttribute("stroke", stroke);
+        gradStop?.setAttribute("stop-color", stroke);
+        gradEnd?.setAttribute("stop-color", stroke);
+        scrubDot?.setAttribute("stroke", stroke);
+        if (dotBadge) dotBadge.style.background = stroke;
+      };
+
+      let activeRange = cfg.defaultRange || "1Y";
+      let slice = allPoints;
+      let coords: { x: number; y: number; p: (typeof allPoints)[number] }[] = [];
+      let currYs: number[] = [];
+      let currRgb: [number, number, number] = RGB_GREEN;
+      let currDiff = 0;
+      let currPct = 0;
+      let rafId = 0;
+
+      const setDeltaDisplay = (diff: number, pct: number, hasPct: boolean, textColor: string, label: string) => {
+        const arrow = diff > 0 ? "▲" : diff < 0 ? "▼" : "•";
+        const pctStr = cfg.unit !== "percent" && hasPct ? `(${pct > 0 ? "+" : ""}${pct.toFixed(2)}%)` : "";
+        if (deltaEl) {
+          deltaEl.textContent = `${arrow} ${fmtDelta(diff)} ${pctStr}`.trim();
+          deltaEl.style.color = textColor;
+        }
+        if (periodEl) periodEl.textContent = label;
+      };
+
+      const updateHeader = (targetIdx: number, isScrubbing: boolean) => {
+        const first = slice[0];
+        const curr = slice[targetIdx] || slice[slice.length - 1];
+        const diff = curr.value - first.value;
+        const pct = first.value !== 0 ? (diff / Math.abs(first.value)) * 100 : 0;
+        const c = getColor(diff);
+        if (valEl) valEl.textContent = fmtVal(curr.value);
+        setDeltaDisplay(
+          diff,
+          pct,
+          first.value !== 0,
+          c.text,
+          isScrubbing ? curr.label || curr.date : RANGE_META[activeRange]?.label || "All tracked"
+        );
+        return { c, diff, pct };
+      };
+
+      const getSliceForRange = (rangeKey: string) => {
+        if (rangeKey === "ALL") return allPoints;
+        const days = RANGE_META[rangeKey]?.days ?? 375;
+        const cutoff = nowTs - days * 86_400_000;
+        const filtered = allPoints.filter((p) => Date.parse(p.date) >= cutoff);
+        return filtered.length >= 2 ? filtered : allPoints;
+      };
+
+      const renderRange = (rangeKey: string, animate: boolean) => {
+        cancelAnimationFrame(rafId);
+        activeRange = rangeKey;
+        slice = getSliceForRange(rangeKey);
+        const nextCoords = computeCoords(slice);
+        const nextYs = resampleYs(nextCoords);
+        const first = slice[0];
+        const last = slice[slice.length - 1];
+        const targetDiff = last.value - first.value;
+        const targetPct = first.value !== 0 ? (targetDiff / Math.abs(first.value)) * 100 : 0;
+        const targetColor = getColor(targetDiff);
+
+        buttons.forEach((btn) => {
+          const isAct = btn.dataset.rhRange === rangeKey;
+          btn.setAttribute("aria-selected", isAct ? "true" : "false");
+          btn.className = isAct
+            ? "px-2.5 py-1.5 text-xs font-bold tracking-wide border-b-2 transition-colors cursor-pointer whitespace-nowrap"
+            : "px-2.5 py-1.5 text-xs font-bold tracking-wide border-b-2 border-transparent text-ink-muted hover:text-ink transition-colors cursor-pointer whitespace-nowrap";
+          btn.style.borderColor = isAct ? targetColor.stroke : "transparent";
+          btn.style.color = isAct ? targetColor.text : "";
+        });
+
+        coords = nextCoords;
+
+        if (!animate || REDUCED_MOTION || !currYs.length) {
+          applyGeometry(nextCoords);
+          applyStroke(targetColor.stroke);
+          updateHeader(slice.length - 1, false);
+          currYs = nextYs;
+          currRgb = [...targetColor.rgb];
+          currDiff = targetDiff;
+          currPct = targetPct;
+          return;
+        }
+
+        // Disable initial CSS pen-draw class before morphing so path isn't dashed
+        lineEl?.classList.remove("rh-pen-line");
+        areaEl?.classList.remove("rh-pen-area");
+
+        const startYs = currYs.slice();
+        const startRgb: [number, number, number] = [...currRgb];
+        const startDiff = currDiff;
+        const startPct = currPct;
+        const label = RANGE_META[activeRange]?.label || "All tracked";
+        const t0 = performance.now();
+        const dur = 380;
+
+        if (valEl) valEl.textContent = fmtVal(last.value);
+
+        const step = (now: number) => {
+          const p = Math.min(1, (now - t0) / dur);
+          const ease = 1 - Math.pow(1 - p, 3);
+
+          const framePts: { x: number; y: number }[] = [];
+          const frameYs: number[] = [];
+          for (let i = 0; i < MORPH_SAMPLES; i++) {
+            const y = startYs[i] + (nextYs[i] - startYs[i]) * ease;
+            frameYs.push(y);
+            framePts.push({
+              x: PAD_X + (i / (MORPH_SAMPLES - 1)) * (W - PAD_X * 2),
+              y,
+            });
+          }
+
+          const r = Math.round(startRgb[0] + (targetColor.rgb[0] - startRgb[0]) * ease);
+          const g = Math.round(startRgb[1] + (targetColor.rgb[1] - startRgb[1]) * ease);
+          const b = Math.round(startRgb[2] + (targetColor.rgb[2] - startRgb[2]) * ease);
+          const blended = `rgb(${r}, ${g}, ${b})`;
+
+          applyGeometry(framePts);
+          applyStroke(blended);
+          setDeltaDisplay(
+            startDiff + (targetDiff - startDiff) * ease,
+            startPct + (targetPct - startPct) * ease,
+            first.value !== 0,
+            p > 0.85 ? targetColor.text : blended,
+            label
+          );
+
+          currYs = frameYs;
+          currRgb = [r, g, b];
+
+          if (p < 1) {
+            rafId = requestAnimationFrame(step);
+          } else {
+            // Snap to exact native data coordinates when morph completes
+            applyGeometry(nextCoords);
+            applyStroke(targetColor.stroke);
+            updateHeader(slice.length - 1, false);
+            currYs = nextYs;
+            currRgb = [...targetColor.rgb];
+            currDiff = targetDiff;
+            currPct = targetPct;
+          }
+        };
+
+        rafId = requestAnimationFrame(step);
+      };
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.rhRange && btn.dataset.rhRange !== activeRange) {
+            renderRange(btn.dataset.rhRange, true);
+          }
+        });
+      });
+
+      const handlePointer = (clientX: number) => {
+        if (!svg || !coords.length) return;
+        cancelAnimationFrame(rafId);
+        // Ensure exact curve is shown if user interrupts morph mid-flight
+        applyGeometry(coords);
+        const rect = svg.getBoundingClientRect();
+        const rel = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const idx = Math.round(rel * (coords.length - 1));
+        const pt = coords[idx];
+        if (!pt) return;
+
+        crosshair?.setAttribute("x1", pt.x.toFixed(1));
+        crosshair?.setAttribute("x2", pt.x.toFixed(1));
+        scrubDot?.setAttribute("cx", pt.x.toFixed(1));
+        scrubDot?.setAttribute("cy", pt.y.toFixed(1));
+        scrubGroup?.classList.remove("opacity-0");
+        endDotEl?.classList.add("opacity-0");
+        beaconEl?.classList.add("opacity-0");
+        const { c } = updateHeader(idx, true);
+        scrubDot?.setAttribute("stroke", c.stroke);
+      };
+
+      const clearPointer = () => {
+        scrubGroup?.classList.add("opacity-0");
+        endDotEl?.classList.remove("opacity-0");
+        beaconEl?.classList.remove("opacity-0");
+        const { c } = updateHeader(slice.length - 1, false);
+        applyStroke(c.stroke);
+      };
+
+      svg?.addEventListener("pointermove", (e) => handlePointer(e.clientX));
+      svg?.addEventListener("pointerdown", (e) => handlePointer(e.clientX));
+      svg?.addEventListener("pointerleave", clearPointer);
+      svg?.addEventListener("pointerup", clearPointer);
+      svg?.addEventListener("pointercancel", clearPointer);
+
+      // Hydrate initial state WITHOUT resetting the CSS Pen Draw animation
+      slice = getSliceForRange(activeRange);
+      coords = computeCoords(slice);
+      currYs = resampleYs(coords);
+      const first = slice[0];
+      const last = slice[slice.length - 1];
+      currDiff = last.value - first.value;
+      currPct = first.value !== 0 ? (currDiff / Math.abs(first.value)) * 100 : 0;
+      currRgb = [...getColor(currDiff).rgb];
+    };
+
+    document.querySelectorAll(".rh-chart").forEach(initChart);
+  }
+</script>

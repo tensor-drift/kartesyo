@@ -1,0 +1,31 @@
+{
+  "name": "kartesyo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kartesyo — Public-data change tracker (Insurance Rate Filings, FDA/CPSC Recalls & Data Journalism)",
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview --host",
+    "check": "astro check",
+    "etl": "bash etl/run_all.sh",
+    "etl:data": "python3 etl/fetch_mortgages.py && python3 etl/fetch_insurance.py && python3 etl/fetch_recalls.py && python3 etl/generate_weekly_brief.py",
+    "cf:dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

@@ -1,0 +1,113 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import RobinhoodChart from "../../../components/RobinhoodChart.astro";
+import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
+import {
+  getInsuranceStatesFema,
+  getInsuranceSummary,
+  US_STATE_NAMES,
+  fmtCurrency,
+  fmtNum,
+  type StateFemaRecord,
+} from "../../../lib/data";
+
+export function getStaticPaths() {
+  const { states } = getInsuranceStatesFema();
+  return states.map((record) => ({
+    params: { state: record.state.toLowerCase() },
+    props: { record },
+  }));
+}
+
+interface Props {
+  record: StateFemaRecord;
+}
+
+const { record } = Astro.props;
+const ins = getInsuranceSummary();
+const stateName = US_STATE_NAMES[record.state] || record.state;
+---
+
+<BaseLayout
+  title={`${stateName} Flood & Home Insurance Claims History (OpenFEMA) | Kartesyo`}
+  description={`Track recent OpenFEMA NFIP flood insurance claims, average payout (${fmtCurrency(record.avg_payout)}), and top affected ZIP codes in ${stateName}.`}
+  activeNav="insurance"
+>
+  <nav class="text-xs text-ink-muted mb-3 flex items-center gap-1.5" aria-label="Breadcrumb">
+    <a href="/" class="hover:text-ink">Home</a>
+    <span>/</span>
+    <a href="/insurance/" class="hover:text-ink">Insurance</a>
+    <span>/</span>
+    <span class="text-ink font-medium">{stateName}</span>
+  </nav>
+
+  <header class="mb-5">
+    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
+      {stateName} ({record.state}) Flood Insurance Claims
+    </h1>
+    <p class="mt-1 text-sm text-ink-muted">
+      Public-domain NFIP claims data sourced from OpenFEMA API v3 alongside national auto insurance inflation context.
+    </p>
+  </header>
+
+  {record.monthly_series.length >= 2 && (
+    <RobinhoodChart
+      id={`state-${record.state}`}
+      eyebrow={`OpenFEMA v3 · ${stateName} NFIP Claims`}
+      title={`Monthly Paid Flood Claims (${stateName})`}
+      subtitle="Total building + contents payouts in recent sampled OpenFEMA records"
+      points={record.monthly_series}
+      unit="currency"
+      invertSentiment={true}
+      defaultRange="ALL"
+      eli5={{
+        summary: `Tracks total federal flood-insurance payouts paid to ${stateName} property owners each month under FEMA's National Flood Insurance Program (NFIP).`,
+        whenUp: "Large spikes signal major storms, hurricanes, or flash-flood events causing heavy property damage—which often puts upward pressure on local home & flood insurance costs.",
+        whenDown: "Quiet weather months with fewer flood losses and lower total federal payouts.",
+      }}
+    />
+  )}
+
+  <section class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3">
+    <div class="rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Avg Claim Payout</p>
+      <p class="mt-1 text-xl font-bold tabular text-ink">{fmtCurrency(record.avg_payout)}</p>
+    </div>
+    <div class="rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Sampled Claims</p>
+      <p class="mt-1 text-xl font-bold tabular text-ink">{fmtNum(record.claims_sample)}</p>
+    </div>
+    <div class="col-span-2 sm:col-span-1 rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Total Paid (Sample)</p>
+      <p class="mt-1 text-xl font-bold tabular text-ink">{fmtCurrency(record.total_paid_sample)}</p>
+    </div>
+  </section>
+
+  {record.top_zips.length > 0 && (
+    <section class="mt-7">
+      <h2 class="text-base font-bold text-ink mb-2">Most Active ZIP Codes in {stateName}</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        {record.top_zips.map((z) => (
+          <div class="rounded-xl border border-line bg-surface p-3">
+            <p class="text-sm font-bold font-mono text-ink">{z.zip}</p>
+            <p class="text-[11px] text-ink-muted tabular">{fmtNum(z.claims)} claims</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {record.state === "TX" && (
+    <div class="mt-6 rounded-2xl border border-line bg-surface-subtle p-4 flex items-center justify-between gap-3">
+      <div>
+        <p class="text-sm font-bold text-ink">Looking for Texas Auto &amp; Home Rate Filings?</p>
+        <p class="text-xs text-ink-muted">Browse {fmtNum(ins.texas_overview.total_filings_tracked)} live TDI rate filings by insurer.</p>
+      </div>
+      <a href="/insurance/" class="shrink-0 rounded-full bg-ink px-3.5 py-2 text-xs font-semibold text-white">
+        Open TX Filings →
+      </a>
+    </div>
+  )}
+
+  <LegalDisclaimer sources={ins.sources} syncedAt={ins.synced_at} />
+</BaseLayout>

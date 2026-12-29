@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page Not Found | Kartesyo" description="The requested Kartesyo tracker page could not be found.">
+  <div class="py-16 text-center">
+    <p class="text-xs font-semibold uppercase tracking-widest text-ink-muted">404</p>
+    <h1 class="mt-2 text-2xl font-extrabold text-ink">Page not found</h1>
+    <p class="mt-2 text-sm text-ink-muted">Explore our live public-data trackers instead.</p>
+    <div class="mt-5 flex justify-center gap-2">
+      <a href="/insurance/" class="rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white">Insurance Tracker</a>
+      <a href="/recalls/" class="rounded-full border border-line px-4 py-2 text-xs font-semibold text-ink">Recalls Tracker</a>
+    </div>
+  </div>
+</BaseLayout>

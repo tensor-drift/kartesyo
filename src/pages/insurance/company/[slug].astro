@@ -1,0 +1,142 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import RobinhoodChart from "../../../components/RobinhoodChart.astro";
+import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
+import {
+  getInsuranceCompanies,
+  getInsuranceSummary,
+  fmtPct,
+  fmtShortDate,
+  type InsuranceCompany,
+} from "../../../lib/data";
+
+export function getStaticPaths() {
+  const { companies } = getInsuranceCompanies();
+  return companies.map((company) => ({
+    params: { slug: company.slug },
+    props: { company },
+  }));
+}
+
+interface Props {
+  company: InsuranceCompany;
+}
+
+const { company } = Astro.props;
+const ins = getInsuranceSummary();
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://kartesyo.com/" },
+    { "@type": "ListItem", position: 2, name: "Insurance Rates", item: "https://kartesyo.com/insurance/" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: company.name,
+      item: `https://kartesyo.com/insurance/company/${company.slug}/`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${company.name} Rate Filing History (Texas Home & Auto) | Kartesyo`}
+  description={`Official Texas Department of Insurance rate filings for ${company.name}: ${company.filing_count} tracked filings, highest filed change ${fmtPct(company.max_hike)}, SERFF filing IDs, and dates.`}
+  activeNav="insurance"
+  jsonLd={jsonLd}
+>
+  <nav class="text-xs text-ink-muted mb-3 flex items-center gap-1.5" aria-label="Breadcrumb">
+    <a href="/" class="hover:text-ink">Home</a>
+    <span>/</span>
+    <a href="/insurance/" class="hover:text-ink">Insurance</a>
+    <span>/</span>
+    <span class="text-ink font-medium truncate">{company.name}</span>
+  </nav>
+
+  <header class="mb-5">
+    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink leading-tight">
+      {company.name}
+    </h1>
+    <p class="mt-1 text-sm text-ink-muted">
+      Texas Department of Insurance public rate filings · Lines: {company.lines.join(", ")}
+    </p>
+  </header>
+
+  {company.series.length >= 2 && (
+    <RobinhoodChart
+      id={`comp-${company.slug}`}
+      eyebrow="Texas Dept. of Insurance · Public Rate Filings"
+      title="Filed Rate Change (%) Over Time"
+      subtitle="Each point represents an official Home or Auto rate filing submitted to TDI"
+      points={company.series}
+      unit="percent"
+      invertSentiment={true}
+      defaultRange="ALL"
+      eli5={{
+        summary: `Shows the average percentage rate change ${company.name} asked state regulators to apply to specific Texas policy forms on each date.`,
+        whenUp: "Positive numbers (+%) mean this insurer filed to increase average base rates for that product line (actual individual bills still depend on ZIP, driving/claim history, and discounts).",
+        whenDown: "Zero (0%) or negative (-%) filings mean the insurer kept base rates flat or filed to reduce average prices for that line.",
+      }}
+    />
+  )}
+
+  <section class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+    <div class="rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Filings Tracked</p>
+      <p class="mt-1 text-xl font-bold tabular text-ink">{company.filing_count}</p>
+    </div>
+    <div class="rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Highest Filed</p>
+      <p class:list={["mt-1 text-xl font-bold tabular", (company.max_hike ?? 0) > 0 ? "text-rh-red-text" : "text-rh-green-text"]}>
+        {fmtPct(company.max_hike)}
+      </p>
+    </div>
+    <div class="rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Avg Non-Zero</p>
+      <p class:list={["mt-1 text-xl font-bold tabular", company.avg_non_zero_change > 0 ? "text-rh-red-text" : "text-rh-green-text"]}>
+        {fmtPct(company.avg_non_zero_change)}
+      </p>
+    </div>
+    <div class="rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Latest Filing</p>
+      <p class="mt-1 text-sm font-bold tabular text-ink">{fmtShortDate(company.latest_date)}</p>
+    </div>
+  </section>
+
+  <section class="mt-7">
+    <h2 class="text-base font-bold text-ink mb-3">Chronological Rate Filings</h2>
+    <div class="rounded-2xl border border-line bg-surface divide-y divide-line overflow-hidden">
+      {company.filings.map((f) => {
+        const pct = f.percent_change ?? 0;
+        const badgeClass =
+          pct > 0
+            ? "bg-rh-red-soft text-rh-red-text"
+            : pct < 0
+              ? "bg-rh-green-soft text-rh-green-text"
+              : "bg-surface-subtle text-ink-muted";
+        return (
+          <div class="p-3.5 sm:px-5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-ink">
+                {f.line}{f.product ? ` — ${f.product}` : ""}
+              </p>
+              <div class="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-ink-muted tabular">
+                <span>Received {fmtShortDate(f.received_date)}</span>
+                {f.effective_date && <span>Effective {fmtShortDate(f.effective_date)}</span>}
+                <span>Status: <strong class="text-ink font-medium">{f.status || "Filed"}</strong></span>
+                {f.serff_id && <span class="font-mono text-[10px]">SERFF #{f.serff_id}</span>}
+              </div>
+            </div>
+            <span class:list={["shrink-0 min-w-[70px] text-center rounded-lg px-2.5 py-1 text-xs font-bold tabular", badgeClass]}>
+              {fmtPct(f.percent_change)}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <LegalDisclaimer sources={ins.sources} syncedAt={ins.synced_at} />
+</BaseLayout>

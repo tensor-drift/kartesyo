@@ -1,0 +1,3620 @@
+{
+  "synced_at": "2026-12-29T17:07:41Z",
+  "sources": [
+    {
+      "name": "U.S. Bureau of Labor Statistics (CPI Series CUUR0000SETE)",
+      "url": "https://www.bls.gov/cpi/"
+    },
+    {
+      "name": "Texas Department of Insurance (data.texas.gov iubg-btfs)",
+      "url": "https://data.texas.gov/dataset/Home-and-auto-rate-filings/iubg-btfs"
+    },
+    {
+      "name": "OpenFEMA API v3 (NFIP Claims)",
+      "url": "https://www.fema.gov/about/openfema/data-sets"
+    }
+  ],
+  "bls_auto_cpi": {
+    "latest": {
+      "date": "2026-11-01",
+      "label": "November 2026",
+      "value": 858.676
+    },
+    "yoy_pct": -3.57,
+    "series": [
+      {
+        "date": "2017-01-01",
+        "label": "January 2017",
+        "value": 510.919
+      },
+      {
+        "date": "2017-02-01",
+        "label": "February 2017",
+        "value": 513.469
+      },
+      {
+        "date": "2017-03-01",
+        "label": "March 2017",
+        "value": 517.619
+      },
+      {
+        "date": "2017-04-01",
+        "label": "April 2017",
+        "value": 516.203
+      },
+      {
+        "date": "2017-05-01",
+        "label": "May 2017",
+        "value": 521.149
+      },
+      {
+        "date": "2017-06-01",
+        "label": "June 2017",
+        "value": 525.397
+      },
+      {
+        "date": "2017-07-01",
+        "label": "July 2017",
+        "value": 526.394
+      },
+      {
+        "date": "2017-08-01",
+        "label": "August 2017",
+        "value": 530.908
+      },
+      {
+        "date": "2017-09-01",
+        "label": "September 2017",
+        "value": 532.455
+      },
+      {
+        "date": "2017-10-01",
+        "label": "October 2017",
+        "value": 537.222
+      },
+      {
+        "date": "2017-11-01",
+        "label": "November 2017",
+        "value": 543.613
+      },
+      {
+        "date": "2017-12-01",
+        "label": "December 2017",
+        "value": 547.586
+      },
+      {
+        "date": "2018-01-01",
+        "label": "January 2018",
+        "value": 554.166
+      },
+      {
+        "date": "2018-02-01",
+        "label": "February 2018",
+        "value": 563.365
+      },
+      {
+        "date": "2018-03-01",
+        "label": "March 2018",
+        "value": 563.762
+      },
+      {
+        "date": "2018-04-01",
+        "label": "April 2018",
+        "value": 562.749
+      },
+      {
+        "date": "2018-05-01",
+        "label": "May 2018",
+        "value": 564.445
+      },
+      {
+        "date": "2018-06-01",
+        "label": "June 2018",
+        "value": 565.284
+      },
+      {
+        "date": "2018-07-01",
+        "label": "July 2018",
+        "value": 565.547
+      },
+      {
+        "date": "2018-08-01",
+        "label": "August 2018",
+        "value": 565.113
+      },
+      {
+        "date": "2018-09-01",
+        "label": "September 2018",
+        "value": 567.838
+      },
+      {
+        "date": "2018-10-01",
+        "label": "October 2018",
+        "value": 573.05
+      },
+      {
+        "date": "2018-11-01",
+        "label": "November 2018",
+        "value": 573.338
+      },
+      {
+        "date": "2018-12-01",
+        "label": "December 2018",
+        "value": 572.824
+      },
+      {
+        "date": "2019-01-01",
+        "label": "January 2019",
+        "value": 572.95
+      },
+      {
+        "date": "2019-02-01",
+        "label": "February 2019",
+        "value": 574.447
+      },
+      {
+        "date": "2019-03-01",
+        "label": "March 2019",
+        "value": 573.087
+      },
+      {
+        "date": "2019-04-01",
+        "label": "April 2019",
+        "value": 570.492
+      },
+      {
+        "date": "2019-05-01",
+        "label": "May 2019",
+        "value": 568.301
+      },
+      {
+        "date": "2019-06-01",
+        "label": "June 2019",
+        "value": 569.079
+      },
+      {
+        "date": "2019-07-01",
+        "label": "July 2019",
+        "value": 569.011
+      },
+      {
+        "date": "2019-08-01",
+        "label": "August 2019",
+        "value": 568.972
+      },
+      {
+        "date": "2019-09-01",
+        "label": "September 2019",
+        "value": 569.106
+      },
+      {
+        "date": "2019-10-01",
+        "label": "October 2019",
+        "value": 571.975
+      },
+      {
+        "date": "2019-11-01",
+        "label": "November 2019",
+        "value": 571.987
+      },
+      {
+        "date": "2019-12-01",
+        "label": "December 2019",
+        "value": 572.979
+      },
+      {
+        "date": "2020-01-01",
+        "label": "January 2020",
+        "value": 572.693
+      },
+      {
+        "date": "2020-02-01",
+        "label": "February 2020",
+        "value": 576.45
+      },
+      {
+        "date": "2020-03-01",
+        "label": "March 2020",
+        "value": 579.462
+      },
+      {
+        "date": "2020-04-01",
+        "label": "April 2020",
+        "value": 534.842
+      },
+      {
+        "date": "2020-05-01",
+        "label": "May 2020",
+        "value": 486.761
+      },
+      {
+        "date": "2020-06-01",
+        "label": "June 2020",
+        "value": 511.639
+      },
+      {
+        "date": "2020-07-01",
+        "label": "July 2020",
+        "value": 558.276
+      },
+      {
+        "date": "2020-08-01",
+        "label": "August 2020",
+        "value": 560.623
+      },
+      {
+        "date": "2020-09-01",
+        "label": "September 2020",
+        "value": 540.491
+      },
+      {
+        "date": "2020-10-01",
+        "label": "October 2020",
+        "value": 531.217
+      },
+      {
+        "date": "2020-11-01",
+        "label": "November 2020",
+        "value": 537.765
+      },
+      {
+        "date": "2020-12-01",
+        "label": "December 2020",
+        "value": 545.376
+      },
+      {
+        "date": "2021-01-01",
+        "label": "January 2021",
+        "value": 551.552
+      },
+      {
+        "date": "2021-02-01",
+        "label": "February 2021",
+        "value": 560.386
+      },
+      {
+        "date": "2021-03-01",
+        "label": "March 2021",
+        "value": 565.166
+      },
+      {
+        "date": "2021-04-01",
+        "label": "April 2021",
+        "value": 567.509
+      },
+      {
+        "date": "2021-05-01",
+        "label": "May 2021",
+        "value": 569.01
+      },
+      {
+        "date": "2021-06-01",
+        "label": "June 2021",
+        "value": 569.656
+      },
+      {
+        "date": "2021-07-01",
+        "label": "July 2021",
+        "value": 567.463
+      },
+      {
+        "date": "2021-08-01",
+        "label": "August 2021",
+        "value": 566.183
+      },
+      {
+        "date": "2021-09-01",
+        "label": "September 2021",
+        "value": 566.211
+      },
+      {
+        "date": "2021-10-01",
+        "label": "October 2021",
+        "value": 564.507
+      },
+      {
+        "date": "2021-11-01",
+        "label": "November 2021",
+        "value": 568.239
+      },
+      {
+        "date": "2021-12-01",
+        "label": "December 2021",
+        "value": 567.875
+      },
+      {
+        "date": "2022-01-01",
+        "label": "January 2022",
+        "value": 574.042
+      },
+      {
+        "date": "2022-02-01",
+        "label": "February 2022",
+        "value": 584.317
+      },
+      {
+        "date": "2022-03-01",
+        "label": "March 2022",
+        "value": 589.143
+      },
+      {
+        "date": "2022-04-01",
+        "label": "April 2022",
+        "value": 592.317
+      },
+      {
+        "date": "2022-05-01",
+        "label": "May 2022",
+        "value": 594.437
+      },
+      {
+        "date": "2022-06-01",
+        "label": "June 2022",
+        "value": 603.932
+      },
+      {
+        "date": "2022-07-01",
+        "label": "July 2022",
+        "value": 609.585
+      },
+      {
+        "date": "2022-08-01",
+        "label": "August 2022",
+        "value": 615.559
+      },
+      {
+        "date": "2022-09-01",
+        "label": "September 2022",
+        "value": 624.558
+      },
+      {
+        "date": "2022-10-01",
+        "label": "October 2022",
+        "value": 637.103
+      },
+      {
+        "date": "2022-11-01",
+        "label": "November 2022",
+        "value": 644.317
+      },
+      {
+        "date": "2022-12-01",
+        "label": "December 2022",
+        "value": 648.771
+      },
+      {
+        "date": "2023-01-01",
+        "label": "January 2023",
+        "value": 658.513
+      },
+      {
+        "date": "2023-02-01",
+        "label": "February 2023",
+        "value": 668.806
+      },
+      {
+        "date": "2023-03-01",
+        "label": "March 2023",
+        "value": 677.445
+      },
+      {
+        "date": "2023-04-01",
+        "label": "April 2023",
+        "value": 684.166
+      },
+      {
+        "date": "2023-05-01",
+        "label": "May 2023",
+        "value": 695.929
+      },
+      {
+        "date": "2023-06-01",
+        "label": "June 2023",
+        "value": 705.717
+      },
+      {
+        "date": "2023-07-01",
+        "label": "July 2023",
+        "value": 717.799
+      },
+      {
+        "date": "2023-08-01",
+        "label": "August 2023",
+        "value": 733.141
+      },
+      {
+        "date": "2023-09-01",
+        "label": "September 2023",
+        "value": 742.292
+      },
+      {
+        "date": "2023-10-01",
+        "label": "October 2023",
+        "value": 759.704
+      },
+      {
+        "date": "2023-11-01",
+        "label": "November 2023",
+        "value": 768.249
+      },
+      {
+        "date": "2023-12-01",
+        "label": "December 2023",
+        "value": 780.284
+      },
+      {
+        "date": "2024-01-01",
+        "label": "January 2024",
+        "value": 794.142
+      },
+      {
+        "date": "2024-02-01",
+        "label": "February 2024",
+        "value": 806.444
+      },
+      {
+        "date": "2024-03-01",
+        "label": "March 2024",
+        "value": 827.852
+      },
+      {
+        "date": "2024-04-01",
+        "label": "April 2024",
+        "value": 839.077
+      },
+      {
+        "date": "2024-05-01",
+        "label": "May 2024",
+        "value": 836.941
+      },
+      {
+        "date": "2024-06-01",
+        "label": "June 2024",
+        "value": 843.579
+      },
+      {
+        "date": "2024-07-01",
+        "label": "July 2024",
+        "value": 851.007
+      },
+      {
+        "date": "2024-08-01",
+        "label": "August 2024",
+        "value": 854.307
+      },
+      {
+        "date": "2024-09-01",
+        "label": "September 2024",
+        "value": 863.292
+      },
+      {
+        "date": "2024-10-01",
+        "label": "October 2024",
+        "value": 865.985
+      },
+      {
+        "date": "2024-11-01",
+        "label": "November 2024",
+        "value": 866.133
+      },
+      {
+        "date": "2024-12-01",
+        "label": "December 2024",
+        "value": 868.417
+      },
+      {
+        "date": "2025-01-01",
+        "label": "January 2025",
+        "value": 887.651
+      },
+      {
+        "date": "2025-02-01",
+        "label": "February 2025",
+        "value": 895.97
+      },
+      {
+        "date": "2025-03-01",
+        "label": "March 2025",
+        "value": 890.353
+      },
+      {
+        "date": "2025-04-01",
+        "label": "April 2025",
+        "value": 892.553
+      },
+      {
+        "date": "2025-05-01",
+        "label": "May 2025",
+        "value": 895.262
+      },
+      {
+        "date": "2025-06-01",
+        "label": "June 2025",
+        "value": 895.281
+      },
+      {
+        "date": "2025-07-01",
+        "label": "July 2025",
+        "value": 896.018
+      },
+      {
+        "date": "2025-08-01",
+        "label": "August 2025",
+        "value": 894.075
+      },
+      {
+        "date": "2025-09-01",
+        "label": "September 2025",
+        "value": 890.473
+      },
+      {
+        "date": "2025-12-01",
+        "label": "December 2025",
+        "value": 892.879
+      },
+      {
+        "date": "2026-01-01",
+        "label": "January 2026",
+        "value": 892.491
+      },
+      {
+        "date": "2026-02-01",
+        "label": "February 2026",
+        "value": 897.406
+      },
+      {
+        "date": "2026-03-01",
+        "label": "March 2026",
+        "value": 897.145
+      },
+      {
+        "date": "2026-04-01",
+        "label": "April 2026",
+        "value": 894.315
+      },
+      {
+        "date": "2026-05-01",
+        "label": "May 2026",
+        "value": 877.278
+      },
+      {
+        "date": "2026-06-01",
+        "label": "June 2026",
+        "value": 858.481
+      },
+      {
+        "date": "2026-07-01",
+        "label": "July 2026",
+        "value": 856.08
+      },
+      {
+        "date": "2026-08-01",
+        "label": "August 2026",
+        "value": 848.231
+      },
+      {
+        "date": "2026-09-01",
+        "label": "September 2026",
+        "value": 846.102
+      },
+      {
+        "date": "2026-10-01",
+        "label": "October 2026",
+        "value": 854.597
+      },
+      {
+        "date": "2026-11-01",
+        "label": "November 2026",
+        "value": 858.676
+      }
+    ]
+  },
+  "texas_overview": {
+    "total_filings_tracked": 1999,
+    "positive_hikes_count": 518,
+    "rate_cuts_count": 30,
+    "avg_positive_hike": 7.13,
+    "monthly_series": [
+      {
+        "date": "2024-08-01",
+        "label": "2024-08",
+        "value": 8.38,
+        "home_avg": 13.53,
+        "auto_avg": 3.97,
+        "count": 13
+      },
+      {
+        "date": "2024-09-01",
+        "label": "2024-09",
+        "value": 6.18,
+        "home_avg": 12.74,
+        "auto_avg": 2.46,
+        "count": 83
+      },
+      {
+        "date": "2024-10-01",
+        "label": "2024-10",
+        "value": 2.34,
+        "home_avg": 4.72,
+        "auto_avg": 1.49,
+        "count": 49
+      },
+      {
+        "date": "2024-11-01",
+        "label": "2024-11",
+        "value": 2.61,
+        "home_avg": 4.64,
+        "auto_avg": 2.06,
+        "count": 38
+      },
+      {
+        "date": "2024-12-01",
+        "label": "2024-12",
+        "value": 2.09,
+        "home_avg": 4.98,
+        "auto_avg": 1.05,
+        "count": 49
+      },
+      {
+        "date": "2025-01-01",
+        "label": "2025-01",
+        "value": 3.06,
+        "home_avg": 7.08,
+        "auto_avg": 1.12,
+        "count": 49
+      },
+      {
+        "date": "2025-02-01",
+        "label": "2025-02",
+        "value": 2.0,
+        "home_avg": 1.69,
+        "auto_avg": 2.23,
+        "count": 82
+      },
+      {
+        "date": "2025-03-01",
+        "label": "2025-03",
+        "value": 0.48,
+        "home_avg": 0.39,
+        "auto_avg": 0.55,
+        "count": 69
+      },
+      {
+        "date": "2025-04-01",
+        "label": "2025-04",
+        "value": 2.59,
+        "home_avg": 5.74,
+        "auto_avg": 0.6,
+        "count": 70
+      },
+      {
+        "date": "2025-05-01",
+        "label": "2025-05",
+        "value": 1.98,
+        "home_avg": 3.98,
+        "auto_avg": 0.89,
+        "count": 79
+      },
+      {
+        "date": "2025-06-01",
+        "label": "2025-06",
+        "value": 1.48,
+        "home_avg": 2.41,
+        "auto_avg": 1.18,
+        "count": 49
+      },
+      {
+        "date": "2025-07-01",
+        "label": "2025-07",
+        "value": 0.09,
+        "home_avg": 0.21,
+        "auto_avg": 0.03,
+        "count": 80
+      },
+      {
+        "date": "2025-08-01",
+        "label": "2025-08",
+        "value": 1.48,
+        "home_avg": 3.64,
+        "auto_avg": 0.57,
+        "count": 105
+      },
+      {
+        "date": "2025-09-01",
+        "label": "2025-09",
+        "value": 0.54,
+        "home_avg": 3.46,
+        "auto_avg": -0.83,
+        "count": 53
+      },
+      {
+        "date": "2025-10-01",
+        "label": "2025-10",
+        "value": 0.84,
+        "home_avg": 2.52,
+        "auto_avg": 0.35,
+        "count": 93
+      },
+      {
+        "date": "2025-11-01",
+        "label": "2025-11",
+        "value": 0.19,
+        "home_avg": 0.08,
+        "auto_avg": 0.29,
+        "count": 109
+      },
+      {
+        "date": "2025-12-01",
+        "label": "2025-12",
+        "value": -0.07,
+        "home_avg": -0.03,
+        "auto_avg": -0.11,
+        "count": 111
+      },
+      {
+        "date": "2026-01-01",
+        "label": "2026-01",
+        "value": -1.51,
+        "home_avg": -1.54,
+        "auto_avg": -1.5,
+        "count": 33
+      },
+      {
+        "date": "2026-02-01",
+        "label": "2026-02",
+        "value": 0.13,
+        "home_avg": -0.31,
+        "auto_avg": 0.43,
+        "count": 67
+      },
+      {
+        "date": "2026-03-01",
+        "label": "2026-03",
+        "value": 0.82,
+        "home_avg": 1.92,
+        "auto_avg": 0.29,
+        "count": 74
+      },
+      {
+        "date": "2026-04-01",
+        "label": "2026-04",
+        "value": -0.77,
+        "home_avg": -1.71,
+        "auto_avg": -0.32,
+        "count": 74
+      },
+      {
+        "date": "2026-05-01",
+        "label": "2026-05",
+        "value": 1.39,
+        "home_avg": 1.51,
+        "auto_avg": 1.28,
+        "count": 66
+      },
+      {
+        "date": "2026-06-01",
+        "label": "2026-06",
+        "value": -0.2,
+        "home_avg": -1.7,
+        "auto_avg": 0.69,
+        "count": 94
+      },
+      {
+        "date": "2026-07-01",
+        "label": "2026-07",
+        "value": -0.87,
+        "home_avg": -1.37,
+        "auto_avg": -0.43,
+        "count": 70
+      },
+      {
+        "date": "2026-08-01",
+        "label": "2026-08",
+        "value": -0.15,
+        "home_avg": -0.11,
+        "auto_avg": -0.2,
+        "count": 64
+      },
+      {
+        "date": "2026-09-01",
+        "label": "2026-09",
+        "value": -0.44,
+        "home_avg": -3.17,
+        "auto_avg": 0.85,
+        "count": 84
+      },
+      {
+        "date": "2026-10-01",
+        "label": "2026-10",
+        "value": 2.28,
+        "home_avg": 0.1,
+        "auto_avg": 2.98,
+        "count": 33
+      },
+      {
+        "date": "2026-11-01",
+        "label": "2026-11",
+        "value": -0.3,
+        "home_avg": -0.11,
+        "auto_avg": -0.47,
+        "count": 54
+      },
+      {
+        "date": "2026-12-01",
+        "label": "2026-12",
+        "value": 0.79,
+        "home_avg": -1.05,
+        "auto_avg": 1.37,
+        "count": 46
+      }
+    ],
+    "biggest_hikes": [
+      {
+        "serff_id": "THSP-134227576",
+        "company": "TOWER HILL PRIME INSURANCE COMPANY",
+        "company_slug": "tower-hill-prime-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Mobile Homeowners 04.0002",
+        "product": "Manufactured Home",
+        "percent_change": 49.9,
+        "received_date": "2024-09-04",
+        "effective_date": "2024-10-28",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "QUIC-134425504",
+        "company": "QUALITAS INSURANCE COMPANY",
+        "company_slug": "qualitas-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Texas Borderless Program",
+        "percent_change": 43.8,
+        "received_date": "2025-02-20",
+        "effective_date": "2025-03-01",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "THSP-134252219",
+        "company": "TOWER HILL PRIME INSURANCE COMPANY",
+        "company_slug": "tower-hill-prime-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Homeowners Builder",
+        "percent_change": 41.5,
+        "received_date": "2024-09-23",
+        "effective_date": "2024-11-15",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "SWCM-134365399",
+        "company": "REDPOINT COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "redpoint-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "LOOP Rate 02/2025",
+        "percent_change": 40.5,
+        "received_date": "2025-02-17",
+        "effective_date": "2025-02-17",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "KEMP-134259408",
+        "company": "KEMPER INDEPENDENCE INSURANCE COMPANY",
+        "company_slug": "kemper-independence-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Prime Home",
+        "percent_change": 39.3,
+        "received_date": "2024-09-26",
+        "effective_date": "2024-09-29",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "OAMF-134455742",
+        "company": "OLD AMERICAN COUNTY MUTUAL FIRE INSURANCE COMPANY",
+        "company_slug": "old-american-county-mutual-fire-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "LOOP25-125 R",
+        "percent_change": 37.0,
+        "received_date": "2025-03-12",
+        "effective_date": "2025-03-12",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "HAIC-134410116",
+        "company": "HOMEOWNERS OF AMERICA INSURANCE COMPANY",
+        "company_slug": "homeowners-of-america-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Texas Tenant Program",
+        "percent_change": 36.7,
+        "received_date": "2025-02-26",
+        "effective_date": "2025-10-01",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "MRKA-134373846",
+        "company": "MARKEL AMERICAN INSURANCE COMPANY",
+        "company_slug": "markel-american-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Mobile Homeowners 04.0002",
+        "product": "CoverTree Manufactured Home",
+        "percent_change": 34.2,
+        "received_date": "2025-01-09",
+        "effective_date": "2025-04-15",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "PERR-135183571",
+        "company": "REDPOINT COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "redpoint-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Patriot Rate-Rule 01/2027",
+        "percent_change": 31.9,
+        "received_date": "2026-12-18",
+        "effective_date": "2027-01-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "RCIC-134288889",
+        "company": "INDEPENDENT MUTUAL FIRE INSURANCE COMPANY",
+        "company_slug": "independent-mutual-fire-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Mobile Homeowners 04.0002",
+        "product": "Mobile Homeowners",
+        "percent_change": 30.0,
+        "received_date": "2024-10-31",
+        "effective_date": "2025-01-01",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "TXFB-134671895",
+        "company": "TEXAS FARM BUREAU UNDERWRITERS",
+        "company_slug": "texas-farm-bureau-underwriters",
+        "line": "Homeowners",
+        "subtype": "Dwelling",
+        "product": "DP_20250922_Rates_TFBU",
+        "percent_change": 29.8,
+        "received_date": "2025-09-19",
+        "effective_date": "2025-09-22",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "THSP-134229560",
+        "company": "TOWER HILL PRIME INSURANCE COMPANY",
+        "company_slug": "tower-hill-prime-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Homeowners",
+        "percent_change": 29.3,
+        "received_date": "2024-09-04",
+        "effective_date": "2024-10-28",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "ASRN-135138949",
+        "company": "ASSURANCEAMERICA INSURANCE COMPANY",
+        "company_slug": "assuranceamerica-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "TX AAIC Prismo",
+        "percent_change": 28.3,
+        "received_date": "2026-10-27",
+        "effective_date": "2026-10-27",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "AMSI-133803796",
+        "company": "ASI LLOYDS",
+        "company_slug": "asi-lloyds",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Homeowners",
+        "percent_change": 28.0,
+        "received_date": "2024-08-30",
+        "effective_date": "2024-08-30",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "FARM-134553197",
+        "company": "FARMERS TEXAS COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "farmers-texas-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Toggle Auto",
+        "percent_change": 27.1,
+        "received_date": "2025-05-30",
+        "effective_date": "2025-07-20",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "TRVD-G134493416",
+        "company": "TRAVELERS COMMERCIAL INSURANCE COMPANY",
+        "company_slug": "travelers-commercial-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Quantum Home 2.0, Quantum Home",
+        "percent_change": 25.3,
+        "received_date": "2025-04-11",
+        "effective_date": "",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "TRVD-G134493416",
+        "company": "TRAVELERS HOME AND MARINE INSURANCE COMPANY, THE",
+        "company_slug": "travelers-home-and-marine-insurance-company-the",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Quantum Home 2.0, Quantum Home",
+        "percent_change": 24.9,
+        "received_date": "2025-04-11",
+        "effective_date": "",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "TRVD-G134493416",
+        "company": "TRAVELERS PERSONAL INSURANCE COMPANY",
+        "company_slug": "travelers-personal-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Quantum Home 2.0, Quantum Home",
+        "percent_change": 24.8,
+        "received_date": "2025-04-11",
+        "effective_date": "",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "AMSI-133803803",
+        "company": "ASI LLOYDS",
+        "company_slug": "asi-lloyds",
+        "line": "Homeowners",
+        "subtype": "Dwelling",
+        "product": "DP 3",
+        "percent_change": 24.1,
+        "received_date": "2024-12-11",
+        "effective_date": "2024-12-11",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "SWCM-134031382",
+        "company": "REDPOINT COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "redpoint-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Evolution Rate 12/2024",
+        "percent_change": 23.4,
+        "received_date": "2024-12-03",
+        "effective_date": "2024-12-04",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "ASRN-135138863",
+        "company": "INSUREMAX INSURANCE COMPANY",
+        "company_slug": "insuremax-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "TX IMIC Prismo",
+        "percent_change": 23.2,
+        "received_date": "2026-10-27",
+        "effective_date": "2026-10-27",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "OAMF-134231528",
+        "company": "OLD AMERICAN COUNTY MUTUAL FIRE INSURANCE COMPANY",
+        "company_slug": "old-american-county-mutual-fire-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "FGA23-124 R",
+        "percent_change": 22.1,
+        "received_date": "2024-08-29",
+        "effective_date": "2024-09-01",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "TWIA-134358889",
+        "company": "TEXAS FAIR PLAN ASSOCIATION",
+        "company_slug": "texas-fair-plan-association",
+        "line": "Homeowners",
+        "subtype": "Dwelling",
+        "product": "TFPA 2025 Rate Filing - TDP",
+        "percent_change": 21.4,
+        "received_date": "2025-01-13",
+        "effective_date": "2025-08-01",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "OAMF-134650975",
+        "company": "OLD AMERICAN COUNTY MUTUAL FIRE INSURANCE COMPANY",
+        "company_slug": "old-american-county-mutual-fire-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "SIGO21-125 R",
+        "percent_change": 20.5,
+        "received_date": "2025-08-29",
+        "effective_date": "2025-09-01",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "LEMO-134231964",
+        "company": "LEMONADE INSURANCE COMPANY",
+        "company_slug": "lemonade-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Homeowners",
+        "percent_change": 20.3,
+        "received_date": "2024-09-30",
+        "effective_date": "2024-10-23",
+        "status": "Closed"
+      }
+    ],
+    "recent_filings": [
+      {
+        "serff_id": "MRTN-135206017",
+        "company": "INCLINE NATIONAL INSURANCE COMPANY",
+        "company_slug": "incline-national-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Signature Homeowners",
+        "percent_change": 0.0,
+        "received_date": "2026-12-24",
+        "effective_date": "2027-04-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "HGIA-135089340",
+        "company": "ESSENTIA INSURANCE COMPANY",
+        "company_slug": "essentia-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Classic Automobile Program",
+        "percent_change": 3.9,
+        "received_date": "2026-12-23",
+        "effective_date": "2027-04-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "ALSE-135205586",
+        "company": "ALLSTATE NORTH AMERICAN INSURANCE COMPANY",
+        "company_slug": "allstate-north-american-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "ANAIC CON",
+        "percent_change": 0.0,
+        "received_date": "2026-12-21",
+        "effective_date": "2027-07-06",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "ACEH-135196982",
+        "company": "CHUBB NATIONAL INSURANCE COMPANY",
+        "company_slug": "chubb-national-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Masterpiece",
+        "percent_change": 0.0,
+        "received_date": "2026-12-21",
+        "effective_date": "2027-03-22",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "VKNG-135185253",
+        "company": "DAIRYLAND COUNTY MUTUAL INSURANCE COMPANY OF TEXAS",
+        "company_slug": "dairyland-county-mutual-insurance-company-of-texas",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "TX-01.18.2027-03VN-09VN-RATE/RULE",
+        "percent_change": 6.4,
+        "received_date": "2026-12-21",
+        "effective_date": "2027-01-18",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "BRWS-135204170",
+        "company": "FOREMOST COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "foremost-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Texas Select 4.0 Symbols",
+        "percent_change": 0.0,
+        "received_date": "2026-12-21",
+        "effective_date": "2026-12-23",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "ACEH-135196982",
+        "company": "VIGILANT INSURANCE COMPANY",
+        "company_slug": "vigilant-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Masterpiece",
+        "percent_change": 3.1,
+        "received_date": "2026-12-21",
+        "effective_date": "2027-03-22",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "ACEH-135196982",
+        "company": "PACIFIC INDEMNITY COMPANY",
+        "company_slug": "pacific-indemnity-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Masterpiece",
+        "percent_change": 1.0,
+        "received_date": "2026-12-21",
+        "effective_date": "2027-03-22",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "LBPM-135181927",
+        "company": "LIBERTY COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "liberty-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Automobile",
+        "percent_change": 0.0,
+        "received_date": "2026-12-18",
+        "effective_date": "2027-02-20",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "PERR-135202476",
+        "company": "REDPOINT COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "redpoint-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Private Passenger Auto",
+        "percent_change": 7.1,
+        "received_date": "2026-12-18",
+        "effective_date": "2027-01-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "PERR-135183571",
+        "company": "REDPOINT COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "redpoint-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Patriot Rate-Rule 01/2027",
+        "percent_change": 31.9,
+        "received_date": "2026-12-18",
+        "effective_date": "2027-01-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "FAIG-135200699",
+        "company": "FOREMOST COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "foremost-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Automobile 5.0 New Product Launch",
+        "percent_change": 0.0,
+        "received_date": "2026-12-17",
+        "effective_date": "2027-01-16",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "NWPP-G135199800",
+        "company": "COLONIAL COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "colonial-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Recreational Vehicle (RV)",
+        "product": "Powersports",
+        "percent_change": -15.1,
+        "received_date": "2026-12-17",
+        "effective_date": "2027-02-20",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "HMSG-135196684",
+        "company": "HOME STATE COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "home-state-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Excellent.PA.Ra.010527",
+        "percent_change": -7.3,
+        "received_date": "2026-12-16",
+        "effective_date": "2027-01-05",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "BRIE-135189569",
+        "company": "BUILDER RECIPROCAL INSURANCE EXCHANGE",
+        "company_slug": "builder-reciprocal-insurance-exchange",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "MSI BRIE Homeowners",
+        "percent_change": 13.1,
+        "received_date": "2026-12-16",
+        "effective_date": "2027-01-21",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "NWPP-G135195652",
+        "company": "COLONIAL COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "colonial-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Motorcycle",
+        "product": "Motorcycle",
+        "percent_change": -12.9,
+        "received_date": "2026-12-16",
+        "effective_date": "2027-02-20",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "EINS-135191035",
+        "company": "ELEPHANT INSURANCE COMPANY",
+        "company_slug": "elephant-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Elephant Insurance Company",
+        "percent_change": -2.1,
+        "received_date": "2026-12-15",
+        "effective_date": "2026-12-15",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "BRFI-135185675",
+        "company": "BRANCH INSURANCE EXCHANGE",
+        "company_slug": "branch-insurance-exchange",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "BIX TX PPA",
+        "percent_change": 0.0,
+        "received_date": "2026-12-15",
+        "effective_date": "2026-12-16",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "SAFP-135195154",
+        "company": "CAJUN UNDERWRITERS RECIPROCAL EXCHANGE",
+        "company_slug": "cajun-underwriters-reciprocal-exchange",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "CJ Adv HO6 - CORR UW",
+        "percent_change": 0.0,
+        "received_date": "2026-12-15",
+        "effective_date": "2027-01-01",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "PERR-135193104",
+        "company": "SOUTHERN VANGUARD INSURANCE COMPANY",
+        "company_slug": "southern-vanguard-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "HOA",
+        "percent_change": 0.0,
+        "received_date": "2026-12-15",
+        "effective_date": "2027-02-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "SWCM-135192363",
+        "company": "REDPOINT COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "redpoint-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Elephant Insurance",
+        "percent_change": -7.2,
+        "received_date": "2026-12-15",
+        "effective_date": "2026-12-15",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "SWCM-135192357",
+        "company": "REDPOINT COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "redpoint-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Elephant Auto Insurance",
+        "percent_change": 0.0,
+        "received_date": "2026-12-15",
+        "effective_date": "2026-12-15",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "OAMF-135197144",
+        "company": "OLD AMERICAN COUNTY MUTUAL FIRE INSURANCE COMPANY",
+        "company_slug": "old-american-county-mutual-fire-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "CIG17-129 R",
+        "percent_change": 1.5,
+        "received_date": "2026-12-15",
+        "effective_date": "2026-12-15",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "RUTG-135192373",
+        "company": "AMERICAN EUROPEAN INSURANCE COMPANY",
+        "company_slug": "american-european-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Homeowners",
+        "percent_change": 0.0,
+        "received_date": "2026-12-14",
+        "effective_date": "2026-12-17",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "SFCI-135121943",
+        "company": "STATE FARM CLASSIC INSURANCE COMPANY",
+        "company_slug": "state-farm-classic-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "State Farm Classic+",
+        "percent_change": 0.0,
+        "received_date": "2026-12-14",
+        "effective_date": "2026-12-14",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "HLMK-135194725",
+        "company": "HALLMARK COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "hallmark-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "TX HCM PPA",
+        "percent_change": 0.4,
+        "received_date": "2026-12-14",
+        "effective_date": "2026-12-14",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "GECC-135188930",
+        "company": "GEICO TEXAS COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "geico-texas-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "433 - Auto Rate/Rule",
+        "percent_change": 7.5,
+        "received_date": "2026-12-14",
+        "effective_date": "2026-12-16",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "MILE-135183479",
+        "company": "CIMARRON INSURANCE COMPANY, INC.",
+        "company_slug": "cimarron-insurance-company-inc",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Mile Auto & Porsche Programs",
+        "percent_change": 0.0,
+        "received_date": "2026-12-11",
+        "effective_date": "2027-01-12",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "SWCM-135181140",
+        "company": "REDPOINT COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "redpoint-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Pronto RR 12/2026",
+        "percent_change": -1.9,
+        "received_date": "2026-12-11",
+        "effective_date": "2026-12-18",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "AACI-135190520",
+        "company": "AMERICAN ACCESS CASUALTY COMPANY",
+        "company_slug": "american-access-casualty-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "American Access Casualty Company PPA Program",
+        "percent_change": 11.5,
+        "received_date": "2026-12-10",
+        "effective_date": "2026-12-21",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "FAIG-135189941",
+        "company": "FOREMOST COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "foremost-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Automobile 5.0 New Product Launch",
+        "percent_change": 0.0,
+        "received_date": "2026-12-10",
+        "effective_date": "2027-01-16",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "OAMF-135189656",
+        "company": "OLD AMERICAN COUNTY MUTUAL FIRE INSURANCE COMPANY",
+        "company_slug": "old-american-county-mutual-fire-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "AD023-326 R",
+        "percent_change": 1.2,
+        "received_date": "2026-12-10",
+        "effective_date": "2026-12-11",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "CLIC-135188556",
+        "company": "MDOW INSURANCE COMPANY",
+        "company_slug": "mdow-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Homeowners HOB",
+        "percent_change": -10.0,
+        "received_date": "2026-12-09",
+        "effective_date": "2027-02-01",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "FIGC-135182964",
+        "company": "FALCON INSURANCE COMPANY",
+        "company_slug": "falcon-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Texas Private Passenger Auto",
+        "percent_change": -4.0,
+        "received_date": "2026-12-09",
+        "effective_date": "2027-01-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "AMSI-134794225",
+        "company": "ASI LLOYDS",
+        "company_slug": "asi-lloyds",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Homeowners",
+        "percent_change": -15.0,
+        "received_date": "2026-12-09",
+        "effective_date": "2026-12-09",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "HMSG-135182239",
+        "company": "HOME STATE COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "home-state-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "AlpineRio.PA.RR.010127",
+        "percent_change": 0.2,
+        "received_date": "2026-12-08",
+        "effective_date": "2027-01-01",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "INID-135185642",
+        "company": "INSURORS INDEMNITY COMPANY",
+        "company_slug": "insurors-indemnity-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Atlas Coastal Program with Wind",
+        "percent_change": -5.2,
+        "received_date": "2026-12-07",
+        "effective_date": "2027-01-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "CLIN-135178895",
+        "company": "REDPOINT COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "redpoint-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "2026.12 RR PA&BP - Rule",
+        "percent_change": 0.0,
+        "received_date": "2026-12-07",
+        "effective_date": "2027-01-05",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "OAMF-135185420",
+        "company": "OLD AMERICAN COUNTY MUTUAL FIRE INSURANCE COMPANY",
+        "company_slug": "old-american-county-mutual-fire-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "GAISTX18-027 R",
+        "percent_change": 7.6,
+        "received_date": "2026-12-07",
+        "effective_date": "2027-02-10",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "OAMF-135185845",
+        "company": "OLD AMERICAN COUNTY MUTUAL FIRE INSURANCE COMPANY",
+        "company_slug": "old-american-county-mutual-fire-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "GAISGA23-126 R",
+        "percent_change": 14.6,
+        "received_date": "2026-12-07",
+        "effective_date": "2026-12-10",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "BKON-135178585",
+        "company": "BERKLEY INSURANCE COMPANY",
+        "company_slug": "berkley-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Rate/Rule Revisions",
+        "percent_change": 4.9,
+        "received_date": "2026-12-04",
+        "effective_date": "2027-05-21",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "AMSI-135167859",
+        "company": "ASI LLOYDS",
+        "company_slug": "asi-lloyds",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Condominium",
+        "percent_change": 0.6,
+        "received_date": "2026-12-02",
+        "effective_date": "2026-12-02",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "HMSG-135179940",
+        "company": "HOME STATE COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "home-state-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Germania.PA.Ru.121526",
+        "percent_change": 0.0,
+        "received_date": "2026-12-02",
+        "effective_date": "2026-12-15",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "GNSC-135178957",
+        "company": "MGA INSURANCE COMPANY, INC.",
+        "company_slug": "mga-insurance-company-inc",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Personal Auto",
+        "percent_change": 2.5,
+        "received_date": "2026-12-02",
+        "effective_date": "2026-12-04",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "BKON-135177775",
+        "company": "BERKLEY INSURANCE COMPANY",
+        "company_slug": "berkley-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Rate Revision",
+        "percent_change": 5.9,
+        "received_date": "2026-12-02",
+        "effective_date": "2027-05-21",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "TSIS-135145882",
+        "company": "TESLA PROPERTY & CASUALTY, INC.",
+        "company_slug": "tesla-property-casualty-inc",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "TX TPC - Rates and Rule",
+        "percent_change": -8.0,
+        "received_date": "2026-12-01",
+        "effective_date": "2026-12-05",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "HAIC-135135562",
+        "company": "HOMEOWNERS OF AMERICA INSURANCE COMPANY",
+        "company_slug": "homeowners-of-america-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Texas Homeowners Program",
+        "percent_change": -2.5,
+        "received_date": "2026-11-30",
+        "effective_date": "2026-12-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "ISOF-135172780",
+        "company": "INSURANCE SERVICES OFFICE, INC.",
+        "company_slug": "insurance-services-office-inc",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "PP-2011-RAVEH",
+        "percent_change": null,
+        "received_date": "2026-11-30",
+        "effective_date": "",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "VKNG-135162096",
+        "company": "DAIRYLAND COUNTY MUTUAL INSURANCE COMPANY OF TEXAS",
+        "company_slug": "dairyland-county-mutual-insurance-company-of-texas",
+        "line": "Auto",
+        "subtype": "Motorcycle",
+        "product": "Powersports",
+        "percent_change": 0.0,
+        "received_date": "2026-11-30",
+        "effective_date": "2026-12-15",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "GECC-135164348",
+        "company": "GEICO TEXAS COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "geico-texas-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Motorcycle",
+        "product": "406-Cycle Rate",
+        "percent_change": -5.0,
+        "received_date": "2026-11-30",
+        "effective_date": "2026-12-02",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "SWCM-135057705",
+        "company": "REDPOINT COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "redpoint-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Superior Rate 12/2026",
+        "percent_change": 0.0,
+        "received_date": "2026-11-25",
+        "effective_date": "2026-12-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "SWCM-135117311",
+        "company": "REDPOINT COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "redpoint-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "DriverIns Initial Rate 12/2026",
+        "percent_change": 0.0,
+        "received_date": "2026-11-25",
+        "effective_date": "2026-12-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "ALSE-135174868",
+        "company": "ALLSTATE TEXAS LLOYD'S",
+        "company_slug": "allstate-texas-lloyd-s",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "ATL REN",
+        "percent_change": 0.3,
+        "received_date": "2026-11-25",
+        "effective_date": "2026-12-07",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "ALSE-135175281",
+        "company": "ALLSTATE INDEMNITY COMPANY",
+        "company_slug": "allstate-indemnity-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "AI REN",
+        "percent_change": 0.6,
+        "received_date": "2026-11-25",
+        "effective_date": "2026-12-07",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "ALSE-135175418",
+        "company": "ALLSTATE INSURANCE COMPANY",
+        "company_slug": "allstate-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "AIC REN",
+        "percent_change": 0.5,
+        "received_date": "2026-11-25",
+        "effective_date": "2026-12-07",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "ISOF-135172655",
+        "company": "INSURANCE SERVICES OFFICE, INC.",
+        "company_slug": "insurance-services-office-inc",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "PP-2014-RAVLP",
+        "percent_change": null,
+        "received_date": "2026-11-24",
+        "effective_date": "",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "GEIN-135174469",
+        "company": "GERMANIA FIRE & CASUALTY COMPANY",
+        "company_slug": "germania-fire-casualty-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Personal Auto",
+        "percent_change": 0.0,
+        "received_date": "2026-11-24",
+        "effective_date": "2026-12-15",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "ALSE-135174703",
+        "company": "ALLSTATE VEHICLE AND PROPERTY INSURANCE COMPANY",
+        "company_slug": "allstate-vehicle-and-property-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "AVPIC CON",
+        "percent_change": 2.0,
+        "received_date": "2026-11-24",
+        "effective_date": "2026-12-07",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "GEIN-135174469",
+        "company": "GERMANIA INSURANCE COMPANY",
+        "company_slug": "germania-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Personal Auto",
+        "percent_change": 0.0,
+        "received_date": "2026-11-24",
+        "effective_date": "2026-12-15",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "ALSE-135173519",
+        "company": "ALLSTATE INDEMNITY COMPANY",
+        "company_slug": "allstate-indemnity-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "AI CON",
+        "percent_change": 9.7,
+        "received_date": "2026-11-24",
+        "effective_date": "2026-12-07",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "ALSE-135174429",
+        "company": "ALLSTATE INSURANCE COMPANY",
+        "company_slug": "allstate-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "AIC CON",
+        "percent_change": 3.2,
+        "received_date": "2026-11-24",
+        "effective_date": "2026-12-07",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "GEIN-135174469",
+        "company": "GERMANIA SELECT INSURANCE COMPANY",
+        "company_slug": "germania-select-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Personal Auto",
+        "percent_change": 0.0,
+        "received_date": "2026-11-24",
+        "effective_date": "2026-12-15",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "AMMH-135155128",
+        "company": "AMERICAN MODERN PROPERTY AND CASUALTY INSURANCE COMPANY",
+        "company_slug": "american-modern-property-and-casualty-insurance-company",
+        "line": "Auto",
+        "subtype": "Motorcycle",
+        "product": "Motorsports Program",
+        "percent_change": -10.4,
+        "received_date": "2026-11-23",
+        "effective_date": "2027-07-18",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "TRUW-135079834",
+        "company": "TRUSTED RESOURCE UNDERWRITERS EXCHANGE",
+        "company_slug": "trusted-resource-underwriters-exchange",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "TRUE TX HO3 Rate/Rule",
+        "percent_change": 0.0,
+        "received_date": "2026-11-19",
+        "effective_date": "2027-01-13",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "FDLY-135167199",
+        "company": "STILLWATER INSURANCE COMPANY",
+        "company_slug": "stillwater-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Homeowners",
+        "percent_change": -0.7,
+        "received_date": "2026-11-19",
+        "effective_date": "2027-02-16",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "TWIA-135164755",
+        "company": "TEXAS FAIR PLAN ASSOCIATION",
+        "company_slug": "texas-fair-plan-association",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "TFPA 2027 Rate Filing - HomeOwner",
+        "percent_change": 1.2,
+        "received_date": "2026-11-19",
+        "effective_date": "2027-09-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "TWIA-135164754",
+        "company": "TEXAS FAIR PLAN ASSOCIATION",
+        "company_slug": "texas-fair-plan-association",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "TFPA 2027 Rate Filing - Condo",
+        "percent_change": -9.9,
+        "received_date": "2026-11-19",
+        "effective_date": "2027-09-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "TWIA-135164753",
+        "company": "TEXAS FAIR PLAN ASSOCIATION",
+        "company_slug": "texas-fair-plan-association",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "TFPA 2027 Rate Filing - Tenant",
+        "percent_change": -12.4,
+        "received_date": "2026-11-19",
+        "effective_date": "2027-09-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "TWIA-135164571",
+        "company": "TEXAS FAIR PLAN ASSOCIATION",
+        "company_slug": "texas-fair-plan-association",
+        "line": "Homeowners",
+        "subtype": "Dwelling",
+        "product": "TFPA 2027 Rate Filing - TDP",
+        "percent_change": -8.2,
+        "received_date": "2026-11-19",
+        "effective_date": "2027-09-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "HMSG-135165426",
+        "company": "HOME STATE COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "home-state-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "R7MM.PA.RR.120326",
+        "percent_change": 0.5,
+        "received_date": "2026-11-17",
+        "effective_date": "2027-01-14",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "ASPX-135140901",
+        "company": "AMERICAN BANKERS INSURANCE COMPANY OF FLORIDA",
+        "company_slug": "american-bankers-insurance-company-of-florida",
+        "line": "Homeowners",
+        "subtype": "Mobile Homeowners 04.0002",
+        "product": "Homeowners Plus Program",
+        "percent_change": 15.0,
+        "received_date": "2026-11-17",
+        "effective_date": "2027-03-02",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "NFNT-135165705",
+        "company": "INFINITY COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "infinity-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Kemper Auto BVP",
+        "percent_change": -0.6,
+        "received_date": "2026-11-17",
+        "effective_date": "2026-11-19",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "SAGE-135163184",
+        "company": "AUROS RECIPROCAL INSURANCE EXCHANGE",
+        "company_slug": "auros-reciprocal-insurance-exchange",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "HO Rate/Rule",
+        "percent_change": 0.0,
+        "received_date": "2026-11-16",
+        "effective_date": "2027-01-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "PERR-135155548",
+        "company": "ARBOR RECIPROCAL EXCHANGE COMPANY",
+        "company_slug": "arbor-reciprocal-exchange-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Texas Homeowners Program",
+        "percent_change": 10.5,
+        "received_date": "2026-11-16",
+        "effective_date": "2027-02-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "USAA-135162125",
+        "company": "USAA CASUALTY INSURANCE COMPANY",
+        "company_slug": "usaa-casualty-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Personal Auto",
+        "percent_change": 0.0,
+        "received_date": "2026-11-16",
+        "effective_date": "2027-01-25",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "USAA-135162125",
+        "company": "UNITED SERVICES AUTOMOBILE ASSOCIATION",
+        "company_slug": "united-services-automobile-association",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Personal Auto",
+        "percent_change": 0.0,
+        "received_date": "2026-11-16",
+        "effective_date": "2027-01-25",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "USAA-135162125",
+        "company": "USAA GENERAL INDEMNITY COMPANY",
+        "company_slug": "usaa-general-indemnity-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Personal Auto",
+        "percent_change": 0.0,
+        "received_date": "2026-11-16",
+        "effective_date": "2027-01-25",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "USAA-135162125",
+        "company": "GARRISON PROPERTY AND CASUALTY INSURANCE COMPANY",
+        "company_slug": "garrison-property-and-casualty-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Personal Auto",
+        "percent_change": 0.0,
+        "received_date": "2026-11-16",
+        "effective_date": "2027-01-25",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "SAGE-135161520",
+        "company": "ELEVATE RECIPROCAL EXCHANGE",
+        "company_slug": "elevate-reciprocal-exchange",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "HO Rate/Rule",
+        "percent_change": -6.0,
+        "received_date": "2026-11-13",
+        "effective_date": "2027-01-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "SAGE-135161520",
+        "company": "SURECHOICE UNDERWRITERS RECIPROCAL EXCHANGE",
+        "company_slug": "surechoice-underwriters-reciprocal-exchange",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "HO Rate/Rule",
+        "percent_change": -3.5,
+        "received_date": "2026-11-13",
+        "effective_date": "2027-01-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "SAGE-135162267",
+        "company": "SAFEPORT INSURANCE COMPANY",
+        "company_slug": "safeport-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "HO Rate/Rule",
+        "percent_change": -5.0,
+        "received_date": "2026-11-13",
+        "effective_date": "2027-01-01",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "OAMF-135160667",
+        "company": "OLD AMERICAN COUNTY MUTUAL FIRE INSURANCE COMPANY",
+        "company_slug": "old-american-county-mutual-fire-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "AEG26-226 R",
+        "percent_change": 0.1,
+        "received_date": "2026-11-13",
+        "effective_date": "2026-11-15",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "HMSS-135157936",
+        "company": "HOMESITE INSURANCE COMPANY",
+        "company_slug": "homesite-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Homeowners Program",
+        "percent_change": 0.0,
+        "received_date": "2026-11-11",
+        "effective_date": "2026-12-16",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "HMSS-135158025",
+        "company": "HOMESITE INSURANCE COMPANY",
+        "company_slug": "homesite-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Homeowners Program",
+        "percent_change": 0.0,
+        "received_date": "2026-11-11",
+        "effective_date": "2026-12-16",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "HMSS-135156679",
+        "company": "HOMESITE INDEMNITY COMPANY",
+        "company_slug": "homesite-indemnity-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "GNA Renters",
+        "percent_change": 0.0,
+        "received_date": "2026-11-10",
+        "effective_date": "2026-12-16",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "FCLH-135154326",
+        "company": "FIRST CHICAGO INSURANCE COMPANY",
+        "company_slug": "first-chicago-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Texas Lonestar Maverick Auto Program",
+        "percent_change": 0.0,
+        "received_date": "2026-11-06",
+        "effective_date": "2026-11-26",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "CLEA-135153007",
+        "company": "CLEARCOVER INSURANCE COMPANY",
+        "company_slug": "clearcover-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Texas Auto 2026",
+        "percent_change": 3.4,
+        "received_date": "2026-11-06",
+        "effective_date": "2026-11-09",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "GMMX-135153589",
+        "company": "IMPERIAL FIRE AND CASUALTY INSURANCE COMPANY",
+        "company_slug": "imperial-fire-and-casualty-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "TX IFAC C360 HO Rates",
+        "percent_change": 0.0,
+        "received_date": "2026-11-06",
+        "effective_date": "2027-03-15",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "ANPC-135146094",
+        "company": "AMERICAN NATIONAL COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "american-national-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Personal Automobile",
+        "percent_change": 0.0,
+        "received_date": "2026-11-06",
+        "effective_date": "2027-01-23",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "CNNB-135153286",
+        "company": "CINCINNATI INSURANCE COMPANY, THE",
+        "company_slug": "cincinnati-insurance-company-the",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "SRC FILING - TX CIC AUTO",
+        "percent_change": 0.0,
+        "received_date": "2026-11-06",
+        "effective_date": "2026-11-06",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "NWPP-G135148275",
+        "company": "COLONIAL COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "colonial-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Personal Auto",
+        "percent_change": 0.0,
+        "received_date": "2026-11-06",
+        "effective_date": "2026-11-09",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "CNNB-135153287",
+        "company": "CINCINNATI CASUALTY COMPANY, THE",
+        "company_slug": "cincinnati-casualty-company-the",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "SRC FILING - TX CCC AUTO",
+        "percent_change": 0.0,
+        "received_date": "2026-11-06",
+        "effective_date": "2026-11-06",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "CNNB-135153277",
+        "company": "CINCINNATI CASUALTY COMPANY, THE",
+        "company_slug": "cincinnati-casualty-company-the",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "SRC FILING - TX CCC HOME",
+        "percent_change": null,
+        "received_date": "2026-11-06",
+        "effective_date": "2026-11-06",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "NWPP-G135148275",
+        "company": "NATIONWIDE MUTUAL INSURANCE COMPANY",
+        "company_slug": "nationwide-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Personal Auto",
+        "percent_change": 0.0,
+        "received_date": "2026-11-06",
+        "effective_date": "2026-11-09",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "HIPO-134870750",
+        "company": "SPINNAKER INSURANCE COMPANY",
+        "company_slug": "spinnaker-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "HO3 Rate Rule Filing",
+        "percent_change": 2.5,
+        "received_date": "2026-11-05",
+        "effective_date": "2026-12-16",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "FAIG-135144890",
+        "company": "FARMERS TEXAS COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "farmers-texas-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Auto 5.0 New Product Launch",
+        "percent_change": 0.0,
+        "received_date": "2026-11-05",
+        "effective_date": "2026-11-21",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "FARM-135143790",
+        "company": "FARMERS TEXAS COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "farmers-texas-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Auto 5.0",
+        "percent_change": 0.0,
+        "received_date": "2026-11-04",
+        "effective_date": "2026-11-21",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "AINS-135148513",
+        "company": "ALINSCO INSURANCE COMPANY",
+        "company_slug": "alinsco-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "TX_PPA",
+        "percent_change": 2.2,
+        "received_date": "2026-11-03",
+        "effective_date": "2026-11-05",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "CNNB-135149083",
+        "company": "CINCINNATI INSURANCE COMPANY, THE",
+        "company_slug": "cincinnati-insurance-company-the",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "SRC FILING - TX CIC HOME",
+        "percent_change": 0.0,
+        "received_date": "2026-11-03",
+        "effective_date": "2026-11-06",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "OAMF-135147848",
+        "company": "OLD AMERICAN COUNTY MUTUAL FIRE INSURANCE COMPANY",
+        "company_slug": "old-american-county-mutual-fire-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "BFI21-426 R",
+        "percent_change": 3.3,
+        "received_date": "2026-11-03",
+        "effective_date": "2026-11-05",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "AMMA-135146930",
+        "company": "AMICA PROPERTY AND CASUALTY INSURANCE COMPANY",
+        "company_slug": "amica-property-and-casualty-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "TX-A-27-3-RP",
+        "percent_change": -2.9,
+        "received_date": "2026-11-02",
+        "effective_date": "2027-01-01",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "HMSG-135146711",
+        "company": "HOME STATE COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "home-state-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "PW.PA.RR.110326",
+        "percent_change": -2.1,
+        "received_date": "2026-11-02",
+        "effective_date": "2026-11-03",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "HMSG-135146840",
+        "company": "HOME STATE COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "home-state-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "SNAP.PA.RR.110326",
+        "percent_change": -2.1,
+        "received_date": "2026-11-02",
+        "effective_date": "2026-11-03",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "OAMF-135144792",
+        "company": "OLD AMERICAN COUNTY MUTUAL FIRE INSURANCE COMPANY",
+        "company_slug": "old-american-county-mutual-fire-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "BFI21-326 R",
+        "percent_change": 0.0,
+        "received_date": "2026-10-30",
+        "effective_date": "2026-11-01",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "PRGS-135129999",
+        "company": "PROGRESSIVE COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "progressive-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "TX 202602A RR",
+        "percent_change": 0.0,
+        "received_date": "2026-10-29",
+        "effective_date": "2026-10-30",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "PRGS-135095688",
+        "company": "PROGRESSIVE COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "progressive-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "TX 202602D RR",
+        "percent_change": 0.0,
+        "received_date": "2026-10-29",
+        "effective_date": "2026-10-30",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "FCLH-135142185",
+        "company": "FIRST CHICAGO INSURANCE COMPANY",
+        "company_slug": "first-chicago-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Texas Lonestar Maverick Auto Program",
+        "percent_change": 0.0,
+        "received_date": "2026-10-28",
+        "effective_date": "2026-11-06",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "ASRN-135138949",
+        "company": "ASSURANCEAMERICA INSURANCE COMPANY",
+        "company_slug": "assuranceamerica-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "TX AAIC Prismo",
+        "percent_change": 28.3,
+        "received_date": "2026-10-27",
+        "effective_date": "2026-10-27",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "ISOF-135140641",
+        "company": "INSURANCE SERVICES OFFICE, INC.",
+        "company_slug": "insurance-services-office-inc",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "PP-2020-RAV20",
+        "percent_change": null,
+        "received_date": "2026-10-27",
+        "effective_date": "",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "THSP-135139953",
+        "company": "TOWER HILL PRIME INSURANCE COMPANY",
+        "company_slug": "tower-hill-prime-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Homeowner",
+        "percent_change": 0.0,
+        "received_date": "2026-10-27",
+        "effective_date": "2026-11-27",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "ASRN-135138863",
+        "company": "INSUREMAX INSURANCE COMPANY",
+        "company_slug": "insuremax-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "TX IMIC Prismo",
+        "percent_change": 23.2,
+        "received_date": "2026-10-27",
+        "effective_date": "2026-10-27",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "MILE-135121441",
+        "company": "CIMARRON INSURANCE COMPANY, INC.",
+        "company_slug": "cimarron-insurance-company-inc",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Mile Auto - TX No Odo",
+        "percent_change": 0.0,
+        "received_date": "2026-10-27",
+        "effective_date": "2026-12-26",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "ISOF-135138784",
+        "company": "INSURANCE SERVICES OFFICE, INC.",
+        "company_slug": "insurance-services-office-inc",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "PP-2008-R08VS",
+        "percent_change": null,
+        "received_date": "2026-10-26",
+        "effective_date": "",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "THSP-135118664",
+        "company": "TOWER HILL PRIME INSURANCE COMPANY",
+        "company_slug": "tower-hill-prime-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Homeowner",
+        "percent_change": null,
+        "received_date": "2026-10-23",
+        "effective_date": "2026-11-27",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "THSP-135118658",
+        "company": "TOWER HILL PRIME INSURANCE COMPANY",
+        "company_slug": "tower-hill-prime-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Homeowner",
+        "percent_change": 0.0,
+        "received_date": "2026-10-23",
+        "effective_date": "2026-11-27",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "THSP-135118649",
+        "company": "TOWER HILL PRIME INSURANCE COMPANY",
+        "company_slug": "tower-hill-prime-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Mobile Homeowners 04.0002",
+        "product": "Manufactured Home",
+        "percent_change": 0.0,
+        "received_date": "2026-10-23",
+        "effective_date": "2026-11-27",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "MERY-135123497",
+        "company": "MERCURY COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "mercury-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "TX PPA RL49 RR",
+        "percent_change": 0.0,
+        "received_date": "2026-10-23",
+        "effective_date": "2026-10-23",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "ALSE-135135433",
+        "company": "ALLSTATE PROPERTY AND CASUALTY INSURANCE COMPANY",
+        "company_slug": "allstate-property-and-casualty-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "APC PPA",
+        "percent_change": 1.6,
+        "received_date": "2026-10-22",
+        "effective_date": "2026-10-26",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "ALSE-135136246",
+        "company": "ALLSTATE COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "allstate-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "ACM PPA (Access)",
+        "percent_change": 11.6,
+        "received_date": "2026-10-22",
+        "effective_date": "2026-10-26",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "ALSE-135136057",
+        "company": "ALLSTATE FIRE AND CASUALTY INSURANCE COMPANY",
+        "company_slug": "allstate-fire-and-casualty-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "AFCIC PPA",
+        "percent_change": 6.0,
+        "received_date": "2026-10-22",
+        "effective_date": "2026-10-26",
+        "status": "Closed"
+      }
+    ],
+    "rate_cuts": [
+      {
+        "serff_id": "SPIS-134789592",
+        "company": "VAULT RECIPROCAL EXCHANGE",
+        "company_slug": "vault-reciprocal-exchange",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "VRE Homeowners",
+        "percent_change": -29.7,
+        "received_date": "2026-01-06",
+        "effective_date": "2026-03-26",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "OAMF-134404755",
+        "company": "OLD AMERICAN COUNTY MUTUAL FIRE INSURANCE COMPANY",
+        "company_slug": "old-american-county-mutual-fire-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "CGA24-025 R",
+        "percent_change": -25.6,
+        "received_date": "2025-02-05",
+        "effective_date": "2025-02-05",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "TWIA-134850673",
+        "company": "TEXAS FAIR PLAN ASSOCIATION",
+        "company_slug": "texas-fair-plan-association",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "TFPA 2026 Rate Filing - Tenant",
+        "percent_change": -25.0,
+        "received_date": "2026-02-23",
+        "effective_date": "2026-09-01",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "GMMX-134875790",
+        "company": "IMPERIAL FIRE AND CASUALTY INSURANCE COMPANY",
+        "company_slug": "imperial-fire-and-casualty-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "TX IFAC C360 PPA Rates",
+        "percent_change": -20.9,
+        "received_date": "2026-03-12",
+        "effective_date": "2026-04-20",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "GMMX-134657789",
+        "company": "IMPERIAL FIRE AND CASUALTY INSURANCE COMPANY",
+        "company_slug": "imperial-fire-and-casualty-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "TX IFAC C360 PPA Rate Filing",
+        "percent_change": -19.7,
+        "received_date": "2025-09-04",
+        "effective_date": "2025-09-29",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "VSGP-135036634",
+        "company": "TREXIS INSURANCE CORPORATION",
+        "company_slug": "trexis-insurance-corporation",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "TX TIC 262 Rates",
+        "percent_change": -19.1,
+        "received_date": "2026-07-31",
+        "effective_date": "2026-08-03",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "PARE-135059830",
+        "company": "GATEWAY INSURANCE COMPANY",
+        "company_slug": "gateway-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Trinity Private Passenger Auto",
+        "percent_change": -18.6,
+        "received_date": "2026-08-31",
+        "effective_date": "2026-09-01",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "OAMF-135073343",
+        "company": "OLD AMERICAN COUNTY MUTUAL FIRE INSURANCE COMPANY",
+        "company_slug": "old-american-county-mutual-fire-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "AEG26-126 R",
+        "percent_change": -17.8,
+        "received_date": "2026-09-01",
+        "effective_date": "2026-09-01",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "PERR-134907153",
+        "company": "VISION INSURANCE COMPANY",
+        "company_slug": "vision-insurance-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Texas Company 76 Rate Change Effective April 13, 2026",
+        "percent_change": -17.6,
+        "received_date": "2026-04-10",
+        "effective_date": "2026-04-13",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "CESP-135046010",
+        "company": "CENTAURI SPECIALTY INSURANCE COMPANY",
+        "company_slug": "centauri-specialty-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Texas HO3 Program Rate Adjustment",
+        "percent_change": -17.0,
+        "received_date": "2026-09-01",
+        "effective_date": "2026-09-22",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "THSP-135093280",
+        "company": "TOWER HILL PRIME INSURANCE COMPANY",
+        "company_slug": "tower-hill-prime-insurance-company",
+        "line": "Homeowners",
+        "subtype": "Mobile Homeowners 04.0002",
+        "product": "Manufactured Home",
+        "percent_change": -16.9,
+        "received_date": "2026-09-30",
+        "effective_date": "2026-11-01",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "CMOC-134919336",
+        "company": "CIMARRON INSURANCE COMPANY, INC.",
+        "company_slug": "cimarron-insurance-company-inc",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Lumen Select TX Personal Auto",
+        "percent_change": -16.8,
+        "received_date": "2026-04-24",
+        "effective_date": "2026-04-27",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "HMSS-134596878",
+        "company": "MIDVALE INDEMNITY COMPANY",
+        "company_slug": "midvale-indemnity-company",
+        "line": "Auto",
+        "subtype": "Personal Auto",
+        "product": "Private Passenger Auto Program",
+        "percent_change": -15.7,
+        "received_date": "2025-07-10",
+        "effective_date": "2025-09-10",
+        "status": "Closed"
+      },
+      {
+        "serff_id": "NWPP-G135199800",
+        "company": "COLONIAL COUNTY MUTUAL INSURANCE COMPANY",
+        "company_slug": "colonial-county-mutual-insurance-company",
+        "line": "Auto",
+        "subtype": "Recreational Vehicle (RV)",
+        "product": "Powersports",
+        "percent_change": -15.1,
+        "received_date": "2026-12-17",
+        "effective_date": "2027-02-20",
+        "status": "Pending"
+      },
+      {
+        "serff_id": "AMSI-134794225",
+        "company": "ASI LLOYDS",
+        "company_slug": "asi-lloyds",
+        "line": "Homeowners",
+        "subtype": "Homeowners",
+        "product": "Homeowners",
+        "percent_change": -15.0,
+        "received_date": "2026-12-09",
+        "effective_date": "2026-12-09",
+        "status": "Pending"
+      }
+    ]
+  },
+  "fema_overview": {
+    "sample_size": 4000,
+    "states_count": 35,
+    "national_monthly": [
+      {
+        "date": "2026-09-01",
+        "label": "2026-09",
+        "value": 12754303.33,
+        "claims": 1417
+      },
+      {
+        "date": "2026-10-01",
+        "label": "2026-10",
+        "value": 9233743.54,
+        "claims": 993
+      },
+      {
+        "date": "2026-11-01",
+        "label": "2026-11",
+        "value": 6905407.39,
+        "claims": 1590
+      }
+    ],
+    "top_states": [
+      {
+        "state": "FL",
+        "claims_sample": 1802,
+        "total_paid_sample": 12376110.39,
+        "avg_payout": 6867.99,
+        "top_zips": [
+          {
+            "zip": "32904",
+            "claims": 182
+          },
+          {
+            "zip": "32976",
+            "claims": 98
+          },
+          {
+            "zip": "32905",
+            "claims": 82
+          },
+          {
+            "zip": "32413",
+            "claims": 70
+          },
+          {
+            "zip": "32901",
+            "claims": 64
+          },
+          {
+            "zip": "32934",
+            "claims": 61
+          },
+          {
+            "zip": "32903",
+            "claims": 59
+          },
+          {
+            "zip": "32548",
+            "claims": 58
+          },
+          {
+            "zip": "32547",
+            "claims": 56
+          },
+          {
+            "zip": "34981",
+            "claims": 54
+          }
+        ]
+      },
+      {
+        "state": "NJ",
+        "claims_sample": 995,
+        "total_paid_sample": 7813754.51,
+        "avg_payout": 7853.02,
+        "top_zips": [
+          {
+            "zip": "08008",
+            "claims": 328
+          },
+          {
+            "zip": "08260",
+            "claims": 121
+          },
+          {
+            "zip": "08401",
+            "claims": 93
+          },
+          {
+            "zip": "08226",
+            "claims": 79
+          },
+          {
+            "zip": "07760",
+            "claims": 42
+          },
+          {
+            "zip": "08406",
+            "claims": 34
+          },
+          {
+            "zip": "08243",
+            "claims": 31
+          },
+          {
+            "zip": "08402",
+            "claims": 30
+          },
+          {
+            "zip": "08050",
+            "claims": 27
+          },
+          {
+            "zip": "08736",
+            "claims": 16
+          }
+        ]
+      },
+      {
+        "state": "NE",
+        "claims_sample": 150,
+        "total_paid_sample": 3094716.82,
+        "avg_payout": 20631.45,
+        "top_zips": [
+          {
+            "zip": "68117",
+            "claims": 57
+          },
+          {
+            "zip": "68136",
+            "claims": 14
+          },
+          {
+            "zip": "68124",
+            "claims": 9
+          },
+          {
+            "zip": "68137",
+            "claims": 9
+          },
+          {
+            "zip": "68144",
+            "claims": 6
+          },
+          {
+            "zip": "68127",
+            "claims": 5
+          },
+          {
+            "zip": "68106",
+            "claims": 5
+          },
+          {
+            "zip": "68114",
+            "claims": 4
+          },
+          {
+            "zip": "68154",
+            "claims": 4
+          },
+          {
+            "zip": "68521",
+            "claims": 4
+          }
+        ]
+      },
+      {
+        "state": "NY",
+        "claims_sample": 189,
+        "total_paid_sample": 1748364.76,
+        "avg_payout": 9250.61,
+        "top_zips": [
+          {
+            "zip": "11520",
+            "claims": 32
+          },
+          {
+            "zip": "11757",
+            "claims": 16
+          },
+          {
+            "zip": "11770",
+            "claims": 16
+          },
+          {
+            "zip": "11558",
+            "claims": 11
+          },
+          {
+            "zip": "11758",
+            "claims": 11
+          },
+          {
+            "zip": "11692",
+            "claims": 9
+          },
+          {
+            "zip": "11414",
+            "claims": 8
+          },
+          {
+            "zip": "11710",
+            "claims": 7
+          },
+          {
+            "zip": "11561",
+            "claims": 6
+          },
+          {
+            "zip": "11518",
+            "claims": 6
+          }
+        ]
+      },
+      {
+        "state": "AZ",
+        "claims_sample": 247,
+        "total_paid_sample": 1318644.98,
+        "avg_payout": 5338.64,
+        "top_zips": [
+          {
+            "zip": "86326",
+            "claims": 57
+          },
+          {
+            "zip": "86336",
+            "claims": 44
+          },
+          {
+            "zip": "86322",
+            "claims": 41
+          },
+          {
+            "zip": "86335",
+            "claims": 19
+          },
+          {
+            "zip": "86325",
+            "claims": 18
+          },
+          {
+            "zip": "86001",
+            "claims": 11
+          },
+          {
+            "zip": "85541",
+            "claims": 9
+          },
+          {
+            "zip": "86017",
+            "claims": 9
+          },
+          {
+            "zip": "85255",
+            "claims": 7
+          },
+          {
+            "zip": "86442",
+            "claims": 6
+          }
+        ]
+      },
+      {
+        "state": "CA",
+        "claims_sample": 70,
+        "total_paid_sample": 495299.6,
+        "avg_payout": 7075.71,
+        "top_zips": [
+          {
+            "zip": "92663",
+            "claims": 12
+          },
+          {
+            "zip": "90742",
+            "claims": 12
+          },
+          {
+            "zip": "92649",
+            "claims": 11
+          },
+          {
+            "zip": "90265",
+            "claims": 7
+          },
+          {
+            "zip": "90277",
+            "claims": 5
+          },
+          {
+            "zip": "92661",
+            "claims": 5
+          },
+          {
+            "zip": "92651",
+            "claims": 4
+          },
+          {
+            "zip": "92109",
+            "claims": 3
+          },
+          {
+            "zip": "90803",
+            "claims": 3
+          },
+          {
+            "zip": "92277",
+            "claims": 2
+          }
+        ]
+      },
+      {
+        "state": "NM",
+        "claims_sample": 60,
+        "total_paid_sample": 364201.01,
+        "avg_payout": 6070.02,
+        "top_zips": [
+          {
+            "zip": "87410",
+            "claims": 18
+          },
+          {
+            "zip": "87401",
+            "claims": 11
+          },
+          {
+            "zip": "87520",
+            "claims": 5
+          },
+          {
+            "zip": "87413",
+            "claims": 5
+          },
+          {
+            "zip": "87732",
+            "claims": 5
+          },
+          {
+            "zip": "87701",
+            "claims": 3
+          },
+          {
+            "zip": "88101",
+            "claims": 2
+          },
+          {
+            "zip": "87723",
+            "claims": 1
+          },
+          {
+            "zip": "87832",
+            "claims": 1
+          },
+          {
+            "zip": "87552",
+            "claims": 1
+          }
+        ]
+      },
+      {
+        "state": "TX",
+        "claims_sample": 22,
+        "total_paid_sample": 304437.04,
+        "avg_payout": 13838.05,
+        "top_zips": [
+          {
+            "zip": "78578",
+            "claims": 2
+          },
+          {
+            "zip": "78363",
+            "claims": 2
+          },
+          {
+            "zip": "79707",
+            "claims": 2
+          },
+          {
+            "zip": "78332",
+            "claims": 1
+          },
+          {
+            "zip": "78375",
+            "claims": 1
+          },
+          {
+            "zip": "78598",
+            "claims": 1
+          },
+          {
+            "zip": "78520",
+            "claims": 1
+          },
+          {
+            "zip": "78043",
+            "claims": 1
+          },
+          {
+            "zip": "77642",
+            "claims": 1
+          },
+          {
+            "zip": "79022",
+            "claims": 1
+          }
+        ]
+      },
+      {
+        "state": "CO",
+        "claims_sample": 94,
+        "total_paid_sample": 293948.54,
+        "avg_payout": 3127.11,
+        "top_zips": [
+          {
+            "zip": "81147",
+            "claims": 32
+          },
+          {
+            "zip": "81301",
+            "claims": 29
+          },
+          {
+            "zip": "81144",
+            "claims": 16
+          },
+          {
+            "zip": "81154",
+            "claims": 7
+          },
+          {
+            "zip": "81323",
+            "claims": 2
+          },
+          {
+            "zip": "81132",
+            "claims": 2
+          },
+          {
+            "zip": "81401",
+            "claims": 2
+          },
+          {
+            "zip": "81326",
+            "claims": 1
+          },
+          {
+            "zip": "81122",
+            "claims": 1
+          },
+          {
+            "zip": "81328",
+            "claims": 1
+          }
+        ]
+      },
+      {
+        "state": "GA",
+        "claims_sample": 102,
+        "total_paid_sample": 204332.25,
+        "avg_payout": 2003.26,
+        "top_zips": [
+          {
+            "zip": "30555",
+            "claims": 34
+          },
+          {
+            "zip": "30513",
+            "claims": 29
+          },
+          {
+            "zip": "30559",
+            "claims": 19
+          },
+          {
+            "zip": "30541",
+            "claims": 12
+          },
+          {
+            "zip": "30522",
+            "claims": 5
+          },
+          {
+            "zip": "30540",
+            "claims": 1
+          },
+          {
+            "zip": "30134",
+            "claims": 1
+          },
+          {
+            "zip": "30904",
+            "claims": 1
+          }
+        ]
+      },
+      {
+        "state": "VA",
+        "claims_sample": 40,
+        "total_paid_sample": 184769.42,
+        "avg_payout": 4619.24,
+        "top_zips": [
+          {
+            "zip": "23072",
+            "claims": 12
+          },
+          {
+            "zip": "23336",
+            "claims": 7
+          },
+          {
+            "zip": "23451",
+            "claims": 4
+          },
+          {
+            "zip": "23704",
+            "claims": 2
+          },
+          {
+            "zip": "23662",
+            "claims": 2
+          },
+          {
+            "zip": "23321",
+            "claims": 2
+          },
+          {
+            "zip": "23518",
+            "claims": 2
+          },
+          {
+            "zip": "20148",
+            "claims": 1
+          },
+          {
+            "zip": "22407",
+            "claims": 1
+          },
+          {
+            "zip": "22192",
+            "claims": 1
+          }
+        ]
+      },
+      {
+        "state": "UT",
+        "claims_sample": 7,
+        "total_paid_sample": 126162.3,
+        "avg_payout": 18023.19,
+        "top_zips": [
+          {
+            "zip": "84737",
+            "claims": 5
+          },
+          {
+            "zip": "84015",
+            "claims": 1
+          },
+          {
+            "zip": "84716",
+            "claims": 1
+          }
+        ]
+      },
+      {
+        "state": "DE",
+        "claims_sample": 56,
+        "total_paid_sample": 100863.22,
+        "avg_payout": 1801.13,
+        "top_zips": [
+          {
+            "zip": "19930",
+            "claims": 27
+          },
+          {
+            "zip": "19944",
+            "claims": 11
+          },
+          {
+            "zip": "19971",
+            "claims": 8
+          },
+          {
+            "zip": "19966",
+            "claims": 5
+          },
+          {
+            "zip": "19975",
+            "claims": 2
+          },
+          {
+            "zip": "19809",
+            "claims": 1
+          },
+          {
+            "zip": "19958",
+            "claims": 1
+          },
+          {
+            "zip": "19970",
+            "claims": 1
+          }
+        ]
+      },
+      {
+        "state": "SC",
+        "claims_sample": 5,
+        "total_paid_sample": 92029.89,
+        "avg_payout": 18405.98,
+        "top_zips": [
+          {
+            "zip": "29403",
+            "claims": 2
+          },
+          {
+            "zip": "29407",
+            "claims": 1
+          },
+          {
+            "zip": "29526",
+            "claims": 1
+          },
+          {
+            "zip": "29920",
+            "claims": 1
+          }
+        ]
+      },
+      {
+        "state": "MD",
+        "claims_sample": 19,
+        "total_paid_sample": 80403.8,
+        "avg_payout": 4231.78,
+        "top_zips": [
+          {
+            "zip": "21842",
+            "claims": 9
+          },
+          {
+            "zip": "21817",
+            "claims": 6
+          },
+          {
+            "zip": "21634",
+            "claims": 1
+          },
+          {
+            "zip": "21403",
+            "claims": 1
+          },
+          {
+            "zip": "21811",
+            "claims": 1
+          },
+          {
+            "zip": "20685",
+            "claims": 1
+          }
+        ]
+      },
+      {
+        "state": "NC",
+        "claims_sample": 40,
+        "total_paid_sample": 79401.63,
+        "avg_payout": 1985.04,
+        "top_zips": [
+          {
+            "zip": "27968",
+            "claims": 21
+          },
+          {
+            "zip": "27982",
+            "claims": 3
+          },
+          {
+            "zip": "27920",
+            "claims": 3
+          },
+          {
+            "zip": "28579",
+            "claims": 2
+          },
+          {
+            "zip": "28604",
+            "claims": 2
+          },
+          {
+            "zip": "27949",
+            "claims": 2
+          },
+          {
+            "zip": "28806",
+            "claims": 1
+          },
+          {
+            "zip": "27959",
+            "claims": 1
+          },
+          {
+            "zip": "28092",
+            "claims": 1
+          },
+          {
+            "zip": "28512",
+            "claims": 1
+          }
+        ]
+      },
+      {
+        "state": "TN",
+        "claims_sample": 19,
+        "total_paid_sample": 62000.0,
+        "avg_payout": 3263.16,
+        "top_zips": [
+          {
+            "zip": "37317",
+            "claims": 13
+          },
+          {
+            "zip": "37307",
+            "claims": 4
+          },
+          {
+            "zip": "37361",
+            "claims": 2
+          }
+        ]
+      },
+      {
+        "state": "IN",
+        "claims_sample": 2,
+        "total_paid_sample": 49395.32,
+        "avg_payout": 24697.66,
+        "top_zips": [
+          {
+            "zip": "47802",
+            "claims": 1
+          },
+          {
+            "zip": "46225",
+            "claims": 1
+          }
+        ]
+      },
+      {
+        "state": "MA",
+        "claims_sample": 20,
+        "total_paid_sample": 36680.99,
+        "avg_payout": 1834.05,
+        "top_zips": [
+          {
+            "zip": "02301",
+            "claims": 8
+          },
+          {
+            "zip": "02050",
+            "claims": 2
+          },
+          {
+            "zip": "02747",
+            "claims": 1
+          },
+          {
+            "zip": "01960",
+            "claims": 1
+          },
+          {
+            "zip": "02215",
+            "claims": 1
+          },
+          {
+            "zip": "02649",
+            "claims": 1
+          },
+          {
+            "zip": "02719",
+            "claims": 1
+          },
+          {
+            "zip": "02459",
+            "claims": 1
+          },
+          {
+            "zip": "02169",
+            "claims": 1
+          },
+          {
+            "zip": "02302",
+            "claims": 1
+          }
+        ]
+      },
+      {
+        "state": "LA",
+        "claims_sample": 16,
+        "total_paid_sample": 25816.98,
+        "avg_payout": 1613.56,
+        "top_zips": [
+          {
+            "zip": "70458",
+            "claims": 2
+          },
+          {
+            "zip": "70125",
+            "claims": 2
+          },
+          {
+            "zip": "70301",
+            "claims": 1
+          },
+          {
+            "zip": "70726",
+            "claims": 1
+          },
+          {
+            "zip": "70346",
+            "claims": 1
+          },
+          {
+            "zip": "70586",
+            "claims": 1
+          },
+          {
+            "zip": "70460",
+            "claims": 1
+          },
+          {
+            "zip": "70816",
+            "claims": 1
+          },
+          {
+            "zip": "70769",
+            "claims": 1
+          },
+          {
+            "zip": "70127",
+            "claims": 1
+          }
+        ]
+      }
+    ]
+  }
+}

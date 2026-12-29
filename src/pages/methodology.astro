@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Public Data Methodology | Kartesyo"
+  description="How Kartesyo collects, normalizes, and verifies 100% public-domain U.S. government open data on deterministic schedules."
+>
+  <article class="max-w-3xl article-prose">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-muted mb-1">Methodology</p>
+    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink mb-4">
+      How Kartesyo Tracks Public-Domain Data
+    </h1>
+    <p>
+      Kartesyo tracks real-world changes over time—insurance rate filings, inflation indexes, flood claim trends, and consumer safety recalls—exclusively using <strong>official, deterministic public-domain government APIs and open datasets</strong>.
+    </p>
+
+    <h2>Official Data Sources</h2>
+    <ul>
+      <li><strong>Federal Reserve Bank of St. Louis (FRED) &amp; Freddie Mac</strong>: Weekly 30-Year &amp; 15-Year Fixed Mortgage averages (<code>MORTGAGE30US</code>, <code>MORTGAGE15US</code>), Federal Reserve Target Rate (<code>DFEDTARU</code>), 10-Year Treasury Yield (<code>DGS10</code>), and U.S. Median Home Sales Price (<code>MSPUS</code>).</li>
+      <li><strong>CFPB HMDA Public Data Browser API</strong>: Federal Home Mortgage Disclosure Act originated loan counts and dollar volumes by U.S. state.</li>
+      <li><strong>U.S. Bureau of Labor Statistics (BLS Public API v2)</strong>: Monthly Consumer Price Index for Motor Vehicle Insurance (Series <code>CUUR0000SETE</code>).</li>
+      <li><strong>Texas Department of Insurance (TDI)</strong>: Official <em>Home and auto rate filings</em> open dataset via <code>data.texas.gov</code> (Socrata dataset <code>iubg-btfs</code>), including exact SERFF tracking identifiers and filing statuses.</li>
+      <li><strong>OpenFEMA API v3</strong>: National Flood Insurance Program (NFIP) historical claim records aggregated by state and ZIP code without personal policyholder identifiers.</li>
+      <li><strong>U.S. FDA openFDA Enforcement API</strong>: Official Food, Drug, and Medical Device recall enforcement reports and monthly recall counts.</li>
+      <li><strong>U.S. CPSC SaferProducts API</strong>: Consumer product safety recalls published by the Consumer Product Safety Commission.</li>
+    </ul>
+
+    <h2>Deterministic Pipeline &amp; Performance</h2>
+    <p>
+      Data is refreshed on scheduled deterministic runs, validated into compact JSON snapshots, and statically pre-rendered into clean HTML pages with zero framework bloat—delivering sub-second mobile load times and verifiable citations on every single record.
+    </p>
+  </article>
+</BaseLayout>

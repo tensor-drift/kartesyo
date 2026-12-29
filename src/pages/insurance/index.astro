@@ -1,0 +1,278 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RobinhoodChart from "../../components/RobinhoodChart.astro";
+import Sparkline from "../../components/Sparkline.astro";
+import LegalDisclaimer from "../../components/LegalDisclaimer.astro";
+import {
+  getInsuranceSummary,
+  getInsuranceCompanies,
+  getInsuranceStatesFema,
+  US_STATE_NAMES,
+  fmtPct,
+  fmtCurrency,
+  fmtNum,
+  fmtShortDate,
+} from "../../lib/data";
+
+const ins = getInsuranceSummary();
+const { companies } = getInsuranceCompanies();
+const { states } = getInsuranceStatesFema();
+
+const filings = ins.texas_overview.recent_filings;
+const topCompanies = companies.slice(0, 30);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  name: "Kartesyo U.S. Auto, Home & Flood Insurance Rate Tracker",
+  description:
+    "Public-domain time series of U.S. Motor Vehicle Insurance CPI (BLS), Texas Department of Insurance home & auto rate filings, and OpenFEMA NFIP flood claims.",
+  url: "https://kartesyo.com/insurance/",
+  isAccessibleForFree: true,
+  license: "https://creativecommons.org/publicdomain/zero/1.0/",
+};
+---
+
+<BaseLayout
+  title="U.S. Auto & Home Insurance Rate Hike Tracker (2026) | Kartesyo"
+  description="Track live U.S. auto insurance inflation (BLS CPI), Texas home & auto rate filings by insurer with official SERFF IDs, and state-by-state FEMA flood insurance claims."
+  activeNav="insurance"
+  jsonLd={jsonLd}
+>
+  <header class="mb-5">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-muted">
+      Insurance Rate &amp; Risk Intelligence
+    </p>
+    <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
+      Auto, Home &amp; Flood Insurance Tracker
+    </h1>
+    <p class="mt-1.5 text-sm text-ink-muted max-w-2xl">
+      Public-domain rate filings, national insurance inflation, and state flood claims updated deterministically from official U.S. government APIs.
+    </p>
+  </header>
+
+  <!-- Primary Interactive Chart: BLS Auto Insurance CPI -->
+  <div class="space-y-5">
+    <RobinhoodChart
+      id="ins-bls-cpi"
+      eyebrow="National Index · U.S. Bureau of Labor Statistics"
+      title="Motor Vehicle Insurance CPI (U.S. City Average)"
+      subtitle="Select timeframe below to recalculate percentage change · Drag line to scrub monthly history"
+      points={ins.bls_auto_cpi.series}
+      unit="index"
+      invertSentiment={true}
+      defaultRange="3Y"
+      eli5={{
+        summary: "This official government index measures how much U.S. households pay for car insurance over time—higher numbers mean higher average premiums nationwide.",
+        whenUp: "Auto insurance bills are climbing across the country, usually because repair labor, replacement parts, and severe-weather claims cost insurers more.",
+        whenDown: "Premium inflation is easing—making it a stronger moment to compare quotes and check if competing insurers lowered rates.",
+      }}
+    />
+
+    <!-- Secondary Interactive Chart: TX Monthly Average Filed Rate Change -->
+    <RobinhoodChart
+      id="ins-tx-monthly"
+      eyebrow="State Rate Filings · Texas Dept. of Insurance (data.texas.gov)"
+      title="Average Filed Home & Auto Rate Change (Texas)"
+      subtitle="Mean monthly percentage change across tracked Texas Department of Insurance filings"
+      points={ins.texas_overview.monthly_series}
+      unit="percent"
+      invertSentiment={true}
+      defaultRange="1Y"
+      eli5={{
+        summary: "Before raising or lowering Texas home or car insurance prices, insurers file their planned percentage change with state regulators. This line averages those filings each month.",
+        whenUp: "Carriers are submitting larger average price hikes to Texas regulators—a leading indicator that policy renewals over the next 3–6 months may jump.",
+        whenDown: "Insurers are filing smaller hikes, flat renewals, or rate cuts to win customers back in competitive segments.",
+      }}
+    />
+  </div>
+
+  <!-- Live Filterable Texas Rate Filings Feed -->
+  <section class="mt-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+      <div>
+        <h2 class="text-lg font-bold tracking-tight text-ink">
+          Latest Texas Home &amp; Auto Rate Filings
+        </h2>
+        <p class="text-xs text-ink-muted">
+          Showing <span id="tx-shown-count" class="font-semibold text-ink tabular">{filings.length}</span> recent official TDI records (out of {fmtNum(ins.texas_overview.total_filings_tracked)} tracked)
+        </p>
+      </div>
+
+      <!-- Mobile-First Filter Controls -->
+      <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+        <input
+          id="tx-search"
+          type="search"
+          placeholder="Search insurer (e.g. State Farm, Allstate)..."
+          class="w-full sm:w-64 rounded-xl border border-line bg-surface px-3 py-2 text-xs sm:text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-ink/15"
+        />
+        <div class="flex gap-1.5" role="group" aria-label="Filter filings">
+          <button type="button" data-filter-line="ALL" class="tx-line-btn flex-1 sm:flex-none whitespace-nowrap rounded-xl bg-ink px-3 py-2 text-xs font-semibold text-white cursor-pointer">All</button>
+          <button type="button" data-filter-line="Homeowners" class="tx-line-btn flex-1 sm:flex-none whitespace-nowrap rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink-muted cursor-pointer">Home</button>
+          <button type="button" data-filter-line="Auto" class="tx-line-btn flex-1 sm:flex-none whitespace-nowrap rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink-muted cursor-pointer">Auto</button>
+          <button type="button" id="tx-hikes-only" class="flex-1 sm:flex-none whitespace-nowrap rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink-muted cursor-pointer">Hikes</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tx-filings-list" class="rounded-2xl border border-line bg-surface divide-y divide-line overflow-hidden">
+      {filings.map((f) => {
+        const pct = f.percent_change ?? 0;
+        const badgeClass =
+          pct > 0
+            ? "bg-rh-red-soft text-rh-red-text"
+            : pct < 0
+              ? "bg-rh-green-soft text-rh-green-text"
+              : "bg-surface-subtle text-ink-muted";
+        return (
+          <article
+            class="tx-row p-3.5 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-surface-subtle/60 transition-colors"
+            data-company={f.company.toLowerCase()}
+            data-line={f.line}
+            data-pct={String(pct)}
+          >
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between sm:justify-start gap-2">
+                <a
+                  href={`/insurance/company/${f.company_slug}/`}
+                  class="text-sm font-semibold text-ink hover:underline truncate"
+                >
+                  {f.company}
+                </a>
+                <span class:list={["sm:hidden shrink-0 rounded-lg px-2 py-0.5 text-xs font-bold tabular", badgeClass]}>
+                  {fmtPct(f.percent_change)}
+                </span>
+              </div>
+              <p class="mt-0.5 text-xs text-ink-muted truncate">
+                {f.line}{f.product ? ` · ${f.product}` : ""}
+              </p>
+              <div class="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-ink-muted tabular">
+                <span>Filed {fmtShortDate(f.received_date)}</span>
+                {f.effective_date && <span>Eff. {fmtShortDate(f.effective_date)}</span>}
+                <span>Status: <strong class="font-medium text-ink">{f.status || "Filed"}</strong></span>
+                {f.serff_id && <span class="font-mono text-[10px]">{f.serff_id}</span>}
+              </div>
+            </div>
+            <div class="hidden sm:flex items-center gap-3 shrink-0">
+              <span class:list={["min-w-[74px] text-center rounded-lg px-2.5 py-1 text-xs font-bold tabular", badgeClass]}>
+                {fmtPct(f.percent_change)}
+              </span>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <p id="tx-empty" class="hidden mt-3 text-center text-xs text-ink-muted py-6">
+      No filings match your current filter.
+    </p>
+  </section>
+
+  <!-- Insurer Directory (Programmatic SEO Internal Links) -->
+  <section class="mt-9">
+    <h2 class="text-lg font-bold tracking-tight text-ink mb-1">
+      Insurer Rate-History Profiles
+    </h2>
+    <p class="text-xs text-ink-muted mb-3">
+      Dedicated historical filing charts for the most active insurance carriers in Texas open records
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+      {topCompanies.map((c) => {
+        const vals = c.series.slice(-10).map((p) => p.value);
+        return (
+          <a
+            href={`/insurance/company/${c.slug}/`}
+            class="rounded-xl border border-line bg-surface p-3 flex items-center justify-between gap-2 hover:border-ink/30 transition-colors"
+          >
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-ink truncate">{c.name}</p>
+              <p class="text-[11px] text-ink-muted tabular">
+                {c.filing_count} filings · Max {fmtPct(c.max_hike)}
+              </p>
+            </div>
+            <Sparkline values={vals} invertSentiment={true} width={58} height={22} />
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- State-by-State OpenFEMA Flood Insurance Claims -->
+  <section class="mt-9">
+    <h2 class="text-lg font-bold tracking-tight text-ink mb-1">
+      Flood Insurance Claims by State (OpenFEMA NFIP)
+    </h2>
+    <p class="text-xs text-ink-muted mb-3">
+      Based on the latest {fmtNum(ins.fema_overview.sample_size)} paid NFIP claims across {ins.fema_overview.states_count} states &amp; territories
+    </p>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+      {states.map((st) => (
+        <a
+          href={`/insurance/state/${st.state.toLowerCase()}/`}
+          class="rounded-xl border border-line bg-surface p-3 hover:border-ink/30 transition-colors"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-ink">{US_STATE_NAMES[st.state] || st.state}</span>
+            <span class="text-[10px] font-mono text-ink-muted">{st.state}</span>
+          </div>
+          <p class="mt-1 text-sm font-bold tabular text-ink">{fmtCurrency(st.avg_payout)}</p>
+          <p class="text-[11px] text-ink-muted tabular">Avg payout · {fmtNum(st.claims_sample)} claims</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <LegalDisclaimer sources={ins.sources} syncedAt={ins.synced_at} />
+
+  <script>
+    const searchEl = document.getElementById("tx-search") as HTMLInputElement | null;
+    const lineBtns = Array.from(document.querySelectorAll<HTMLButtonElement>(".tx-line-btn"));
+    const hikesBtn = document.getElementById("tx-hikes-only") as HTMLButtonElement | null;
+    const rows = Array.from(document.querySelectorAll<HTMLElement>(".tx-row"));
+    const emptyEl = document.getElementById("tx-empty");
+    const shownEl = document.getElementById("tx-shown-count");
+
+    let activeLine = "ALL";
+    let hikesOnly = false;
+
+    const applyFilters = () => {
+      const q = (searchEl?.value || "").trim().toLowerCase();
+      let shown = 0;
+      rows.forEach((row) => {
+        const comp = row.dataset.company || "";
+        const line = row.dataset.line || "";
+        const pct = Number(row.dataset.pct || 0);
+        const matchQ = !q || comp.includes(q);
+        const matchLine = activeLine === "ALL" || line === activeLine;
+        const matchHike = !hikesOnly || pct > 0;
+        const visible = matchQ && matchLine && matchHike;
+        row.style.display = visible ? "" : "none";
+        if (visible) shown++;
+      });
+      if (shownEl) shownEl.textContent = String(shown);
+      emptyEl?.classList.toggle("hidden", shown > 0);
+    };
+
+    searchEl?.addEventListener("input", applyFilters);
+    lineBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeLine = btn.dataset.filterLine || "ALL";
+        lineBtns.forEach((b) => {
+          const act = b === btn;
+          b.className = act
+            ? "tx-line-btn flex-1 sm:flex-none whitespace-nowrap rounded-xl bg-ink px-3 py-2 text-xs font-semibold text-white cursor-pointer"
+            : "tx-line-btn flex-1 sm:flex-none whitespace-nowrap rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink-muted cursor-pointer";
+        });
+        applyFilters();
+      });
+    });
+
+    hikesBtn?.addEventListener("click", () => {
+      hikesOnly = !hikesOnly;
+      hikesBtn.className = hikesOnly
+        ? "flex-1 sm:flex-none whitespace-nowrap rounded-xl bg-rh-red px-3 py-2 text-xs font-semibold text-white cursor-pointer"
+        : "flex-1 sm:flex-none whitespace-nowrap rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink-muted cursor-pointer";
+      applyFilters();
+    });
+  </script>
+</BaseLayout>

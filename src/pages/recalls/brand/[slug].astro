@@ -1,0 +1,104 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import RobinhoodChart from "../../../components/RobinhoodChart.astro";
+import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
+import { getRecallBrands, getRecallsSummary, fmtShortDate, type RecallBrand } from "../../../lib/data";
+
+export function getStaticPaths() {
+  const { brands } = getRecallBrands();
+  return brands.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: RecallBrand;
+}
+
+const { brand } = Astro.props;
+const rec = getRecallsSummary();
+---
+
+<BaseLayout
+  title={`${brand.name} Recall History (FDA & CPSC Public Records) | Kartesyo`}
+  description={`Official U.S. FDA and CPSC recall timeline for ${brand.name}: ${brand.recall_count} tracked notices (${brand.class_i_count} Class I), official recall IDs, and reasons.`}
+  activeNav="recalls"
+>
+  <nav class="text-xs text-ink-muted mb-3 flex items-center gap-1.5" aria-label="Breadcrumb">
+    <a href="/" class="hover:text-ink">Home</a>
+    <span>/</span>
+    <a href="/recalls/" class="hover:text-ink">Recalls</a>
+    <span>/</span>
+    <span class="text-ink font-medium truncate">{brand.name}</span>
+  </nav>
+
+  <header class="mb-5">
+    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">{brand.name}</h1>
+    <p class="mt-1 text-sm text-ink-muted">
+      Public recall records · Sources: {brand.sources.join(", ")} · Categories: {brand.categories.join(", ")}
+    </p>
+  </header>
+
+  {brand.series.length >= 2 && (
+    <RobinhoodChart
+      id={`brand-${brand.slug}`}
+      eyebrow="Official Enforcement Timeline"
+      title={`Monthly Recall Notices — ${brand.name}`}
+      points={brand.series}
+      unit="count"
+      unitLabel="notices"
+      invertSentiment={true}
+      defaultRange="ALL"
+      eli5={{
+        summary: `Shows how many official FDA or CPSC recall notices involving ${brand.name} were recorded in each month.`,
+        whenUp: "More product lots or SKUs from this firm were recalled during that month—check the list below to see whether it was a single multi-SKU event or repeated incidents.",
+        whenDown: "Fewer or zero new recall notices recorded for this firm in recent months.",
+      }}
+    />
+  )}
+
+  <section class="mt-4 grid grid-cols-3 gap-3">
+    <div class="rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Tracked Notices</p>
+      <p class="mt-1 text-xl font-bold tabular text-ink">{brand.recall_count}</p>
+    </div>
+    <div class="rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Class I Alerts</p>
+      <p class:list={["mt-1 text-xl font-bold tabular", brand.class_i_count > 0 ? "text-rh-red-text" : "text-ink"]}>
+        {brand.class_i_count}
+      </p>
+    </div>
+    <div class="rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Latest Record</p>
+      <p class="mt-1 text-sm font-bold tabular text-ink">{fmtShortDate(brand.latest_date)}</p>
+    </div>
+  </section>
+
+  <section class="mt-7">
+    <h2 class="text-base font-bold text-ink mb-3">Official Recall Records</h2>
+    <div class="rounded-2xl border border-line bg-surface divide-y divide-line overflow-hidden">
+      {brand.recalls.map((r) => (
+        <article class="p-4">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm font-semibold text-ink">{r.product}</p>
+            <span class="shrink-0 rounded-full bg-surface-subtle border border-line px-2 py-0.5 text-[10px] font-bold text-ink">
+              {r.classification}
+            </span>
+          </div>
+          <p class="mt-1 text-xs text-ink-muted leading-relaxed">{r.reason}</p>
+          <div class="mt-2 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-ink-muted tabular">
+            <span>{r.source} · {r.category}</span>
+            <span>{fmtShortDate(r.date)}</span>
+            <span class="font-mono text-[10px]">{r.record_id}</span>
+            <a href={r.url} target="_blank" rel="noopener noreferrer" class="underline text-ink">
+              Official Agency Portal →
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <LegalDisclaimer sources={rec.sources} syncedAt={rec.synced_at} />
+</BaseLayout>

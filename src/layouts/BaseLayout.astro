@@ -1,0 +1,299 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: "website" | "article";
+  publishedTime?: string;
+  jsonLd?: Record<string, unknown>;
+  activeNav?: "home" | "mortgages" | "insurance" | "recalls" | "blog";
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogType = "website",
+  publishedTime,
+  jsonLd,
+  activeNav = "home",
+} = Astro.props;
+
+const siteBase = (Astro.site?.toString() || "https://kartesyo.com").replace(/\/$/, "");
+const normalizedPath = canonicalPath.endsWith("/") ? canonicalPath : `${canonicalPath}/`;
+const canonicalUrl = `${siteBase}${normalizedPath === "//" ? "/" : normalizedPath}`;
+const gaId = import.meta.env.PUBLIC_GA_ID || "";
+
+const defaultJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Kartesyo",
+  url: `${siteBase}/`,
+  description:
+    "Public-data change tracker for U.S. bank mortgage & Federal Reserve interest rates, auto & home insurance rate filings, flood claims, and FDA/CPSC consumer recalls.",
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title="Kartesyo Weekly Data Briefs" href={`${siteBase}/rss.xml`} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("kartesyo-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (saved === "dark" || (!saved && prefersDark)) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch {}
+      })();
+    </script>
+
+    {gaId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+        <script is:inline define:vars={{ gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag("js", new Date());
+          gtag("config", gaId);
+        </script>
+      </>
+    )}
+
+    <meta property="og:site_name" content="Kartesyo" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="en_US" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd || defaultJsonLd)}></script>
+  </head>
+  <body class="bg-surface text-ink min-h-screen flex flex-col">
+    <!-- Sticky Mobile-First Top Bar -->
+    <header class="sticky top-0 z-40 border-b border-line bg-surface/92 backdrop-blur-md">
+      <div class="mx-auto max-w-5xl px-4 h-14 flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-ink text-base">
+          <img
+            src="/logo-descartes.png"
+            alt="Kartesyo logo"
+            width="32"
+            height="32"
+            decoding="async"
+            class="h-8 w-8 rounded-full object-cover object-top bg-white ring-1 ring-line shrink-0"
+          />
+          <span>Kartesyo</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1 text-sm font-medium" aria-label="Primary">
+          <a
+            href="/"
+            class:list={[
+              "px-3 py-1.5 rounded-lg transition-colors",
+              activeNav === "home" ? "bg-surface-subtle text-ink font-semibold" : "text-ink-muted hover:text-ink",
+            ]}
+          >
+            Overview
+          </a>
+          <a
+            href="/mortgages/"
+            class:list={[
+              "px-3 py-1.5 rounded-lg transition-colors",
+              activeNav === "mortgages" ? "bg-surface-subtle text-ink font-semibold" : "text-ink-muted hover:text-ink",
+            ]}
+          >
+            Mortgages &amp; Fed
+          </a>
+          <a
+            href="/insurance/"
+            class:list={[
+              "px-3 py-1.5 rounded-lg transition-colors",
+              activeNav === "insurance" ? "bg-surface-subtle text-ink font-semibold" : "text-ink-muted hover:text-ink",
+            ]}
+          >
+            Insurance
+          </a>
+          <a
+            href="/recalls/"
+            class:list={[
+              "px-3 py-1.5 rounded-lg transition-colors",
+              activeNav === "recalls" ? "bg-surface-subtle text-ink font-semibold" : "text-ink-muted hover:text-ink",
+            ]}
+          >
+            Recalls
+          </a>
+          <a
+            href="/blog/"
+            class:list={[
+              "px-3 py-1.5 rounded-lg transition-colors",
+              activeNav === "blog" ? "bg-surface-subtle text-ink font-semibold" : "text-ink-muted hover:text-ink",
+            ]}
+          >
+            Blog
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="theme-toggle"
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode"
+            class="h-8 w-8 inline-flex items-center justify-center rounded-full border border-line bg-surface-subtle text-ink hover:border-ink/40 transition-colors cursor-pointer"
+          >
+            <!-- Moon icon (shown in light mode) -->
+            <svg class="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <!-- Sun icon (shown in dark mode) -->
+            <svg class="theme-icon-sun hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+          <a
+            href="/methodology/"
+            class="text-xs font-medium text-ink-muted hover:text-ink border border-line rounded-full px-3 py-1"
+          >
+            Public Data
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Page Canvas -->
+    <main class="flex-1 mx-auto w-full max-w-5xl px-4 py-5 sm:py-8">
+      <slot />
+    </main>
+
+    <!-- Clean Footer -->
+    <footer class="border-t border-line bg-surface-subtle mt-12">
+      <div class="mx-auto max-w-5xl px-4 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-ink-muted">
+        <div>
+          <p class="font-semibold text-ink">Kartesyo · Public-Data Change Trackers</p>
+          <p class="mt-1">
+            Official U.S. government and Federal Reserve open data updated on regular schedules.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 font-medium">
+          <a href="/mortgages/" class="hover:text-ink">Mortgages &amp; Fed</a>
+          <a href="/insurance/" class="hover:text-ink">Insurance</a>
+          <a href="/recalls/" class="hover:text-ink">Recalls</a>
+          <a href="/blog/" class="hover:text-ink">Blog</a>
+          <a href="/methodology/" class="hover:text-ink">Methodology</a>
+          <a href="/legal/" class="hover:text-ink">Legal &amp; Privacy</a>
+          <a href="/rss.xml" class="hover:text-ink">RSS</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Thumb-Zone Bottom Tab Bar (5 tabs) -->
+    <nav
+      class="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-line bg-surface/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
+      aria-label="Mobile Navigation"
+    >
+      <div class="grid grid-cols-5 h-14 text-[10px] font-semibold">
+        <a
+          href="/"
+          class:list={[
+            "flex flex-col items-center justify-center gap-0.5",
+            activeNav === "home" ? "text-ink" : "text-ink-muted",
+          ]}
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Pulse</span>
+        </a>
+        <a
+          href="/mortgages/"
+          class:list={[
+            "flex flex-col items-center justify-center gap-0.5",
+            activeNav === "mortgages" ? "text-ink" : "text-ink-muted",
+          ]}
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Rates</span>
+        </a>
+        <a
+          href="/insurance/"
+          class:list={[
+            "flex flex-col items-center justify-center gap-0.5",
+            activeNav === "insurance" ? "text-ink" : "text-ink-muted",
+          ]}
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Insurance</span>
+        </a>
+        <a
+          href="/recalls/"
+          class:list={[
+            "flex flex-col items-center justify-center gap-0.5",
+            activeNav === "recalls" ? "text-ink" : "text-ink-muted",
+          ]}
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Recalls</span>
+        </a>
+        <a
+          href="/blog/"
+          class:list={[
+            "flex flex-col items-center justify-center gap-0.5",
+            activeNav === "blog" ? "text-ink" : "text-ink-muted",
+          ]}
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Blog</span>
+        </a>
+      </div>
+    </nav>
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById("theme-toggle");
+        const moon = btn?.querySelector(".theme-icon-moon");
+        const sun = btn?.querySelector(".theme-icon-sun");
+        const syncIcons = () => {
+          const isDark = document.documentElement.classList.contains("dark");
+          moon?.classList.toggle("hidden", isDark);
+          sun?.classList.toggle("hidden", !isDark);
+        };
+        syncIcons();
+        btn?.addEventListener("click", () => {
+          const nextDark = !document.documentElement.classList.contains("dark");
+          document.documentElement.classList.toggle("dark", nextDark);
+          try {
+            localStorage.setItem("kartesyo-theme", nextDark ? "dark" : "light");
+          } catch {}
+          syncIcons();
+        });
+      })();
+    </script>
+  </body>
+</html>

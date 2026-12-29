@@ -1,0 +1,282 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import RobinhoodChart from "../components/RobinhoodChart.astro";
+import Sparkline from "../components/Sparkline.astro";
+import LegalDisclaimer from "../components/LegalDisclaimer.astro";
+import {
+  getMortgagesSummary,
+  getInsuranceSummary,
+  getInsuranceCompanies,
+  getRecallsSummary,
+  fmtPct,
+  fmtNum,
+  fmtShortDate,
+} from "../lib/data";
+
+const mtg = getMortgagesSummary();
+const ins = getInsuranceSummary();
+const { companies } = getInsuranceCompanies();
+const rec = getRecallsSummary();
+const posts = (await getCollection("blog")).sort((a, b) => b.data.date.localeCompare(a.data.date));
+
+const topCompanies = companies.filter((c) => c.max_hike && c.max_hike > 0).slice(0, 8);
+const seenRecallIds = new Set<string>();
+const recentClassI = rec.class_i_alerts
+  .filter((r) => {
+    if (seenRecallIds.has(r.record_id)) return false;
+    seenRecallIds.add(r.record_id);
+    return true;
+  })
+  .slice(0, 6);
+
+const latestCpi = ins.bls_auto_cpi.latest;
+const yoyCpi = ins.bls_auto_cpi.yoy_pct;
+---
+
+<BaseLayout
+  title="Kartesyo — Public-Data Change Trackers for Mortgages, Insurance Rates & Recalls"
+  description="Track U.S. 30-year bank mortgage rates, Federal Reserve interest rates, auto & home insurance filings, and FDA/CPSC recalls over time using public-domain open data."
+  activeNav="home"
+>
+  <!-- Mobile-First Hero -->
+  <section class="mb-5 sm:mb-7">
+    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-ink leading-[1.12]">
+      Track what quietly changes.
+    </h1>
+    <p class="mt-2 text-sm sm:text-base text-ink-muted max-w-2xl leading-relaxed">
+      Interactive time-series records of U.S. bank mortgage &amp; Fed interest rates, auto &amp; home insurance hikes, and FDA/CPSC safety recalls—with plain-English <strong>ELI5</strong> guides on every chart.
+    </p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <a
+        href="/mortgages/"
+        class="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:opacity-90 transition-opacity"
+      >
+        Mortgages &amp; Fed Rates →
+      </a>
+      <a
+        href="/insurance/"
+        class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-xs sm:text-sm font-semibold text-ink hover:bg-surface-subtle transition-colors"
+      >
+        Insurance Rates
+      </a>
+      <a
+        href="/recalls/"
+        class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-xs sm:text-sm font-semibold text-ink hover:bg-surface-subtle transition-colors"
+      >
+        FDA &amp; CPSC Recalls
+      </a>
+    </div>
+  </section>
+
+  <!-- 2x2 Mobile KPI Pulse Strip across all 3 flagship verticals -->
+  <section class="mb-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <a href="/mortgages/" class="rounded-2xl border border-line bg-surface p-3.5 sm:p-4 hover:border-ink/30 transition-colors">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">30-Yr Mortgage</p>
+      <p class="mt-1 text-xl sm:text-2xl font-bold tabular text-ink">
+        {mtg.kpis.mortgage_30y.latest.value.toFixed(2)}%
+      </p>
+      <p class="mt-0.5 text-[11px] text-ink-muted tabular">
+        15-Yr: {mtg.kpis.mortgage_15y.latest.value.toFixed(2)}%
+      </p>
+    </a>
+
+    <a href="/mortgages/" class="rounded-2xl border border-line bg-surface p-3.5 sm:p-4 hover:border-ink/30 transition-colors">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Fed Target Rate</p>
+      <p class="mt-1 text-xl sm:text-2xl font-bold tabular text-ink">
+        {mtg.kpis.fed_target_upper.latest.value.toFixed(2)}%
+      </p>
+      <p class="mt-0.5 text-[11px] text-ink-muted tabular">
+        10Y Bond: {mtg.kpis.treasury_10y.latest.value.toFixed(2)}%
+      </p>
+    </a>
+
+    <a href="/insurance/" class="rounded-2xl border border-line bg-surface p-3.5 sm:p-4 hover:border-ink/30 transition-colors">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Auto CPI YoY</p>
+      <p class:list={["mt-1 text-xl sm:text-2xl font-bold tabular", (yoyCpi ?? 0) > 0 ? "text-rh-red-text" : "text-rh-green-text"]}>
+        {fmtPct(yoyCpi)}
+      </p>
+      <p class="mt-0.5 text-[11px] text-ink-muted">{latestCpi?.label ?? "Latest"}</p>
+    </a>
+
+    <a href="/recalls/" class="rounded-2xl border border-line bg-surface p-3.5 sm:p-4 hover:border-ink/30 transition-colors">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">FDA Class I Alerts</p>
+      <p class="mt-1 text-xl sm:text-2xl font-bold tabular text-rh-red-text">
+        {fmtNum(rec.totals.recent_class_i_count)}
+      </p>
+      <p class="mt-0.5 text-[11px] text-ink-muted">High-severity recalls</p>
+    </a>
+  </section>
+
+  <!-- Flagship Chart 1: 30-Year Fixed Bank Mortgage Rate -->
+  <div class="space-y-5">
+    <RobinhoodChart
+      id="home-mortgage-30y"
+      eyebrow="Freddie Mac PMMS · FRED Series MORTGAGE30US"
+      title="U.S. 30-Year Fixed Mortgage Rate"
+      subtitle="Weekly national average home loan interest rate · Tap ELI5 to learn what moves it"
+      points={mtg.series.mortgage_30y}
+      unit="rate"
+      invertSentiment={true}
+      defaultRange="1Y"
+      eli5={{
+        summary: "This is the average yearly interest rate U.S. banks charge if you borrow money to buy a home and pay it back over 30 years.",
+        whenUp: "Monthly house payments jump (each +1% adds ~$250/mo on a $400k loan), buyers can afford less house, and refinancing slows down.",
+        whenDown: "Home loans get cheaper every month, first-time buyers gain buying power, and existing homeowners may save hundreds per month by refinancing.",
+      }}
+    />
+
+    <!-- Flagship Chart 2: U.S. Auto Insurance CPI -->
+    <RobinhoodChart
+      id="home-bls-auto-cpi"
+      eyebrow="U.S. Bureau of Labor Statistics · Series CUUR0000SETE"
+      title="U.S. Auto Insurance Price Index"
+      subtitle="Monthly Consumer Price Index for Motor Vehicle Insurance (U.S. City Average)"
+      points={ins.bls_auto_cpi.series}
+      unit="index"
+      invertSentiment={true}
+      defaultRange="1Y"
+      eli5={{
+        summary: "This federal index tracks how much U.S. drivers pay for car insurance each month compared to past years—like a grocery inflation meter, just for auto policies.",
+        whenUp: "Car insurance renewals are getting pricier nationwide, driven by higher vehicle repair costs, parts inflation, severe weather, or accident claims.",
+        whenDown: "Average car insurance prices are cooling off—giving drivers a better chance to shop around and negotiate lower renewal quotes.",
+      }}
+    />
+  </div>
+
+  <!-- Robinhood-Style Watchlist Split: Insurance Movers + Recall Alerts -->
+  <div class="mt-7 grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <section class="rounded-2xl border border-line bg-surface overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-line flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-bold text-ink">Active Insurers (TX Filings)</h2>
+          <p class="text-[11px] text-ink-muted">Max filed rate change &amp; recent trajectory</p>
+        </div>
+        <a href="/insurance/" class="text-xs font-semibold text-ink hover:underline">View all →</a>
+      </div>
+      <div class="divide-y divide-line">
+        {topCompanies.map((c) => {
+          const vals = c.series.slice(-10).map((p) => p.value);
+          const pct = c.max_hike ?? 0;
+          return (
+            <a
+              href={`/insurance/company/${c.slug}/`}
+              class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-surface-subtle transition-colors"
+            >
+              <div class="min-w-0 flex-1">
+                <p class="text-sm font-semibold text-ink truncate">{c.name}</p>
+                <p class="text-[11px] text-ink-muted">
+                  {c.lines.join(" · ")} · {c.filing_count} filings
+                </p>
+              </div>
+              <Sparkline values={vals} invertSentiment={true} width={68} height={24} />
+              <span
+                class:list={[
+                  "shrink-0 min-w-[66px] text-center rounded-lg px-2 py-1 text-xs font-bold tabular",
+                  pct > 0 ? "bg-rh-red-soft text-rh-red-text" : "bg-rh-green-soft text-rh-green-text",
+                ]}
+              >
+                {fmtPct(pct)}
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-line bg-surface overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-line flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-bold text-ink">Latest High-Severity Recalls</h2>
+          <p class="text-[11px] text-ink-muted">FDA Class I enforcement notices</p>
+        </div>
+        <a href="/recalls/" class="text-xs font-semibold text-ink hover:underline">View all →</a>
+      </div>
+      <div class="divide-y divide-line">
+        {recentClassI.map((r) => (
+          <a
+            href={`/recalls/brand/${r.firm_slug}/`}
+            class="block px-4 py-3 hover:bg-surface-subtle transition-colors"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-sm font-semibold text-ink truncate">{r.firm}</p>
+              <span class="shrink-0 rounded-full bg-rh-red-soft px-2 py-0.5 text-[10px] font-bold text-rh-red-text">
+                {r.classification}
+              </span>
+            </div>
+            <p class="mt-1 text-xs text-ink-muted line-clamp-2">{r.reason || r.product}</p>
+            <div class="mt-1.5 flex items-center gap-2 text-[11px] text-ink-muted tabular">
+              <span>{r.category}</span>
+              <span>·</span>
+              <span>{fmtShortDate(r.date)}</span>
+              <span>·</span>
+              <span class="font-mono text-[10px]">{r.record_id}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <!-- Third Interactive Chart: Monthly FDA Recall Volume -->
+  <div class="mt-7">
+    <RobinhoodChart
+      id="home-fda-recalls"
+      eyebrow="U.S. Food & Drug Administration · openFDA Enforcement"
+      title="Monthly FDA Recalls (Food, Drug & Device)"
+      subtitle="Total monthly FDA enforcement recall actions initiated nationwide"
+      points={rec.monthly_series}
+      unit="count"
+      unitLabel="recalls"
+      invertSentiment={true}
+      defaultRange="3Y"
+      eli5={{
+        summary: "Counts how many food, medicine, and medical device recalls companies initiated under FDA oversight each month across the United States.",
+        whenUp: "More products are being pulled off shelves due to undeclared allergens, contamination, or manufacturing defects—meaning shoppers should double-check pantry and medicine lots.",
+        whenDown: "Fewer recall actions were initiated that month—either from cleaner supply-chain runs or normal seasonal/reporting lulls.",
+      }}
+    />
+  </div>
+
+  <!-- Weekly Data Blog Section -->
+  {posts.length > 0 && (
+    <section class="mt-8">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h2 class="text-lg font-bold tracking-tight text-ink">Weekly Data Briefs</h2>
+          <p class="text-xs text-ink-muted">Factual breakdowns backed by public-domain filings &amp; recall IDs</p>
+        </div>
+        <a href="/blog/" class="text-xs font-semibold text-ink hover:underline">All articles →</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {posts.slice(0, 3).map((post) => (
+          <a
+            href={`/blog/${post.id}/`}
+            class="group rounded-2xl border border-line bg-surface p-4 sm:p-5 hover:border-ink/30 transition-colors flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center gap-2 text-[11px] font-semibold text-ink-muted mb-2">
+                <span class="rounded-md bg-surface-subtle border border-line px-2 py-0.5 text-ink">
+                  {post.data.category}
+                </span>
+                <time datetime={post.data.date}>{fmtShortDate(post.data.date)}</time>
+              </div>
+              <h3 class="text-base font-bold text-ink group-hover:underline leading-snug">
+                {post.data.title}
+              </h3>
+              <p class="mt-1.5 text-xs text-ink-muted line-clamp-2 leading-relaxed">
+                {post.data.description}
+              </p>
+            </div>
+            <span class="mt-3 text-xs font-semibold text-ink">Read report →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <LegalDisclaimer
+    sources={[...mtg.sources, ...ins.sources, ...rec.sources]}
+    syncedAt={mtg.synced_at}
+  />
+</BaseLayout>

@@ -1,0 +1,1615 @@
+{
+  "synced_at": "2026-12-29T17:07:41Z",
+  "states": [
+    {
+      "state": "FL",
+      "claims_sample": 1802,
+      "total_paid_sample": 12376110.39,
+      "avg_payout": 6867.99,
+      "top_zips": [
+        {
+          "zip": "32904",
+          "claims": 182
+        },
+        {
+          "zip": "32976",
+          "claims": 98
+        },
+        {
+          "zip": "32905",
+          "claims": 82
+        },
+        {
+          "zip": "32413",
+          "claims": 70
+        },
+        {
+          "zip": "32901",
+          "claims": 64
+        },
+        {
+          "zip": "32934",
+          "claims": 61
+        },
+        {
+          "zip": "32903",
+          "claims": 59
+        },
+        {
+          "zip": "32548",
+          "claims": 58
+        },
+        {
+          "zip": "32547",
+          "claims": 56
+        },
+        {
+          "zip": "34981",
+          "claims": 54
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 208120.65,
+          "claims": 15
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 6661898.85,
+          "claims": 630
+        },
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 5506090.89,
+          "claims": 1157
+        }
+      ]
+    },
+    {
+      "state": "NJ",
+      "claims_sample": 995,
+      "total_paid_sample": 7813754.51,
+      "avg_payout": 7853.02,
+      "top_zips": [
+        {
+          "zip": "08008",
+          "claims": 328
+        },
+        {
+          "zip": "08260",
+          "claims": 121
+        },
+        {
+          "zip": "08401",
+          "claims": 93
+        },
+        {
+          "zip": "08226",
+          "claims": 79
+        },
+        {
+          "zip": "07760",
+          "claims": 42
+        },
+        {
+          "zip": "08406",
+          "claims": 34
+        },
+        {
+          "zip": "08243",
+          "claims": 31
+        },
+        {
+          "zip": "08402",
+          "claims": 30
+        },
+        {
+          "zip": "08050",
+          "claims": 27
+        },
+        {
+          "zip": "08736",
+          "claims": 16
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 7783674.4,
+          "claims": 970
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 30080.11,
+          "claims": 22
+        },
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 0.0,
+          "claims": 3
+        }
+      ]
+    },
+    {
+      "state": "NE",
+      "claims_sample": 150,
+      "total_paid_sample": 3094716.82,
+      "avg_payout": 20631.45,
+      "top_zips": [
+        {
+          "zip": "68117",
+          "claims": 57
+        },
+        {
+          "zip": "68136",
+          "claims": 14
+        },
+        {
+          "zip": "68124",
+          "claims": 9
+        },
+        {
+          "zip": "68137",
+          "claims": 9
+        },
+        {
+          "zip": "68144",
+          "claims": 6
+        },
+        {
+          "zip": "68127",
+          "claims": 5
+        },
+        {
+          "zip": "68106",
+          "claims": 5
+        },
+        {
+          "zip": "68114",
+          "claims": 4
+        },
+        {
+          "zip": "68154",
+          "claims": 4
+        },
+        {
+          "zip": "68521",
+          "claims": 4
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 2171690.89,
+          "claims": 79
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 923025.93,
+          "claims": 71
+        }
+      ]
+    },
+    {
+      "state": "NY",
+      "claims_sample": 189,
+      "total_paid_sample": 1748364.76,
+      "avg_payout": 9250.61,
+      "top_zips": [
+        {
+          "zip": "11520",
+          "claims": 32
+        },
+        {
+          "zip": "11757",
+          "claims": 16
+        },
+        {
+          "zip": "11770",
+          "claims": 16
+        },
+        {
+          "zip": "11558",
+          "claims": 11
+        },
+        {
+          "zip": "11758",
+          "claims": 11
+        },
+        {
+          "zip": "11692",
+          "claims": 9
+        },
+        {
+          "zip": "11414",
+          "claims": 8
+        },
+        {
+          "zip": "11710",
+          "claims": 7
+        },
+        {
+          "zip": "11561",
+          "claims": 6
+        },
+        {
+          "zip": "11518",
+          "claims": 6
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 1743364.76,
+          "claims": 171
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 5000.0,
+          "claims": 9
+        },
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 0.0,
+          "claims": 9
+        }
+      ]
+    },
+    {
+      "state": "AZ",
+      "claims_sample": 247,
+      "total_paid_sample": 1318644.98,
+      "avg_payout": 5338.64,
+      "top_zips": [
+        {
+          "zip": "86326",
+          "claims": 57
+        },
+        {
+          "zip": "86336",
+          "claims": 44
+        },
+        {
+          "zip": "86322",
+          "claims": 41
+        },
+        {
+          "zip": "86335",
+          "claims": 19
+        },
+        {
+          "zip": "86325",
+          "claims": 18
+        },
+        {
+          "zip": "86001",
+          "claims": 11
+        },
+        {
+          "zip": "85541",
+          "claims": 9
+        },
+        {
+          "zip": "86017",
+          "claims": 9
+        },
+        {
+          "zip": "85255",
+          "claims": 7
+        },
+        {
+          "zip": "86442",
+          "claims": 6
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 12613.06,
+          "claims": 3
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 208965.42,
+          "claims": 30
+        },
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 1097066.5,
+          "claims": 214
+        }
+      ]
+    },
+    {
+      "state": "CA",
+      "claims_sample": 70,
+      "total_paid_sample": 495299.6,
+      "avg_payout": 7075.71,
+      "top_zips": [
+        {
+          "zip": "92663",
+          "claims": 12
+        },
+        {
+          "zip": "90742",
+          "claims": 12
+        },
+        {
+          "zip": "92649",
+          "claims": 11
+        },
+        {
+          "zip": "90265",
+          "claims": 7
+        },
+        {
+          "zip": "90277",
+          "claims": 5
+        },
+        {
+          "zip": "92661",
+          "claims": 5
+        },
+        {
+          "zip": "92651",
+          "claims": 4
+        },
+        {
+          "zip": "92109",
+          "claims": 3
+        },
+        {
+          "zip": "90803",
+          "claims": 3
+        },
+        {
+          "zip": "92277",
+          "claims": 2
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 62500.0,
+          "claims": 3
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 432799.6,
+          "claims": 65
+        },
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 0.0,
+          "claims": 2
+        }
+      ]
+    },
+    {
+      "state": "NM",
+      "claims_sample": 60,
+      "total_paid_sample": 364201.01,
+      "avg_payout": 6070.02,
+      "top_zips": [
+        {
+          "zip": "87410",
+          "claims": 18
+        },
+        {
+          "zip": "87401",
+          "claims": 11
+        },
+        {
+          "zip": "87520",
+          "claims": 5
+        },
+        {
+          "zip": "87413",
+          "claims": 5
+        },
+        {
+          "zip": "87732",
+          "claims": 5
+        },
+        {
+          "zip": "87701",
+          "claims": 3
+        },
+        {
+          "zip": "88101",
+          "claims": 2
+        },
+        {
+          "zip": "87723",
+          "claims": 1
+        },
+        {
+          "zip": "87832",
+          "claims": 1
+        },
+        {
+          "zip": "87552",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 98829.08,
+          "claims": 11
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 219871.93,
+          "claims": 30
+        },
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 45500.0,
+          "claims": 19
+        }
+      ]
+    },
+    {
+      "state": "TX",
+      "claims_sample": 22,
+      "total_paid_sample": 304437.04,
+      "avg_payout": 13838.05,
+      "top_zips": [
+        {
+          "zip": "78578",
+          "claims": 2
+        },
+        {
+          "zip": "78363",
+          "claims": 2
+        },
+        {
+          "zip": "79707",
+          "claims": 2
+        },
+        {
+          "zip": "78332",
+          "claims": 1
+        },
+        {
+          "zip": "78375",
+          "claims": 1
+        },
+        {
+          "zip": "78598",
+          "claims": 1
+        },
+        {
+          "zip": "78520",
+          "claims": 1
+        },
+        {
+          "zip": "78043",
+          "claims": 1
+        },
+        {
+          "zip": "77642",
+          "claims": 1
+        },
+        {
+          "zip": "79022",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 188946.53,
+          "claims": 2
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 115490.51,
+          "claims": 11
+        },
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 0.0,
+          "claims": 9
+        }
+      ]
+    },
+    {
+      "state": "CO",
+      "claims_sample": 94,
+      "total_paid_sample": 293948.54,
+      "avg_payout": 3127.11,
+      "top_zips": [
+        {
+          "zip": "81147",
+          "claims": 32
+        },
+        {
+          "zip": "81301",
+          "claims": 29
+        },
+        {
+          "zip": "81144",
+          "claims": 16
+        },
+        {
+          "zip": "81154",
+          "claims": 7
+        },
+        {
+          "zip": "81323",
+          "claims": 2
+        },
+        {
+          "zip": "81132",
+          "claims": 2
+        },
+        {
+          "zip": "81401",
+          "claims": 2
+        },
+        {
+          "zip": "81326",
+          "claims": 1
+        },
+        {
+          "zip": "81122",
+          "claims": 1
+        },
+        {
+          "zip": "81328",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 0.0,
+          "claims": 1
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 288948.54,
+          "claims": 46
+        },
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 5000.0,
+          "claims": 47
+        }
+      ]
+    },
+    {
+      "state": "GA",
+      "claims_sample": 102,
+      "total_paid_sample": 204332.25,
+      "avg_payout": 2003.26,
+      "top_zips": [
+        {
+          "zip": "30555",
+          "claims": 34
+        },
+        {
+          "zip": "30513",
+          "claims": 29
+        },
+        {
+          "zip": "30559",
+          "claims": 19
+        },
+        {
+          "zip": "30541",
+          "claims": 12
+        },
+        {
+          "zip": "30522",
+          "claims": 5
+        },
+        {
+          "zip": "30540",
+          "claims": 1
+        },
+        {
+          "zip": "30134",
+          "claims": 1
+        },
+        {
+          "zip": "30904",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 14582.25,
+          "claims": 2
+        },
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 189750.0,
+          "claims": 100
+        }
+      ]
+    },
+    {
+      "state": "VA",
+      "claims_sample": 40,
+      "total_paid_sample": 184769.42,
+      "avg_payout": 4619.24,
+      "top_zips": [
+        {
+          "zip": "23072",
+          "claims": 12
+        },
+        {
+          "zip": "23336",
+          "claims": 7
+        },
+        {
+          "zip": "23451",
+          "claims": 4
+        },
+        {
+          "zip": "23704",
+          "claims": 2
+        },
+        {
+          "zip": "23662",
+          "claims": 2
+        },
+        {
+          "zip": "23321",
+          "claims": 2
+        },
+        {
+          "zip": "23518",
+          "claims": 2
+        },
+        {
+          "zip": "20148",
+          "claims": 1
+        },
+        {
+          "zip": "22407",
+          "claims": 1
+        },
+        {
+          "zip": "22192",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 181700.98,
+          "claims": 28
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 3068.44,
+          "claims": 8
+        },
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 0.0,
+          "claims": 4
+        }
+      ]
+    },
+    {
+      "state": "UT",
+      "claims_sample": 7,
+      "total_paid_sample": 126162.3,
+      "avg_payout": 18023.19,
+      "top_zips": [
+        {
+          "zip": "84737",
+          "claims": 5
+        },
+        {
+          "zip": "84015",
+          "claims": 1
+        },
+        {
+          "zip": "84716",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 126162.3,
+          "claims": 6
+        },
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 0.0,
+          "claims": 1
+        }
+      ]
+    },
+    {
+      "state": "DE",
+      "claims_sample": 56,
+      "total_paid_sample": 100863.22,
+      "avg_payout": 1801.13,
+      "top_zips": [
+        {
+          "zip": "19930",
+          "claims": 27
+        },
+        {
+          "zip": "19944",
+          "claims": 11
+        },
+        {
+          "zip": "19971",
+          "claims": 8
+        },
+        {
+          "zip": "19966",
+          "claims": 5
+        },
+        {
+          "zip": "19975",
+          "claims": 2
+        },
+        {
+          "zip": "19809",
+          "claims": 1
+        },
+        {
+          "zip": "19958",
+          "claims": 1
+        },
+        {
+          "zip": "19970",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 100863.22,
+          "claims": 53
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 0.0,
+          "claims": 3
+        }
+      ]
+    },
+    {
+      "state": "SC",
+      "claims_sample": 5,
+      "total_paid_sample": 92029.89,
+      "avg_payout": 18405.98,
+      "top_zips": [
+        {
+          "zip": "29403",
+          "claims": 2
+        },
+        {
+          "zip": "29407",
+          "claims": 1
+        },
+        {
+          "zip": "29526",
+          "claims": 1
+        },
+        {
+          "zip": "29920",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 0.0,
+          "claims": 2
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 92029.89,
+          "claims": 3
+        }
+      ]
+    },
+    {
+      "state": "MD",
+      "claims_sample": 19,
+      "total_paid_sample": 80403.8,
+      "avg_payout": 4231.78,
+      "top_zips": [
+        {
+          "zip": "21842",
+          "claims": 9
+        },
+        {
+          "zip": "21817",
+          "claims": 6
+        },
+        {
+          "zip": "21634",
+          "claims": 1
+        },
+        {
+          "zip": "21403",
+          "claims": 1
+        },
+        {
+          "zip": "21811",
+          "claims": 1
+        },
+        {
+          "zip": "20685",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 80403.8,
+          "claims": 17
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 0.0,
+          "claims": 2
+        }
+      ]
+    },
+    {
+      "state": "NC",
+      "claims_sample": 40,
+      "total_paid_sample": 79401.63,
+      "avg_payout": 1985.04,
+      "top_zips": [
+        {
+          "zip": "27968",
+          "claims": 21
+        },
+        {
+          "zip": "27982",
+          "claims": 3
+        },
+        {
+          "zip": "27920",
+          "claims": 3
+        },
+        {
+          "zip": "28579",
+          "claims": 2
+        },
+        {
+          "zip": "28604",
+          "claims": 2
+        },
+        {
+          "zip": "27949",
+          "claims": 2
+        },
+        {
+          "zip": "28806",
+          "claims": 1
+        },
+        {
+          "zip": "27959",
+          "claims": 1
+        },
+        {
+          "zip": "28092",
+          "claims": 1
+        },
+        {
+          "zip": "28512",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 79401.63,
+          "claims": 27
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 0.0,
+          "claims": 13
+        }
+      ]
+    },
+    {
+      "state": "TN",
+      "claims_sample": 19,
+      "total_paid_sample": 62000.0,
+      "avg_payout": 3263.16,
+      "top_zips": [
+        {
+          "zip": "37317",
+          "claims": 13
+        },
+        {
+          "zip": "37307",
+          "claims": 4
+        },
+        {
+          "zip": "37361",
+          "claims": 2
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 0.0,
+          "claims": 4
+        },
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 62000.0,
+          "claims": 15
+        }
+      ]
+    },
+    {
+      "state": "IN",
+      "claims_sample": 2,
+      "total_paid_sample": 49395.32,
+      "avg_payout": 24697.66,
+      "top_zips": [
+        {
+          "zip": "47802",
+          "claims": 1
+        },
+        {
+          "zip": "46225",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 49395.32,
+          "claims": 1
+        },
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 0.0,
+          "claims": 1
+        }
+      ]
+    },
+    {
+      "state": "MA",
+      "claims_sample": 20,
+      "total_paid_sample": 36680.99,
+      "avg_payout": 1834.05,
+      "top_zips": [
+        {
+          "zip": "02301",
+          "claims": 8
+        },
+        {
+          "zip": "02050",
+          "claims": 2
+        },
+        {
+          "zip": "02747",
+          "claims": 1
+        },
+        {
+          "zip": "01960",
+          "claims": 1
+        },
+        {
+          "zip": "02215",
+          "claims": 1
+        },
+        {
+          "zip": "02649",
+          "claims": 1
+        },
+        {
+          "zip": "02719",
+          "claims": 1
+        },
+        {
+          "zip": "02459",
+          "claims": 1
+        },
+        {
+          "zip": "02169",
+          "claims": 1
+        },
+        {
+          "zip": "02302",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 36680.99,
+          "claims": 17
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 0.0,
+          "claims": 1
+        },
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 0.0,
+          "claims": 2
+        }
+      ]
+    },
+    {
+      "state": "LA",
+      "claims_sample": 16,
+      "total_paid_sample": 25816.98,
+      "avg_payout": 1613.56,
+      "top_zips": [
+        {
+          "zip": "70458",
+          "claims": 2
+        },
+        {
+          "zip": "70125",
+          "claims": 2
+        },
+        {
+          "zip": "70301",
+          "claims": 1
+        },
+        {
+          "zip": "70726",
+          "claims": 1
+        },
+        {
+          "zip": "70346",
+          "claims": 1
+        },
+        {
+          "zip": "70586",
+          "claims": 1
+        },
+        {
+          "zip": "70460",
+          "claims": 1
+        },
+        {
+          "zip": "70816",
+          "claims": 1
+        },
+        {
+          "zip": "70769",
+          "claims": 1
+        },
+        {
+          "zip": "70127",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 0.0,
+          "claims": 1
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 25816.98,
+          "claims": 11
+        },
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 0.0,
+          "claims": 4
+        }
+      ]
+    },
+    {
+      "state": "IA",
+      "claims_sample": 10,
+      "total_paid_sample": 25228.4,
+      "avg_payout": 2522.84,
+      "top_zips": [
+        {
+          "zip": "50613",
+          "claims": 3
+        },
+        {
+          "zip": "52761",
+          "claims": 1
+        },
+        {
+          "zip": "52747",
+          "claims": 1
+        },
+        {
+          "zip": "50624",
+          "claims": 1
+        },
+        {
+          "zip": "51503",
+          "claims": 1
+        },
+        {
+          "zip": "51501",
+          "claims": 1
+        },
+        {
+          "zip": "50125",
+          "claims": 1
+        },
+        {
+          "zip": "52301",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 0.0,
+          "claims": 4
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 25228.4,
+          "claims": 6
+        }
+      ]
+    },
+    {
+      "state": "NV",
+      "claims_sample": 4,
+      "total_paid_sample": 10000.0,
+      "avg_payout": 2500.0,
+      "top_zips": [
+        {
+          "zip": "89040",
+          "claims": 1
+        },
+        {
+          "zip": "89415",
+          "claims": 1
+        },
+        {
+          "zip": "89108",
+          "claims": 1
+        },
+        {
+          "zip": "89029",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 0.0,
+          "claims": 1
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 10000.0,
+          "claims": 3
+        }
+      ]
+    },
+    {
+      "state": "OH",
+      "claims_sample": 1,
+      "total_paid_sample": 5513.34,
+      "avg_payout": 5513.34,
+      "top_zips": [
+        {
+          "zip": "44047",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 5513.34,
+          "claims": 1
+        }
+      ]
+    },
+    {
+      "state": "IL",
+      "claims_sample": 3,
+      "total_paid_sample": 1379.07,
+      "avg_payout": 459.69,
+      "top_zips": [
+        {
+          "zip": "60056",
+          "claims": 1
+        },
+        {
+          "zip": "60104",
+          "claims": 1
+        },
+        {
+          "zip": "60506",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 1379.07,
+          "claims": 3
+        }
+      ]
+    },
+    {
+      "state": "PA",
+      "claims_sample": 3,
+      "total_paid_sample": 0.0,
+      "avg_payout": 0.0,
+      "top_zips": [
+        {
+          "zip": "19015",
+          "claims": 1
+        },
+        {
+          "zip": "19125",
+          "claims": 1
+        },
+        {
+          "zip": "19151",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 0.0,
+          "claims": 2
+        },
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 0.0,
+          "claims": 1
+        }
+      ]
+    },
+    {
+      "state": "WA",
+      "claims_sample": 1,
+      "total_paid_sample": 0.0,
+      "avg_payout": 0.0,
+      "top_zips": [
+        {
+          "zip": "98027",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 0.0,
+          "claims": 1
+        }
+      ]
+    },
+    {
+      "state": "HI",
+      "claims_sample": 5,
+      "total_paid_sample": 0.0,
+      "avg_payout": 0.0,
+      "top_zips": [
+        {
+          "zip": "96814",
+          "claims": 1
+        },
+        {
+          "zip": "96734",
+          "claims": 1
+        },
+        {
+          "zip": "96825",
+          "claims": 1
+        },
+        {
+          "zip": "96717",
+          "claims": 1
+        },
+        {
+          "zip": "96714",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 0.0,
+          "claims": 2
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 0.0,
+          "claims": 2
+        },
+        {
+          "date": "2026-11-01",
+          "label": "2026-11",
+          "value": 0.0,
+          "claims": 1
+        }
+      ]
+    },
+    {
+      "state": "MS",
+      "claims_sample": 1,
+      "total_paid_sample": 0.0,
+      "avg_payout": 0.0,
+      "top_zips": [
+        {
+          "zip": "39470",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 0.0,
+          "claims": 1
+        }
+      ]
+    },
+    {
+      "state": "SD",
+      "claims_sample": 1,
+      "total_paid_sample": 0.0,
+      "avg_payout": 0.0,
+      "top_zips": [
+        {
+          "zip": "57110",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 0.0,
+          "claims": 1
+        }
+      ]
+    },
+    {
+      "state": "AK",
+      "claims_sample": 1,
+      "total_paid_sample": 0.0,
+      "avg_payout": 0.0,
+      "top_zips": [
+        {
+          "zip": "99654",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 0.0,
+          "claims": 1
+        }
+      ]
+    },
+    {
+      "state": "CT",
+      "claims_sample": 6,
+      "total_paid_sample": 0.0,
+      "avg_payout": 0.0,
+      "top_zips": [
+        {
+          "zip": "06605",
+          "claims": 1
+        },
+        {
+          "zip": "06825",
+          "claims": 1
+        },
+        {
+          "zip": "06853",
+          "claims": 1
+        },
+        {
+          "zip": "06902",
+          "claims": 1
+        },
+        {
+          "zip": "06378",
+          "claims": 1
+        },
+        {
+          "zip": "06320",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 0.0,
+          "claims": 4
+        },
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 0.0,
+          "claims": 2
+        }
+      ]
+    },
+    {
+      "state": "AL",
+      "claims_sample": 1,
+      "total_paid_sample": 0.0,
+      "avg_payout": 0.0,
+      "top_zips": [
+        {
+          "zip": "36542",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 0.0,
+          "claims": 1
+        }
+      ]
+    },
+    {
+      "state": "KS",
+      "claims_sample": 3,
+      "total_paid_sample": 0.0,
+      "avg_payout": 0.0,
+      "top_zips": [
+        {
+          "zip": "66502",
+          "claims": 1
+        },
+        {
+          "zip": "67505",
+          "claims": 1
+        },
+        {
+          "zip": "67801",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-10-01",
+          "label": "2026-10",
+          "value": 0.0,
+          "claims": 3
+        }
+      ]
+    },
+    {
+      "state": "RI",
+      "claims_sample": 4,
+      "total_paid_sample": 0.0,
+      "avg_payout": 0.0,
+      "top_zips": [
+        {
+          "zip": "02806",
+          "claims": 1
+        },
+        {
+          "zip": "02882",
+          "claims": 1
+        },
+        {
+          "zip": "02893",
+          "claims": 1
+        },
+        {
+          "zip": "02885",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 0.0,
+          "claims": 4
+        }
+      ]
+    },
+    {
+      "state": "NH",
+      "claims_sample": 1,
+      "total_paid_sample": 0.0,
+      "avg_payout": 0.0,
+      "top_zips": [
+        {
+          "zip": "03842",
+          "claims": 1
+        }
+      ],
+      "monthly_series": [
+        {
+          "date": "2026-09-01",
+          "label": "2026-09",
+          "value": 0.0,
+          "claims": 1
+        }
+      ]
+    }
+  ]
+}

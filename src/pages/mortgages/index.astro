@@ -1,0 +1,318 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RobinhoodChart from "../../components/RobinhoodChart.astro";
+import LegalDisclaimer from "../../components/LegalDisclaimer.astro";
+import {
+  getMortgagesSummary,
+  US_STATE_NAMES,
+  fmtCurrency,
+  fmtNum,
+  fmtShortDate,
+} from "../../lib/data";
+
+const m = getMortgagesSummary();
+const k = m.kpis;
+const m30Latest = k.mortgage_30y.latest.value;
+const m15Latest = k.mortgage_15y.latest.value;
+const fedLatest = k.fed_target_upper.latest.value;
+const dgs10Latest = k.treasury_10y.latest.value;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  name: "Kartesyo U.S. Bank Mortgage Rates & Federal Reserve Interest Rate Tracker",
+  description:
+    "Live public-domain time series of U.S. 30-year and 15-year fixed mortgage rates (Freddie Mac via FRED), Federal Reserve target interest rate, 10-year Treasury yield, mortgage spread, and CFPB HMDA state originations.",
+  url: "https://kartesyo.com/mortgages/",
+  isAccessibleForFree: true,
+};
+---
+
+<BaseLayout
+  title="U.S. Bank Mortgage Rates & Federal Reserve Interest Rate Tracker (2026) | Kartesyo"
+  description={`Track live U.S. 30-year fixed (${m30Latest.toFixed(2)}%) and 15-year (${m15Latest.toFixed(2)}%) mortgage rates, the Federal Reserve interest rate (${fedLatest.toFixed(2)}%), 10-Year Treasury spread, and state HMDA loan volume.`}
+  activeNav="mortgages"
+  jsonLd={jsonLd}
+>
+  <header class="mb-5">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-muted">
+      Federal Reserve &amp; Bank Lending Data
+    </p>
+    <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
+      U.S. Mortgage &amp; Fed Interest Rates
+    </h1>
+    <p class="mt-1.5 text-sm text-ink-muted max-w-2xl">
+      Weekly bank mortgage averages, the Federal Reserve policy rate, and 50-state mortgage lending volume sourced directly from FRED and the CFPB HMDA API. Tap <strong>ELI5</strong> on any chart for a plain-English breakdown.
+    </p>
+  </header>
+
+  <!-- 2x2 Mobile KPI Strip -->
+  <section class="mb-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <div class="rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">30-Yr Fixed</p>
+      <p class="mt-1 text-xl sm:text-2xl font-bold tabular text-ink">{m30Latest.toFixed(2)}%</p>
+      <p class="mt-0.5 text-[11px] text-ink-muted tabular">
+        As of {fmtShortDate(k.mortgage_30y.latest.date)}
+      </p>
+    </div>
+    <div class="rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">15-Yr Fixed</p>
+      <p class="mt-1 text-xl sm:text-2xl font-bold tabular text-ink">{m15Latest.toFixed(2)}%</p>
+      <p class="mt-0.5 text-[11px] text-ink-muted tabular">
+        As of {fmtShortDate(k.mortgage_15y.latest.date)}
+      </p>
+    </div>
+    <div class="rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Fed Target Rate</p>
+      <p class="mt-1 text-xl sm:text-2xl font-bold tabular text-ink">{fedLatest.toFixed(2)}%</p>
+      <p class="mt-0.5 text-[11px] text-ink-muted tabular">
+        Upper limit · {fmtShortDate(k.fed_target_upper.latest.date)}
+      </p>
+    </div>
+    <div class="rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">10-Yr Treasury</p>
+      <p class="mt-1 text-xl sm:text-2xl font-bold tabular text-ink">{dgs10Latest.toFixed(2)}%</p>
+      <p class="mt-0.5 text-[11px] text-ink-muted tabular">
+        Spread: +{(m30Latest - dgs10Latest).toFixed(2)} pts
+      </p>
+    </div>
+  </section>
+
+  <!-- Primary Interactive Robinhood Charts -->
+  <div class="space-y-5">
+    <RobinhoodChart
+      id="mtg-30y"
+      eyebrow="Freddie Mac PMMS · FRED Series MORTGAGE30US"
+      title="30-Year Fixed Bank Mortgage Rate"
+      subtitle="National weekly average interest rate offered by U.S. mortgage lenders"
+      points={m.series.mortgage_30y}
+      unit="rate"
+      invertSentiment={true}
+      defaultRange="1Y"
+      eli5={{
+        summary: "This is the average yearly interest rate U.S. banks charge if you borrow money to buy a home and pay it back evenly over 30 years.",
+        whenUp: "Monthly mortgage payments jump fast (each +1% adds ~$250/mo on a $400k loan), buyers can afford less house, and refinancing slows down.",
+        whenDown: "Home loans get cheaper every month, first-time buyers gain purchasing power, and existing homeowners can often refinance to save hundreds per month.",
+      }}
+    />
+
+    <RobinhoodChart
+      id="mtg-fed-rate"
+      eyebrow="Federal Reserve Board · FRED Series DFEDTARU"
+      title="Federal Reserve Target Interest Rate (Upper Limit)"
+      subtitle="The benchmark policy rate set by the FOMC that ripples across bank lending"
+      points={m.series.fed_target_upper}
+      unit="rate"
+      invertSentiment={true}
+      defaultRange="3Y"
+      eli5={{
+        summary: "The Fed rate is the interest rate banks charge each other overnight. The Federal Reserve moves it up to cool inflation or down to boost the economy and jobs.",
+        whenUp: "Credit cards, HELOCs, auto loans, and business loans get more expensive quickly—though high-yield savings accounts and CDs start paying you more interest.",
+        whenDown: "Variable-rate debt gets cheaper and borrowing picks up across the economy, while savings account yields slowly drift lower. Note: 30-year mortgages follow 10-year bonds more closely than the Fed rate directly.",
+      }}
+    />
+
+    <!-- Live Mobile-First Payment Impact Calculator -->
+    <section class="rounded-2xl border border-line bg-surface p-4 sm:p-6">
+      <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-muted">
+            Interactive Impact Tool
+          </p>
+          <h2 class="text-base sm:text-lg font-bold tracking-tight text-ink">
+            What Today's <span id="calc-rate-title" class="tabular">{m30Latest.toFixed(2)}%</span> Rate Means for Your Monthly Payment
+          </h2>
+        </div>
+        <div class="inline-flex rounded-xl border border-line bg-surface-subtle p-0.5 text-xs font-semibold">
+          <button type="button" id="calc-30y" class="rounded-lg bg-ink px-3 py-1.5 text-white cursor-pointer">
+            30-Yr ({m30Latest.toFixed(2)}%)
+          </button>
+          <button type="button" id="calc-15y" class="rounded-lg px-3 py-1.5 text-ink-muted cursor-pointer">
+            15-Yr ({m15Latest.toFixed(2)}%)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <label for="calc-price" class="text-ink-muted">Home Price</label>
+              <span id="calc-price-label" class="text-ink tabular">$500,000</span>
+            </div>
+            <input id="calc-price" type="range" min="150000" max="1500000" step="10000" value="500000" class="w-full accent-ink cursor-pointer" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <label for="calc-down" class="text-ink-muted">Down Payment</label>
+              <span id="calc-down-label" class="text-ink tabular">20% ($100,000)</span>
+            </div>
+            <input id="calc-down" type="range" min="3" max="50" step="1" value="20" class="w-full accent-ink cursor-pointer" />
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-line bg-surface-subtle p-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+            Estimated Monthly Principal &amp; Interest
+          </p>
+          <p id="calc-monthly" class="mt-1 text-3xl font-extrabold tabular text-ink">
+            {fmtCurrency(k.mortgage_30y.sample_monthly_400k)}/mo
+          </p>
+          <div class="mt-3 pt-3 border-t border-line grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <p class="text-ink-muted">Loan Amount</p>
+              <p id="calc-loan" class="font-bold text-ink tabular">$400,000</p>
+            </div>
+            <div>
+              <p class="text-ink-muted">If rates drop -1.0%</p>
+              <p id="calc-save" class="font-bold text-rh-green-text tabular">Saves ~$265/mo</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <RobinhoodChart
+        id="mtg-15y"
+        eyebrow="Freddie Mac PMMS · FRED Series MORTGAGE15US"
+        title="15-Year Fixed Mortgage Rate"
+        subtitle="Faster-payoff mortgage benchmark (lower rate, higher monthly payment)"
+        points={m.series.mortgage_15y}
+        unit="rate"
+        invertSentiment={true}
+        defaultRange="1Y"
+        eli5={{
+          summary: "A 15-year mortgage pays off your house in half the time of a 30-year loan, so banks usually give you a lower interest rate.",
+          whenUp: "Refinancing from a 30-year loan into a shorter 15-year loan becomes much less attractive because monthly payments get steep.",
+          whenDown: "Homeowners who can handle a slightly bigger monthly payment save tens or hundreds of thousands of dollars in lifetime interest.",
+        }}
+      />
+
+      <RobinhoodChart
+        id="mtg-spread"
+        eyebrow="Derived Benchmark · MORTGAGE30US minus DGS10"
+        title="Bank Mortgage Spread (30Y vs 10Y Treasury)"
+        subtitle="Extra percentage points lenders charge above the U.S. 10-Year Treasury bond"
+        points={m.series.mortgage_spread}
+        unit="rate"
+        invertSentiment={true}
+        defaultRange="3Y"
+        eli5={{
+          summary: "Banks price 30-year mortgages by taking the safe 10-Year U.S. Treasury yield and adding an extra cushion (the 'spread') to cover risk and operating costs. Historically, normal spreads sit around 1.5% to 1.8%.",
+          whenUp: "Lenders and bond investors are nervous about volatility—so mortgage rates stay unusually high even if Treasury yields stop climbing.",
+          whenDown: "Calmer markets and stronger bank competition shrink the lender cushion, letting mortgage rates fall even before the Fed cuts rates.",
+        }}
+      />
+    </div>
+  </div>
+
+  <!-- 50 States + DC Bank Mortgage Lending Volume (CFPB HMDA) -->
+  <section class="mt-9">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-3">
+      <div>
+        <h2 class="text-lg font-bold tracking-tight text-ink">
+          Bank Mortgage Originations by State (CFPB HMDA)
+        </h2>
+        <p class="text-xs text-ink-muted">
+          Official federal Home Mortgage Disclosure Act (HMDA) originated loans across all 50 states &amp; DC
+        </p>
+      </div>
+      <input
+        id="hmda-search"
+        type="search"
+        placeholder="Filter state (e.g. Texas, CA, Florida)..."
+        class="w-full sm:w-64 rounded-xl border border-line bg-surface px-3 py-2 text-xs sm:text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-ink/15"
+      />
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5" id="hmda-grid">
+      {m.hmda_states.map((st) => {
+        const fullName = US_STATE_NAMES[st.state] || st.state;
+        return (
+          <div
+            class="hmda-card rounded-xl border border-line bg-surface p-3"
+            data-state={`${fullName} ${st.state}`.toLowerCase()}
+          >
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-bold text-ink truncate">{fullName}</span>
+              <span class="text-[10px] font-mono text-ink-muted">{st.state}</span>
+            </div>
+            <p class="mt-1.5 text-sm font-bold tabular text-ink">{fmtCurrency(st.avg_loan_amount)}</p>
+            <p class="text-[11px] text-ink-muted tabular">Avg loan · {fmtNum(st.originations)} loans</p>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <LegalDisclaimer sources={m.sources} syncedAt={m.synced_at} />
+
+  <script define:vars={{ m30Latest, m15Latest }}>
+    const priceEl = document.getElementById("calc-price");
+    const downEl = document.getElementById("calc-down");
+    const priceLbl = document.getElementById("calc-price-label");
+    const downLbl = document.getElementById("calc-down-label");
+    const monthlyEl = document.getElementById("calc-monthly");
+    const loanEl = document.getElementById("calc-loan");
+    const saveEl = document.getElementById("calc-save");
+    const rateTitleEl = document.getElementById("calc-rate-title");
+    const btn30 = document.getElementById("calc-30y");
+    const btn15 = document.getElementById("calc-15y");
+
+    let termYears = 30;
+    let ratePct = m30Latest;
+
+    const pmt = (principal, annualPct, yrs) => {
+      const r = annualPct / 100 / 12;
+      const n = yrs * 12;
+      if (r <= 0) return principal / n;
+      return (principal * (r * Math.pow(1 + r, n))) / (Math.pow(1 + r, n) - 1);
+    };
+
+    const recalc = () => {
+      const price = Number(priceEl?.value || 500000);
+      const downPct = Number(downEl?.value || 20);
+      const downAmt = Math.round(price * (downPct / 100));
+      const loan = Math.max(0, price - downAmt);
+      const currPmt = pmt(loan, ratePct, termYears);
+      const lowerPmt = pmt(loan, Math.max(0.5, ratePct - 1), termYears);
+      const savings = Math.max(0, currPmt - lowerPmt);
+
+      if (priceLbl) priceLbl.textContent = `$${price.toLocaleString("en-US")}`;
+      if (downLbl) downLbl.textContent = `${downPct}% ($${downAmt.toLocaleString("en-US")})`;
+      if (loanEl) loanEl.textContent = `$${loan.toLocaleString("en-US")}`;
+      if (monthlyEl) monthlyEl.textContent = `$${Math.round(currPmt).toLocaleString("en-US")}/mo`;
+      if (saveEl) saveEl.textContent = `Saves ~$${Math.round(savings).toLocaleString("en-US")}/mo`;
+      if (rateTitleEl) rateTitleEl.textContent = `${ratePct.toFixed(2)}%`;
+    };
+
+    btn30?.addEventListener("click", () => {
+      termYears = 30;
+      ratePct = m30Latest;
+      btn30.className = "rounded-lg bg-ink px-3 py-1.5 text-white cursor-pointer";
+      btn15.className = "rounded-lg px-3 py-1.5 text-ink-muted cursor-pointer";
+      recalc();
+    });
+    btn15?.addEventListener("click", () => {
+      termYears = 15;
+      ratePct = m15Latest;
+      btn15.className = "rounded-lg bg-ink px-3 py-1.5 text-white cursor-pointer";
+      btn30.className = "rounded-lg px-3 py-1.5 text-ink-muted cursor-pointer";
+      recalc();
+    });
+    priceEl?.addEventListener("input", recalc);
+    downEl?.addEventListener("input", recalc);
+    recalc();
+
+    const hmdaSearch = document.getElementById("hmda-search");
+    const hmdaCards = Array.from(document.querySelectorAll(".hmda-card"));
+    hmdaSearch?.addEventListener("input", () => {
+      const q = (hmdaSearch.value || "").trim().toLowerCase();
+      hmdaCards.forEach((el) => {
+        const txt = el.getAttribute("data-state") || "";
+        el.style.display = !q || txt.includes(q) ? "" : "none";
+      });
+    });
+  </script>
+</BaseLayout>

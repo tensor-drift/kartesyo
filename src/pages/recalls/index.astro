@@ -1,0 +1,208 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RobinhoodChart from "../../components/RobinhoodChart.astro";
+import LegalDisclaimer from "../../components/LegalDisclaimer.astro";
+import { getRecallsSummary, getRecallBrands, fmtNum, fmtShortDate } from "../../lib/data";
+
+const rec = getRecallsSummary();
+const { brands } = getRecallBrands();
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  name: "Kartesyo U.S. FDA & CPSC Recall Tracker",
+  description:
+    "Live public-domain archive of U.S. FDA food, drug, and medical device recalls plus CPSC consumer product safety recalls.",
+  url: "https://kartesyo.com/recalls/",
+  isAccessibleForFree: true,
+};
+---
+
+<BaseLayout
+  title="U.S. FDA & CPSC Recall Tracker (Food, Drugs, Consumer Products) | Kartesyo"
+  description="Browse live U.S. FDA Class I recalls, drug & food safety alerts, and CPSC consumer product recalls with 9-year interactive trend charts and brand safety timelines."
+  activeNav="recalls"
+  jsonLd={jsonLd}
+>
+  <header class="mb-5">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-muted">
+      Consumer Safety &amp; Enforcement Records
+    </p>
+    <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
+      FDA &amp; CPSC Recall Tracker
+    </h1>
+    <p class="mt-1.5 text-sm text-ink-muted max-w-2xl">
+      Real-time tracking of food, drug, medical device, and consumer product recalls sourced directly from openFDA and CPSC SaferProducts APIs.
+    </p>
+  </header>
+
+  <RobinhoodChart
+    id="recalls-monthly-fda"
+    eyebrow="U.S. FDA openFDA Enforcement Archive"
+    title="Monthly FDA Recalls Initiated (2018–2026)"
+    subtitle="Combined Food, Drug, and Medical Device enforcement actions per month"
+    points={rec.monthly_series}
+    unit="count"
+    unitLabel="recalls"
+    invertSentiment={true}
+    defaultRange="3Y"
+    eli5={{
+      summary: "Counts how many individual food, drug, and medical device recall actions were initiated under U.S. FDA oversight each month.",
+      whenUp: "A wave of recalls is underway (often triggered by multi-brand ingredient suppliers, undeclared allergens, or factory inspections)—worth checking your pantry and prescriptions.",
+      whenDown: "Fewer recall events were launched that month across FDA-regulated food and healthcare supply chains.",
+    }}
+  />
+
+  <!-- Summary Strip -->
+  <section class="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <div class="rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Food Archive</p>
+      <p class="mt-1 text-xl font-bold tabular text-ink">{fmtNum(rec.totals.fda_food_archive)}</p>
+    </div>
+    <div class="rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Drug Archive</p>
+      <p class="mt-1 text-xl font-bold tabular text-ink">{fmtNum(rec.totals.fda_drug_archive)}</p>
+    </div>
+    <div class="rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Device Archive</p>
+      <p class="mt-1 text-xl font-bold tabular text-ink">{fmtNum(rec.totals.fda_device_archive)}</p>
+    </div>
+    <div class="rounded-2xl border border-line bg-surface p-3.5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">CPSC (2024+)</p>
+      <p class="mt-1 text-xl font-bold tabular text-ink">{fmtNum(rec.totals.cpsc_since_2024)}</p>
+    </div>
+  </section>
+
+  <!-- Filterable Live Recall Stream -->
+  <section class="mt-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+      <div>
+        <h2 class="text-lg font-bold tracking-tight text-ink">Recent Recall Notices</h2>
+        <p class="text-xs text-ink-muted">Filter by severity, category, brand, or ingredient/hazard keyword</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+        <input
+          id="rec-search"
+          type="search"
+          placeholder="Search brand, product, allergen..."
+          class="w-full sm:w-64 rounded-xl border border-line bg-surface px-3 py-2 text-xs sm:text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-ink/15"
+        />
+        <div class="flex gap-1.5 overflow-x-auto pb-0.5">
+          <button type="button" data-rec-cat="ALL" class="rec-cat-btn shrink-0 rounded-xl bg-ink px-3 py-2 text-xs font-semibold text-white cursor-pointer">All</button>
+          <button type="button" data-rec-cat="CLASS1" class="rec-cat-btn shrink-0 rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-rh-red-text cursor-pointer">Class I</button>
+          <button type="button" data-rec-cat="Food" class="rec-cat-btn shrink-0 rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink-muted cursor-pointer">Food</button>
+          <button type="button" data-rec-cat="Drug" class="rec-cat-btn shrink-0 rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink-muted cursor-pointer">Drug</button>
+          <button type="button" data-rec-cat="Consumer Product" class="rec-cat-btn shrink-0 rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink-muted cursor-pointer">CPSC</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-line bg-surface divide-y divide-line overflow-hidden">
+      {rec.recent_recalls.map((r) => {
+        const isClass1 = r.classification.includes("Class I") && !r.classification.includes("Class II") && !r.classification.includes("Class III");
+        return (
+          <article
+            class="rec-row p-4 hover:bg-surface-subtle/60 transition-colors"
+            data-search={`${r.firm} ${r.product} ${r.reason} ${r.record_id}`.toLowerCase()}
+            data-cat={r.category}
+            data-class1={isClass1 ? "1" : "0"}
+          >
+            <div class="flex items-start justify-between gap-2">
+              <a href={`/recalls/brand/${r.firm_slug}/`} class="text-sm font-bold text-ink hover:underline">
+                {r.firm}
+              </a>
+              <span
+                class:list={[
+                  "shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold",
+                  isClass1 ? "bg-rh-red-soft text-rh-red-text" : "bg-surface-subtle border border-line text-ink-muted",
+                ]}
+              >
+                {r.classification}
+              </span>
+            </div>
+            <p class="mt-1 text-xs font-medium text-ink">{r.product}</p>
+            <p class="mt-1 text-xs text-ink-muted leading-relaxed">{r.reason}</p>
+            <div class="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-ink-muted tabular">
+              <span class="font-semibold text-ink">{r.source} · {r.category}</span>
+              <span>{fmtShortDate(r.date)}</span>
+              {r.state && <span>{r.state}</span>}
+              <span class="font-mono text-[10px]">{r.record_id}</span>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <p id="rec-empty" class="hidden mt-3 text-center text-xs text-ink-muted py-6">
+      No recall records match your filter.
+    </p>
+  </section>
+
+  <!-- Brand Recall Directory -->
+  <section class="mt-9">
+    <h2 class="text-lg font-bold tracking-tight text-ink mb-1">Brand Safety Histories</h2>
+    <p class="text-xs text-ink-muted mb-3">Click any firm for its official FDA/CPSC recall timeline</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+      {brands.slice(0, 36).map((b) => (
+        <a
+          href={`/recalls/brand/${b.slug}/`}
+          class="rounded-xl border border-line bg-surface p-3 flex items-center justify-between gap-2 hover:border-ink/30 transition-colors"
+        >
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-ink truncate">{b.name}</p>
+            <p class="text-[11px] text-ink-muted truncate">{b.categories.join(" · ")}</p>
+          </div>
+          <span
+            class:list={[
+              "shrink-0 rounded-lg px-2 py-0.5 text-[11px] font-bold tabular",
+              b.class_i_count > 0 ? "bg-rh-red-soft text-rh-red-text" : "bg-surface-subtle text-ink",
+            ]}
+          >
+            {b.recall_count} {b.recall_count === 1 ? "notice" : "notices"}
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <LegalDisclaimer sources={rec.sources} syncedAt={rec.synced_at} />
+
+  <script>
+    const qEl = document.getElementById("rec-search") as HTMLInputElement | null;
+    const catBtns = Array.from(document.querySelectorAll<HTMLButtonElement>(".rec-cat-btn"));
+    const rows = Array.from(document.querySelectorAll<HTMLElement>(".rec-row"));
+    const emptyEl = document.getElementById("rec-empty");
+
+    let activeCat = "ALL";
+    const filter = () => {
+      const q = (qEl?.value || "").trim().toLowerCase();
+      let shown = 0;
+      rows.forEach((row) => {
+        const txt = row.dataset.search || "";
+        const cat = row.dataset.cat || "";
+        const isC1 = row.dataset.class1 === "1";
+        const okQ = !q || txt.includes(q);
+        const okCat =
+          activeCat === "ALL" ||
+          (activeCat === "CLASS1" ? isC1 : cat === activeCat);
+        const vis = okQ && okCat;
+        row.style.display = vis ? "" : "none";
+        if (vis) shown++;
+      });
+      emptyEl?.classList.toggle("hidden", shown > 0);
+    };
+
+    qEl?.addEventListener("input", filter);
+    catBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.dataset.recCat || "ALL";
+        catBtns.forEach((b) => {
+          const act = b === btn;
+          b.className = act
+            ? "rec-cat-btn shrink-0 rounded-xl bg-ink px-3 py-2 text-xs font-semibold text-white cursor-pointer"
+            : "rec-cat-btn shrink-0 rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink-muted cursor-pointer";
+        });
+        filter();
+      });
+    });
+  </script>
+</BaseLayout>
