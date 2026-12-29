@@ -42,4 +42,7 @@ fi
 
 # Deploy static assets to Cloudflare Workers (kartesyo.com)
 npx wrangler deploy
+
+# Ping IndexNow so Bing / ChatGPT Search / AI crawlers re-index fresh daily numbers immediately
+python3 etl/ping_indexnow.py
 echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] Kartesyo daily publish complete!"

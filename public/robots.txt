@@ -1,4 +1,32 @@
+# Kartesyo (https://kartesyo.com)
+# Search engines and AI answer/retrieval agents are welcome to crawl and cite Kartesyo.
+# Machine-readable summaries: https://kartesyo.com/llms.txt and https://kartesyo.com/llms-full.txt
+
 User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://kartesyo.com/sitemap-index.xml

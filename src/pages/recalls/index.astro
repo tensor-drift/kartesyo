@@ -9,12 +9,29 @@ const { brands } = getRecallBrands();
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Dataset",
-  name: "Kartesyo U.S. FDA & CPSC Recall Tracker",
-  description:
-    "Live public-domain archive of U.S. FDA food, drug, and medical device recalls plus CPSC consumer product safety recalls.",
-  url: "https://kartesyo.com/recalls/",
-  isAccessibleForFree: true,
+  "@graph": [
+    {
+      "@type": "Dataset",
+      name: "Kartesyo U.S. FDA & CPSC Recall Tracker",
+      description:
+        "Live public-domain archive of U.S. FDA food, drug, and medical device recalls plus CPSC consumer product safety recalls.",
+      url: "https://kartesyo.com/recalls/",
+      isAccessibleForFree: true,
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What is an FDA Class I recall?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Class I is the U.S. FDA's highest risk tier: a situation in which there is a reasonable probability that use of or exposure to a recalled food, drug, or device will cause serious adverse health consequences or death (such as undeclared allergens or pathogen contamination).",
+          },
+        },
+      ],
+    },
+  ],
 };
 ---
 

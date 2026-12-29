@@ -19,12 +19,37 @@ const dgs10Latest = k.treasury_10y.latest.value;
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Dataset",
-  name: "Kartesyo U.S. Bank Mortgage Rates & Federal Reserve Interest Rate Tracker",
-  description:
-    "Live public-domain time series of U.S. 30-year and 15-year fixed mortgage rates (Freddie Mac via FRED), Federal Reserve target interest rate, 10-year Treasury yield, mortgage spread, and CFPB HMDA state originations.",
-  url: "https://kartesyo.com/mortgages/",
-  isAccessibleForFree: true,
+  "@graph": [
+    {
+      "@type": "Dataset",
+      name: "Kartesyo U.S. Bank Mortgage Rates & Federal Reserve Interest Rate Tracker",
+      description:
+        "Live public-domain time series of U.S. 30-year and 15-year fixed mortgage rates (Freddie Mac via FRED), Federal Reserve target interest rate, 10-year Treasury yield, mortgage spread, and CFPB HMDA state originations.",
+      url: "https://kartesyo.com/mortgages/",
+      isAccessibleForFree: true,
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What is the U.S. 30-Year Fixed Mortgage Rate and what happens when it goes up or down?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `As of ${k.mortgage_30y.latest.date}, the U.S. 30-year fixed mortgage average is ${m30Latest.toFixed(2)}%. When it goes up, monthly payments increase (~$250/mo per +1% on a $400,000 loan) and purchasing power shrinks. When it goes down, monthly payments drop and refinancing becomes attractive.`,
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How does the Federal Reserve target interest rate affect mortgage rates?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `The Federal Reserve upper target rate (${fedLatest.toFixed(2)}%) directly sets short-term overnight bank lending and affects credit cards, HELOCs, and savings yields. Long-term 30-year fixed mortgages track the 10-Year U.S. Treasury yield (${dgs10Latest.toFixed(2)}%) plus a bank mortgage spread (+${(m30Latest - dgs10Latest).toFixed(2)} percentage points).`,
+          },
+        },
+      ],
+    },
+  ],
 };
 ---
 

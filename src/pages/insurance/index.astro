@@ -23,13 +23,38 @@ const topCompanies = companies.slice(0, 30);
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Dataset",
-  name: "Kartesyo U.S. Auto, Home & Flood Insurance Rate Tracker",
-  description:
-    "Public-domain time series of U.S. Motor Vehicle Insurance CPI (BLS), Texas Department of Insurance home & auto rate filings, and OpenFEMA NFIP flood claims.",
-  url: "https://kartesyo.com/insurance/",
-  isAccessibleForFree: true,
-  license: "https://creativecommons.org/publicdomain/zero/1.0/",
+  "@graph": [
+    {
+      "@type": "Dataset",
+      name: "Kartesyo U.S. Auto, Home & Flood Insurance Rate Tracker",
+      description:
+        "Public-domain time series of U.S. Motor Vehicle Insurance CPI (BLS), Texas Department of Insurance home & auto rate filings, and OpenFEMA NFIP flood claims.",
+      url: "https://kartesyo.com/insurance/",
+      isAccessibleForFree: true,
+      license: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What is the U.S. Motor Vehicle Insurance CPI?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `Published monthly by the U.S. Bureau of Labor Statistics (series CUUR0000SETE), it measures nationwide car insurance price inflation. As of ${ins.bls_auto_cpi.latest?.label ?? "latest"}, the index is ${ins.bls_auto_cpi.latest?.value ?? "N/A"} (${fmtPct(ins.bls_auto_cpi.yoy_pct)} year-over-year).`,
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What do Texas Department of Insurance rate filings mean for policyholders?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Before changing base home or auto insurance prices in Texas, carriers file their planned percentage rate adjustment with TDI under an official SERFF ID. Rising filed hikes signal higher renewal bills over the following 3 to 6 months, while 0% or negative filings indicate flat or lower base rates.",
+          },
+        },
+      ],
+    },
+  ],
 };
 ---
 
