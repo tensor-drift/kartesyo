@@ -64,17 +64,27 @@ const defaultJsonLd = {
     </script>
 
     {gaId && (
-      <>
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-        <script is:inline define:vars={{ gaId }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag() {
-            dataLayer.push(arguments);
-          }
-          gtag("js", new Date());
-          gtag("config", gaId);
-        </script>
-      </>
+      <script is:inline define:vars={{ gaId }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        gtag("js", new Date());
+        gtag("config", gaId);
+        const loadGa = () => {
+          if (document.getElementById("krt-ga")) return;
+          const s = document.createElement("script");
+          s.id = "krt-ga";
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=" + gaId;
+          document.head.appendChild(s);
+        };
+        if ("requestIdleCallback" in window) {
+          window.addEventListener("load", () => requestIdleCallback(loadGa, { timeout: 2500 }), { once: true });
+        } else {
+          window.addEventListener("load", () => setTimeout(loadGa, 200), { once: true });
+        }
+      </script>
     )}
 
     <meta property="og:site_name" content="Kartesyo" />

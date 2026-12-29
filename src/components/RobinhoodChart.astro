@@ -157,12 +157,16 @@ const initPctStr =
 const upDotColor = invertSentiment ? "#FF5000" : "#00C805";
 const downDotColor = invertSentiment ? "#00C805" : "#FF5000";
 
+const compactPts = clean.map((p) =>
+  p.label && p.label !== p.date ? [p.date, p.value, p.label] : [p.date, p.value],
+);
+
 const chartPayload = JSON.stringify({
-  points: clean,
-  unit,
-  unitLabel,
-  invertSentiment,
-  defaultRange: initialRangeKey,
+  p: compactPts,
+  u: unit,
+  ul: unitLabel,
+  inv: invertSentiment ? 1 : 0,
+  dr: initialRangeKey,
 });
 ---
 
@@ -418,12 +422,19 @@ const chartPayload = JSON.stringify({
 
       const payloadEl = root.querySelector("script[data-rh-payload]");
       if (!payloadEl?.textContent) return;
-      const cfg = JSON.parse(payloadEl.textContent) as {
-        points: { date: string; label: string; value: number }[];
-        unit: "index" | "percent" | "rate" | "currency" | "count";
-        unitLabel: string;
-        invertSentiment: boolean;
-        defaultRange: string;
+      const rawCfg = JSON.parse(payloadEl.textContent) as {
+        p: ([string, number] | [string, number, string])[];
+        u: "index" | "percent" | "rate" | "currency" | "count";
+        ul: string;
+        inv: number;
+        dr: string;
+      };
+      const cfg = {
+        points: (rawCfg.p || []).map((t) => ({ date: t[0], value: t[1], label: t[2] ?? t[0] })),
+        unit: rawCfg.u,
+        unitLabel: rawCfg.ul || "",
+        invertSentiment: Boolean(rawCfg.inv),
+        defaultRange: rawCfg.dr,
       };
 
       const allPoints = cfg.points || [];

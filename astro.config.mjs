@@ -9,6 +9,9 @@ export default defineConfig({
   output: "static",
   compressHTML: true,
   trailingSlash: "always",
+  build: {
+    inlineStylesheets: "always",
+  },
   integrations: [
     sitemap({
       changefreq: "daily",
