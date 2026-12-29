@@ -297,11 +297,10 @@ const chartPayload = JSON.stringify({
         d={lineD}
         fill="none"
         stroke={strokeColor}
-        stroke-width="1.9"
+        stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
-        vector-effect="non-scaling-stroke"
-        pathLength="1"
+        pathLength="1000"
         class="rh-pen-line"
         data-rh-line
       />
@@ -397,7 +396,6 @@ const chartPayload = JSON.stringify({
     const H = 210;
     const PAD_X = 6;
     const PAD_Y = 16;
-    const MORPH_SAMPLES = 56;
     const RGB_GREEN: [number, number, number] = [0, 200, 5];
     const RGB_CORAL: [number, number, number] = [255, 80, 0];
     const RGB_NEUTRAL: [number, number, number] = [100, 116, 139];
@@ -500,16 +498,12 @@ const chartPayload = JSON.stringify({
         }));
       };
 
-      const resampleYs = (pts: { y: number }[]) => {
-        const out: number[] = [];
-        for (let i = 0; i < MORPH_SAMPLES; i++) {
-          const pos = (i / (MORPH_SAMPLES - 1)) * (pts.length - 1);
-          const lo = Math.floor(pos);
-          const hi = Math.min(pts.length - 1, Math.ceil(pos));
-          const t = pos - lo;
-          out.push(pts[lo].y * (1 - t) + pts[hi].y * t);
-        }
-        return out;
+      const sampleYAt = (pts: { y: number }[], normX: number) => {
+        const pos = normX * (pts.length - 1);
+        const lo = Math.floor(pos);
+        const hi = Math.min(pts.length - 1, Math.ceil(pos));
+        const t = pos - lo;
+        return pts[lo].y * (1 - t) + pts[hi].y * t;
       };
 
       const applyGeometry = (pts: { x: number; y: number }[]) => {
@@ -537,10 +531,15 @@ const chartPayload = JSON.stringify({
         if (dotBadge) dotBadge.style.background = stroke;
       };
 
+      // Cleanly strip pen-draw dasharray as soon as initial load finishes
+      lineEl?.addEventListener("animationend", () => {
+        lineEl.classList.remove("rh-pen-line");
+      }, { once: true });
+
       let activeRange = cfg.defaultRange || "1Y";
       let slice = allPoints;
       let coords: { x: number; y: number; p: (typeof allPoints)[number] }[] = [];
-      let currYs: number[] = [];
+      let currPts: { x: number; y: number }[] = [];
       let currRgb: [number, number, number] = RGB_GREEN;
       let currDiff = 0;
       let currPct = 0;
@@ -586,7 +585,6 @@ const chartPayload = JSON.stringify({
         activeRange = rangeKey;
         slice = getSliceForRange(rangeKey);
         const nextCoords = computeCoords(slice);
-        const nextYs = resampleYs(nextCoords);
         const first = slice[0];
         const last = slice[slice.length - 1];
         const targetDiff = last.value - first.value;
@@ -605,28 +603,35 @@ const chartPayload = JSON.stringify({
 
         coords = nextCoords;
 
-        if (!animate || REDUCED_MOTION || !currYs.length) {
+        if (!animate || REDUCED_MOTION || currPts.length < 2) {
           applyGeometry(nextCoords);
           applyStroke(targetColor.stroke);
           updateHeader(slice.length - 1, false);
-          currYs = nextYs;
+          currPts = nextCoords.map((c) => ({ x: c.x, y: c.y }));
           currRgb = [...targetColor.rgb];
           currDiff = targetDiff;
           currPct = targetPct;
           return;
         }
 
-        // Disable initial CSS pen-draw class before morphing so path isn't dashed
+        // Strip pen-draw dasharray immediately before morphing
         lineEl?.classList.remove("rh-pen-line");
         areaEl?.classList.remove("rh-pen-area");
 
-        const startYs = currYs.slice();
+        // Exact-Vertex Morph: subdivide the current curve to match nextCoords's exact vertex count M
+        // BEFORE frame 0 so new peaks/valleys grow smoothly from 0% -> 100% with ZERO end snap!
+        const M = nextCoords.length;
+        const startYs: number[] = [];
+        for (let i = 0; i < M; i++) {
+          startYs.push(sampleYAt(currPts, i / (M - 1)));
+        }
+
         const startRgb: [number, number, number] = [...currRgb];
         const startDiff = currDiff;
         const startPct = currPct;
         const label = RANGE_META[activeRange]?.label || "All tracked";
         const t0 = performance.now();
-        const dur = 380;
+        const dur = 420;
 
         if (valEl) valEl.textContent = fmtVal(last.value);
 
@@ -635,13 +640,10 @@ const chartPayload = JSON.stringify({
           const ease = 1 - Math.pow(1 - p, 3);
 
           const framePts: { x: number; y: number }[] = [];
-          const frameYs: number[] = [];
-          for (let i = 0; i < MORPH_SAMPLES; i++) {
-            const y = startYs[i] + (nextYs[i] - startYs[i]) * ease;
-            frameYs.push(y);
+          for (let i = 0; i < M; i++) {
             framePts.push({
-              x: PAD_X + (i / (MORPH_SAMPLES - 1)) * (W - PAD_X * 2),
-              y,
+              x: nextCoords[i].x,
+              y: startYs[i] + (nextCoords[i].y - startYs[i]) * ease,
             });
           }
 
@@ -660,17 +662,16 @@ const chartPayload = JSON.stringify({
             label
           );
 
-          currYs = frameYs;
+          currPts = framePts;
           currRgb = [r, g, b];
 
           if (p < 1) {
             rafId = requestAnimationFrame(step);
           } else {
-            // Snap to exact native data coordinates when morph completes
-            applyGeometry(nextCoords);
+            // Final frame already has exact nextCoords geometry -> zero jump!
             applyStroke(targetColor.stroke);
             updateHeader(slice.length - 1, false);
-            currYs = nextYs;
+            currPts = nextCoords.map((c) => ({ x: c.x, y: c.y }));
             currRgb = [...targetColor.rgb];
             currDiff = targetDiff;
             currPct = targetPct;
@@ -691,8 +692,8 @@ const chartPayload = JSON.stringify({
       const handlePointer = (clientX: number) => {
         if (!svg || !coords.length) return;
         cancelAnimationFrame(rafId);
-        // Ensure exact curve is shown if user interrupts morph mid-flight
         applyGeometry(coords);
+        currPts = coords.map((c) => ({ x: c.x, y: c.y }));
         const rect = svg.getBoundingClientRect();
         const rel = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
         const idx = Math.round(rel * (coords.length - 1));
@@ -727,7 +728,7 @@ const chartPayload = JSON.stringify({
       // Hydrate initial state WITHOUT resetting the CSS Pen Draw animation
       slice = getSliceForRange(activeRange);
       coords = computeCoords(slice);
-      currYs = resampleYs(coords);
+      currPts = coords.map((c) => ({ x: c.x, y: c.y }));
       const first = slice[0];
       const last = slice[slice.length - 1];
       currDiff = last.value - first.value;
