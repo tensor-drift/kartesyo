@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-30T13:00:15Z",
+  "synced_at": "2027-01-01T13:00:49Z",
   "brands": [
     {
       "slug": "once-upon-a-farm-pbc",
@@ -5382,6 +5382,310 @@
       ]
     },
     {
+      "slug": "amazon-com-services-llc-of-seattle-washington",
+      "name": "Amazon.com Services LLC, of Seattle, Washington",
+      "recall_count": 1,
+      "class_i_count": 0,
+      "latest_date": "2026-12-31",
+      "categories": [
+        "Consumer Product"
+      ],
+      "sources": [
+        "CPSC"
+      ],
+      "series": [
+        {
+          "date": "2026-12-01",
+          "label": "2026-12",
+          "value": 1
+        }
+      ],
+      "recalls": [
+        {
+          "source": "CPSC",
+          "category": "Consumer Product",
+          "record_id": "CPSC-27162",
+          "recall_number": "27162",
+          "firm": "Amazon.com Services LLC, of Seattle, Washington",
+          "firm_slug": "amazon-com-services-llc-of-seattle-washington",
+          "classification": "CPSC Safety Recall",
+          "status": "Active",
+          "date": "2026-12-31",
+          "state": "US",
+          "reason": "The clogs\u2019 strap rivets can detach, posing a risk of serious injury or death from a choking hazard.",
+          "product": "Amazon Essentials Unisex Kids\u2019 Garden Clogs",
+          "distribution": "Nationwide / Retail",
+          "url": "https://www.cpsc.gov/Recalls/2027/Amazon-Recalls-Amazon-Essentials-Unisex-Kids-Garden-Clogs-Due-to-Risk-of-Serious-Injury-or-Death-from-Choking-Hazard"
+        }
+      ]
+    },
+    {
+      "slug": "autex-direct",
+      "name": "Autex Direct",
+      "recall_count": 1,
+      "class_i_count": 0,
+      "latest_date": "2026-12-31",
+      "categories": [
+        "Consumer Product"
+      ],
+      "sources": [
+        "CPSC"
+      ],
+      "series": [
+        {
+          "date": "2026-12-01",
+          "label": "2026-12",
+          "value": 1
+        }
+      ],
+      "recalls": [
+        {
+          "source": "CPSC",
+          "category": "Consumer Product",
+          "record_id": "CPSC-27163",
+          "recall_number": "27163",
+          "firm": "Autex Direct",
+          "firm_slug": "autex-direct",
+          "classification": "CPSC Safety Recall",
+          "status": "Active",
+          "date": "2026-12-31",
+          "state": "US",
+          "reason": "The recalled bed rails violate the mandatory standard for adult portable bed rails because when the bed rails are attached to a bed, users can become entrapped within the bed rail or between the bed rail and the side of the mattress, posing a serious entrapment hazard and risk of death by asphyxiation. Also, the adult bed rails do not meet structural stabili",
+          "product": "Panta Adult Portable Bed Rails",
+          "distribution": "Nationwide / Retail",
+          "url": "https://www.cpsc.gov/Recalls/2027/Autex-Direct-Recalls-Panta-Adult-Bed-Rails-Due-to-Risk-of-Serious-Injury-or-Death-from-Entrapment-and-Asphyxiation-Violate-Mandatory-Standard-for-Adult-Portable-Bed-Rails"
+        }
+      ]
+    },
+    {
+      "slug": "yiwu-kurong-e-commerce-trading-co-ltd-of-china",
+      "name": "Yiwu KuRong E-Commerce Trading Co. Ltd., of China",
+      "recall_count": 1,
+      "class_i_count": 0,
+      "latest_date": "2026-12-31",
+      "categories": [
+        "Consumer Product"
+      ],
+      "sources": [
+        "CPSC"
+      ],
+      "series": [
+        {
+          "date": "2026-12-01",
+          "label": "2026-12",
+          "value": 1
+        }
+      ],
+      "recalls": [
+        {
+          "source": "CPSC",
+          "category": "Consumer Product",
+          "record_id": "CPSC-27165",
+          "recall_number": "27165",
+          "firm": "Yiwu KuRong E-Commerce Trading Co. Ltd., of China",
+          "firm_slug": "yiwu-kurong-e-commerce-trading-co-ltd-of-china",
+          "classification": "CPSC Safety Recall",
+          "status": "Active",
+          "date": "2026-12-31",
+          "state": "US",
+          "reason": "The suction cup in the recalled toys contains a regulated phthalate which violates the federal\u202fphthalates ban. Phthalates are toxic if ingested by young children and can cause adverse health effects.",
+          "product": "CHAOZI0 Undertale Flower Plush Toys",
+          "distribution": "Nationwide / Retail",
+          "url": "https://www.cpsc.gov/Recalls/2027/Dongguan-Shi-Baodun-Recalls-CHAOZI0-Undertale-Flower-Plush-Toys-Due-to-Risk-of-Serious-Injury-from-Phthalate-Exposure-Violate-Federal-Phthalates-Ban"
+        }
+      ]
+    },
+    {
+      "slug": "jimonda",
+      "name": "Jimonda",
+      "recall_count": 1,
+      "class_i_count": 0,
+      "latest_date": "2026-12-31",
+      "categories": [
+        "Consumer Product"
+      ],
+      "sources": [
+        "CPSC"
+      ],
+      "series": [
+        {
+          "date": "2026-12-01",
+          "label": "2026-12",
+          "value": 1
+        }
+      ],
+      "recalls": [
+        {
+          "source": "CPSC",
+          "category": "Consumer Product",
+          "record_id": "CPSC-27164",
+          "recall_number": "27164",
+          "firm": "Jimonda",
+          "firm_slug": "jimonda",
+          "classification": "CPSC Safety Recall",
+          "status": "Active",
+          "date": "2026-12-31",
+          "state": "US",
+          "reason": "The recalled pajama sets violate the mandatory safety standards for children\u2019s sleepwear, posing a risk of serious injury or death to children from burns.",
+          "product": "Jimonda Children\u2019s Pajama Sets",
+          "distribution": "Nationwide / Retail",
+          "url": "https://www.cpsc.gov/Recalls/2027/Jimonda-Recalls-Childrens-Pajama-Sets-Due-to-Risk-of-Serious-Injury-or-Death-from-Burn-Hazard-Violate-Mandatory-Standards-for-Childrens-Sleepwear"
+        }
+      ]
+    },
+    {
+      "slug": "jieyang-sanxuanyuan-trading-co-ltd-jieyangshisanxuanyuanshangmao",
+      "name": "Jieyang Sanxuanyuan Trading Co. Ltd. (Jieyangshisanxuanyuanshangmaoyouxiangongsi), dba Majabike, of China.",
+      "recall_count": 1,
+      "class_i_count": 0,
+      "latest_date": "2026-12-31",
+      "categories": [
+        "Consumer Product"
+      ],
+      "sources": [
+        "CPSC"
+      ],
+      "series": [
+        {
+          "date": "2026-12-01",
+          "label": "2026-12",
+          "value": 1
+        }
+      ],
+      "recalls": [
+        {
+          "source": "CPSC",
+          "category": "Consumer Product",
+          "record_id": "CPSC-27161",
+          "recall_number": "27161",
+          "firm": "Jieyang Sanxuanyuan Trading Co. Ltd. (Jieyangshisanxuanyuanshangmaoyouxiangongsi), dba Majabike, of China.",
+          "firm_slug": "jieyang-sanxuanyuan-trading-co-ltd-jieyangshisanxuanyuanshangmao",
+          "classification": "CPSC Safety Recall",
+          "status": "Active",
+          "date": "2026-12-31",
+          "state": "US",
+          "reason": "The recalled baby toy sets contain a pull string teething toy that violates the mandatory standard for toys because the silicone strings are narrower and longer than permitted. The silicone strings can reach the back of children\u2019s throats and become lodged, posing a risk of respiratory distress and deadly choking hazard.",
+          "product": "Majabike 7-in-1 Montessori Baby Teething Toy Sets, Model PX40",
+          "distribution": "Nationwide / Retail",
+          "url": "https://www.cpsc.gov/Recalls/2027/Majabike-Recalls-Montessori-Baby-Teething-Toy-Sets-Due-to-Risk-of-Serious-Injury-or-Death-from-Choking-Hazard-Violate-Mandatory-Standard-for-Toys"
+        }
+      ]
+    },
+    {
+      "slug": "pearhead-inc-of-brooklyn-new-york",
+      "name": "Pearhead, Inc., of Brooklyn, New York",
+      "recall_count": 1,
+      "class_i_count": 0,
+      "latest_date": "2026-12-31",
+      "categories": [
+        "Consumer Product"
+      ],
+      "sources": [
+        "CPSC"
+      ],
+      "series": [
+        {
+          "date": "2026-12-01",
+          "label": "2026-12",
+          "value": 1
+        }
+      ],
+      "recalls": [
+        {
+          "source": "CPSC",
+          "category": "Consumer Product",
+          "record_id": "CPSC-27159",
+          "recall_number": "27159",
+          "firm": "Pearhead, Inc., of Brooklyn, New York",
+          "firm_slug": "pearhead-inc-of-brooklyn-new-york",
+          "classification": "CPSC Safety Recall",
+          "status": "Active",
+          "date": "2026-12-31",
+          "state": "US",
+          "reason": "The white pom-pom attached to the hat of the teethers can detach, posing a risk of serious injury or death from a choking hazard to infants and young children.",
+          "product": "Pearhead Reindeer and Santa Plush Teether Toys",
+          "distribution": "Nationwide / Retail",
+          "url": "https://www.cpsc.gov/Recalls/2027/Pearhead-Recalls-Christmas-Themed-Teething-Toys-Due-to-Risk-of-Serious-Injury-or-Death-from-Choking-Hazard"
+        }
+      ]
+    },
+    {
+      "slug": "zhongshan-yungu-daily-products-co-ltd-of-china",
+      "name": "Zhongshan Yungu Daily Products Co., Ltd., of China",
+      "recall_count": 1,
+      "class_i_count": 0,
+      "latest_date": "2026-12-31",
+      "categories": [
+        "Consumer Product"
+      ],
+      "sources": [
+        "CPSC"
+      ],
+      "series": [
+        {
+          "date": "2026-12-01",
+          "label": "2026-12",
+          "value": 1
+        }
+      ],
+      "recalls": [
+        {
+          "source": "CPSC",
+          "category": "Consumer Product",
+          "record_id": "CPSC-27167",
+          "recall_number": "27167",
+          "firm": "Zhongshan Yungu Daily Products Co., Ltd., of China",
+          "firm_slug": "zhongshan-yungu-daily-products-co-ltd-of-china",
+          "classification": "CPSC Safety Recall",
+          "status": "Active",
+          "date": "2026-12-31",
+          "state": "US",
+          "reason": "The recalled bed rails violate the mandatory standard for adult portable bed rails because when the bed rails are attached to a bed, users can become entrapped within the bed rail or between the bed rail and the side of the mattress, posing a serious entrapment hazard and risk of death by asphyxiation. \u202fIn addition, the bed rails do not bear the required haz",
+          "product": "Siebenschl\u00e4fer Adult Portable Bed Rails, model HC033",
+          "distribution": "Nationwide / Retail",
+          "url": "https://www.cpsc.gov/Recalls/2027/Sailer-Tech-Recalls-Siebenschlafer-Adult-Portable-Bed-Rails-Due-to-Risk-of-Serious-Injury-or-Death-from-Entrapment-and-Asphyxiation-Violate-Mandatory-Standard-for-Adult-Portable-Bed-Rails"
+        }
+      ]
+    },
+    {
+      "slug": "sanven-technology",
+      "name": "Sanven Technology",
+      "recall_count": 1,
+      "class_i_count": 0,
+      "latest_date": "2026-12-31",
+      "categories": [
+        "Consumer Product"
+      ],
+      "sources": [
+        "CPSC"
+      ],
+      "series": [
+        {
+          "date": "2026-12-01",
+          "label": "2026-12",
+          "value": 1
+        }
+      ],
+      "recalls": [
+        {
+          "source": "CPSC",
+          "category": "Consumer Product",
+          "record_id": "CPSC-27166",
+          "recall_number": "27166",
+          "firm": "Sanven Technology",
+          "firm_slug": "sanven-technology",
+          "classification": "CPSC Safety Recall",
+          "status": "Active",
+          "date": "2026-12-31",
+          "state": "US",
+          "reason": "The recalled toys contain levels of lead that exceed the standard set in the federal lead\u202fpaint ban. Lead is toxic if ingested by young children and can cause adverse health issues.",
+          "product": "Vevor Kid\u2019s Wiggle Car Ride-on Toys",
+          "distribution": "Nationwide / Retail",
+          "url": "https://www.cpsc.gov/Recalls/2027/Sanven-Technology-Recalls-Vevor-Childrens-Ride-on-Toys-Due-to-Risk-of-Serious-Injury-from-Lead-Poisoning-Violate-Federal-Lead-Paint-Ban"
+        }
+      ]
+    },
+    {
       "slug": "american-play",
       "name": "American Play",
       "recall_count": 1,
@@ -5606,310 +5910,6 @@
           "product": "CLAM Rechargeable Hand Warmers",
           "distribution": "Nationwide / Retail",
           "url": "https://www.cpsc.gov/Recalls/2027/CLAM-Outdoors-Recalls-Rechargeable-Hand-Warmers-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-and-Burn-Hazards"
-        }
-      ]
-    },
-    {
-      "slug": "compocloset-ltd-of-the-united-kingdom",
-      "name": "CompoCloset Ltd., of the United Kingdom",
-      "recall_count": 1,
-      "class_i_count": 0,
-      "latest_date": "2026-12-17",
-      "categories": [
-        "Consumer Product"
-      ],
-      "sources": [
-        "CPSC"
-      ],
-      "series": [
-        {
-          "date": "2026-12-01",
-          "label": "2026-12",
-          "value": 1
-        }
-      ],
-      "recalls": [
-        {
-          "source": "CPSC",
-          "category": "Consumer Product",
-          "record_id": "CPSC-27142",
-          "recall_number": "27142",
-          "firm": "CompoCloset Ltd., of the United Kingdom",
-          "firm_slug": "compocloset-ltd-of-the-united-kingdom",
-          "classification": "CPSC Safety Recall",
-          "status": "Active",
-          "date": "2026-12-17",
-          "state": "US",
-          "reason": "The lithium-ion batteries in the recalled S1 Dry Flush Sealing Toilets and S1 Adapter Kits do not prevent charging below zero degrees Celsius (32 degrees Fahrenheit), which can cause battery damage, an internal short circuit and a thermal event, posing a risk of serious injury or death from a fire hazard.",
-          "product": "S1 Dry Flush Sealing Toilets and S1 Adapter Kits",
-          "distribution": "Nationwide / Retail",
-          "url": "https://www.cpsc.gov/Recalls/2027/CompoCloset-Recalls-Dry-Flush-Toilets-and-Adapter-Kits-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-Hazard"
-        }
-      ]
-    },
-    {
-      "slug": "forney-industries-of-fort-collins-colorado",
-      "name": "Forney Industries, of Fort Collins, Colorado",
-      "recall_count": 1,
-      "class_i_count": 0,
-      "latest_date": "2026-12-17",
-      "categories": [
-        "Consumer Product"
-      ],
-      "sources": [
-        "CPSC"
-      ],
-      "series": [
-        {
-          "date": "2026-12-01",
-          "label": "2026-12",
-          "value": 1
-        }
-      ],
-      "recalls": [
-        {
-          "source": "CPSC",
-          "category": "Consumer Product",
-          "record_id": "CPSC-27143",
-          "recall_number": "27143",
-          "firm": "Forney Industries, of Fort Collins, Colorado",
-          "firm_slug": "forney-industries-of-fort-collins-colorado",
-          "classification": "CPSC Safety Recall",
-          "status": "Active",
-          "date": "2026-12-17",
-          "state": "US",
-          "reason": "The recalled pressure washer hose\u2019s fittings can leak cold or hot water or forcibly separate from the hose when pressurized, posing risk of serious injury from impact and burn hazards.",
-          "product": "Forney Pressure Washer Hose, Premium Grade, 3/8 inch x 50 ft hose",
-          "distribution": "Nationwide / Retail",
-          "url": "https://www.cpsc.gov/Recalls/2027/Forney-Recalls-Pressure-Washer-Hoses-Due-to-Risk-of-Serious-Injury-from-Impact-and-Burn-Hazards"
-        }
-      ]
-    },
-    {
-      "slug": "guangdonghuanqiulihuakejijingsi-guangdong-global-lihua-technolog",
-      "name": "Guangdonghuanqiulihuakejijingsi (Guangdong Global Lihua Technology Group Co., Ltd.), of China",
-      "recall_count": 1,
-      "class_i_count": 0,
-      "latest_date": "2026-12-17",
-      "categories": [
-        "Consumer Product"
-      ],
-      "sources": [
-        "CPSC"
-      ],
-      "series": [
-        {
-          "date": "2026-12-01",
-          "label": "2026-12",
-          "value": 1
-        }
-      ],
-      "recalls": [
-        {
-          "source": "CPSC",
-          "category": "Consumer Product",
-          "record_id": "CPSC-27144",
-          "recall_number": "27144",
-          "firm": "Guangdonghuanqiulihuakejijingsi (Guangdong Global Lihua Technology Group Co., Ltd.), of China",
-          "firm_slug": "guangdonghuanqiulihuakejijingsi-guangdong-global-lihua-technolog",
-          "classification": "CPSC Safety Recall",
-          "status": "Active",
-          "date": "2026-12-17",
-          "state": "US",
-          "reason": "The recalled youth ATVs violate the federal mandatory ATV safety standard posing a risk of serious injury or death. The youth ATVs fail to meet mechanical suspension requirements, and are missing brake lights, reducing visibility of the youth ATVs to other vehicles, all posing a deadly crash hazard.  \n\n\nAdditionally, the youth ATVs lack a mandated CPSC-appro",
-          "product": "Anrli Youth All-Terrain Vehicles (ATVs)",
-          "distribution": "Nationwide / Retail",
-          "url": "https://www.cpsc.gov/Recalls/2027/Guangdong-Global-Lihua-Technology-Group-Recalls-Anrli-Youth-All-Terrain-Vehicles-ATVs-Due-to-Risk-of-Serious-Injury-or-Death-from-Crash-Hazard-Violate-Mandatory-Standard-for-ATVs"
-        }
-      ]
-    },
-    {
-      "slug": "igarden-international-inc-of-casper-wyoming",
-      "name": "iGarden International Inc., of Casper, Wyoming",
-      "recall_count": 1,
-      "class_i_count": 0,
-      "latest_date": "2026-12-17",
-      "categories": [
-        "Consumer Product"
-      ],
-      "sources": [
-        "CPSC"
-      ],
-      "series": [
-        {
-          "date": "2026-12-01",
-          "label": "2026-12",
-          "value": 1
-        }
-      ],
-      "recalls": [
-        {
-          "source": "CPSC",
-          "category": "Consumer Product",
-          "record_id": "CPSC-27152",
-          "recall_number": "27152",
-          "firm": "iGarden International Inc., of Casper, Wyoming",
-          "firm_slug": "igarden-international-inc-of-casper-wyoming",
-          "classification": "CPSC Safety Recall",
-          "status": "Active",
-          "date": "2026-12-17",
-          "state": "US",
-          "reason": "The swim jets violate the entrapment protection standards of the Virginia Graeme Baker Pool and Spa Safety Act (VGBA), posing an entrapment hazard to swimmers and bathers. The swim jets also do not bear the required product markings, statements regarding the service life of the swim jets, and do not include installation and maintenance instructions.",
-          "product": "iGarden P-Series Swim Jets",
-          "distribution": "Nationwide / Retail",
-          "url": "https://www.cpsc.gov/Recalls/2027/iGarden-Recalls-Swim-Jets-Due-to-Entrapment-and-Drowning-Hazards-Violate-Virginia-Graeme-Baker-Pool-Spa-Safety-Act"
-        }
-      ]
-    },
-    {
-      "slug": "guangzhou-lichengbei-battery-technology-co-ltd-dba-licb-of-china",
-      "name": "Guangzhou Lichengbei Battery Technology Co., Ltd., dba LiCB, of China",
-      "recall_count": 1,
-      "class_i_count": 0,
-      "latest_date": "2026-12-17",
-      "categories": [
-        "Consumer Product"
-      ],
-      "sources": [
-        "CPSC"
-      ],
-      "series": [
-        {
-          "date": "2026-12-01",
-          "label": "2026-12",
-          "value": 1
-        }
-      ],
-      "recalls": [
-        {
-          "source": "CPSC",
-          "category": "Consumer Product",
-          "record_id": "CPSC-27145",
-          "recall_number": "27145",
-          "firm": "Guangzhou Lichengbei Battery Technology Co., Ltd., dba LiCB, of China",
-          "firm_slug": "guangzhou-lichengbei-battery-technology-co-ltd-dba-licb-of-china",
-          "classification": "CPSC Safety Recall",
-          "status": "Active",
-          "date": "2026-12-17",
-          "state": "US",
-          "reason": "The lithium button cell and coin batteries are not in child-resistant packaging and do not bear the warning labels required under\u202fReese\u2019s Law.\u202fWhen button cell or coin batteries are swallowed, the ingested batteries can cause serious injuries, internal chemical burns, and death.",
-          "product": "LiCB Lithium CR1225 Button Cell and CR1632 Coin 3V Batteries",
-          "distribution": "Nationwide / Retail",
-          "url": "https://www.cpsc.gov/Recalls/2027/LiCB-Expands-Recall-of-Button-Cell-and-Coin-Batteries-Due-to-Risk-of-Serious-Injury-or-Death-from-Battery-Ingestion-Violate-Federal-Statute-for-Child-Resistant-Packaging-of-Button-Cell-and-Coin-Batteries"
-        }
-      ]
-    },
-    {
-      "slug": "shenzhenyixingchendianzishangwuyouxiangongsi-dba-nioiikit-of-chi",
-      "name": "Shenzhenyixingchendianzishangwuyouxiangongsi dba NIOIIKIT of China",
-      "recall_count": 1,
-      "class_i_count": 0,
-      "latest_date": "2026-12-17",
-      "categories": [
-        "Consumer Product"
-      ],
-      "sources": [
-        "CPSC"
-      ],
-      "series": [
-        {
-          "date": "2026-12-01",
-          "label": "2026-12",
-          "value": 1
-        }
-      ],
-      "recalls": [
-        {
-          "source": "CPSC",
-          "category": "Consumer Product",
-          "record_id": "CPSC-27146",
-          "recall_number": "27146",
-          "firm": "Shenzhenyixingchendianzishangwuyouxiangongsi dba NIOIIKIT of China",
-          "firm_slug": "shenzhenyixingchendianzishangwuyouxiangongsi-dba-nioiikit-of-chi",
-          "classification": "CPSC Safety Recall",
-          "status": "Active",
-          "date": "2026-12-17",
-          "state": "US",
-          "reason": "The chairs can collapse during use, posing a risk of serious injury or death from a fall.",
-          "product": "NIOIIKIT Rocking Chairs",
-          "distribution": "Nationwide / Retail",
-          "url": "https://www.cpsc.gov/Recalls/2027/NIOIIKIT-Recalls-Rocking-Chairs-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard"
-        }
-      ]
-    },
-    {
-      "slug": "preppy-goose",
-      "name": "Preppy Goose",
-      "recall_count": 1,
-      "class_i_count": 0,
-      "latest_date": "2026-12-17",
-      "categories": [
-        "Consumer Product"
-      ],
-      "sources": [
-        "CPSC"
-      ],
-      "series": [
-        {
-          "date": "2026-12-01",
-          "label": "2026-12",
-          "value": 1
-        }
-      ],
-      "recalls": [
-        {
-          "source": "CPSC",
-          "category": "Consumer Product",
-          "record_id": "CPSC-27147",
-          "recall_number": "27147",
-          "firm": "Preppy Goose",
-          "firm_slug": "preppy-goose",
-          "classification": "CPSC Safety Recall",
-          "status": "Active",
-          "date": "2026-12-17",
-          "state": "US",
-          "reason": "The recalled children\u2019s pajamas violate the mandatory flammability safety standard for children\u2019s sleepwear, posing a risk of serious burn injuries or death.",
-          "product": "Preppy Goose Children\u2019s Pajama Sets",
-          "distribution": "Nationwide / Retail",
-          "url": "https://www.cpsc.gov/Recalls/2027/Preppy-Goose-Recalls-Childrens-Pajama-Sets-Due-to-Risk-of-Serious-Injury-or-Death-from-Burn-Hazard-Violate-Mandatory-Standard-for-Childrens-Sleepwear"
-        }
-      ]
-    },
-    {
-      "slug": "propain-bicycles-north-america-of-vancouver-washington",
-      "name": "Propain Bicycles North America, of Vancouver, Washington",
-      "recall_count": 1,
-      "class_i_count": 0,
-      "latest_date": "2026-12-17",
-      "categories": [
-        "Consumer Product"
-      ],
-      "sources": [
-        "CPSC"
-      ],
-      "series": [
-        {
-          "date": "2026-12-01",
-          "label": "2026-12",
-          "value": 1
-        }
-      ],
-      "recalls": [
-        {
-          "source": "CPSC",
-          "category": "Consumer Product",
-          "record_id": "CPSC-27154",
-          "recall_number": "27154",
-          "firm": "Propain Bicycles North America, of Vancouver, Washington",
-          "firm_slug": "propain-bicycles-north-america-of-vancouver-washington",
-          "classification": "CPSC Safety Recall",
-          "status": "Active",
-          "date": "2026-12-17",
-          "state": "US",
-          "reason": "The recalled bicycles\u2019 frame can develop a hairline fracture near a weld, causing the head tube to separate, posing a risk of serious injury or death from a fall hazard.",
-          "product": "Propain Spindrift 5 AL Mountain Bicycles",
-          "distribution": "Nationwide / Retail",
-          "url": "https://www.cpsc.gov/Recalls/2027/Propain-Recalls-Spindrift-5-AL-Mountain-Bicycles-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard%E2%80%AF"
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-30T13:00:05Z",
+  "synced_at": "2027-01-01T13:00:06Z",
   "sources": [
     {
       "name": "Federal Reserve Bank of St. Louis (FRED \u2014 MORTGAGE30US, MORTGAGE15US, DFEDTARU, DGS10, MSPUS)",
@@ -17,45 +17,45 @@
   "kpis": {
     "mortgage_30y": {
       "latest": {
-        "date": "2026-12-24",
-        "label": "2026-12-24",
-        "value": 7.21
+        "date": "2026-12-31",
+        "label": "2026-12-31",
+        "value": 7.25
       },
-      "yoy_pts": 1.03,
-      "sample_monthly_400k": 2717.86
+      "yoy_pts": 1.1,
+      "sample_monthly_400k": 2728.71
     },
     "mortgage_15y": {
       "latest": {
-        "date": "2026-12-24",
-        "label": "2026-12-24",
-        "value": 6.59
+        "date": "2026-12-31",
+        "label": "2026-12-31",
+        "value": 6.63
       },
-      "yoy_pts": 1.09,
-      "sample_monthly_400k": 3504.25
+      "yoy_pts": 1.19,
+      "sample_monthly_400k": 3513.08
     },
     "fed_target_upper": {
       "latest": {
-        "date": "2026-12-29",
-        "label": "2026-12-29",
+        "date": "2026-12-31",
+        "label": "2026-12-31",
         "value": 4.25
       },
       "yoy_pts": 0.5
     },
     "treasury_10y": {
       "latest": {
-        "date": "2026-12-28",
-        "label": "2026-12-28",
-        "value": 5.04
+        "date": "2026-12-30",
+        "label": "2026-12-30",
+        "value": 5.06
       },
-      "yoy_pts": 0.9
+      "yoy_pts": 0.87
     },
     "mortgage_spread": {
       "latest": {
-        "date": "2026-12-24",
-        "label": "2026-12-24 (30Y 7.21% vs 10Y 5.04%)",
-        "value": 2.17
+        "date": "2026-12-31",
+        "label": "2026-12-31 (30Y 7.25% vs 10Y 5.06%)",
+        "value": 2.19
       },
-      "yoy_pts": 0.15
+      "yoy_pts": 0.18
     },
     "median_home_price": {
       "latest": {
@@ -3191,6 +3191,11 @@
         "date": "2026-12-24",
         "label": "2026-12-24",
         "value": 7.21
+      },
+      {
+        "date": "2026-12-31",
+        "label": "2026-12-31",
+        "value": 7.25
       }
     ],
     "mortgage_15y": [
@@ -6318,6 +6323,11 @@
         "date": "2026-12-24",
         "label": "2026-12-24",
         "value": 6.59
+      },
+      {
+        "date": "2026-12-31",
+        "label": "2026-12-31",
+        "value": 6.63
       }
     ],
     "fed_target_upper": [
@@ -9452,8 +9462,8 @@
         "value": 4.25
       },
       {
-        "date": "2026-12-29",
-        "label": "2026-12-29",
+        "date": "2026-12-31",
+        "label": "2026-12-31",
         "value": 4.25
       }
     ],
@@ -13606,9 +13616,9 @@
         "value": 5.04
       },
       {
-        "date": "2026-12-28",
-        "label": "2026-12-28",
-        "value": 5.04
+        "date": "2026-12-30",
+        "label": "2026-12-30",
+        "value": 5.06
       }
     ],
     "mortgage_spread": [
@@ -16736,6 +16746,11 @@
         "date": "2026-12-24",
         "label": "2026-12-24 (30Y 7.21% vs 10Y 5.04%)",
         "value": 2.17
+      },
+      {
+        "date": "2026-12-31",
+        "label": "2026-12-31 (30Y 7.25% vs 10Y 5.06%)",
+        "value": 2.19
       }
     ],
     "median_home_price": [

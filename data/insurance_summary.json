@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-30T13:00:08Z",
+  "synced_at": "2027-01-01T13:00:08Z",
   "sources": [
     {
       "name": "U.S. Bureau of Labor Statistics (CPI Series CUUR0000SETE)",
@@ -22,66 +22,6 @@
     },
     "yoy_pct": -3.57,
     "series": [
-      {
-        "date": "2017-01-01",
-        "label": "January 2017",
-        "value": 510.919
-      },
-      {
-        "date": "2017-02-01",
-        "label": "February 2017",
-        "value": 513.469
-      },
-      {
-        "date": "2017-03-01",
-        "label": "March 2017",
-        "value": 517.619
-      },
-      {
-        "date": "2017-04-01",
-        "label": "April 2017",
-        "value": 516.203
-      },
-      {
-        "date": "2017-05-01",
-        "label": "May 2017",
-        "value": 521.149
-      },
-      {
-        "date": "2017-06-01",
-        "label": "June 2017",
-        "value": 525.397
-      },
-      {
-        "date": "2017-07-01",
-        "label": "July 2017",
-        "value": 526.394
-      },
-      {
-        "date": "2017-08-01",
-        "label": "August 2017",
-        "value": 530.908
-      },
-      {
-        "date": "2017-09-01",
-        "label": "September 2017",
-        "value": 532.455
-      },
-      {
-        "date": "2017-10-01",
-        "label": "October 2017",
-        "value": 537.222
-      },
-      {
-        "date": "2017-11-01",
-        "label": "November 2017",
-        "value": 543.613
-      },
-      {
-        "date": "2017-12-01",
-        "label": "December 2017",
-        "value": 547.586
-      },
       {
         "date": "2018-01-01",
         "label": "January 2018",

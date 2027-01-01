@@ -1,10 +1,10 @@
-# Kartesyo Weekly Public-Data Brief (2026-12-30)
+# Kartesyo Weekly Public-Data Brief (2027-01-01)
 
 ## Mortgages & Federal Reserve Highlights (FRED)
-- **30-Year Fixed Mortgage (`MORTGAGE30US`)**: 7.21% (2026-12-24)
-- **15-Year Fixed Mortgage (`MORTGAGE15US`)**: 6.59% (2026-12-24)
-- **Federal Reserve Target Rate (`DFEDTARU`)**: 4.25% (2026-12-29)
-- **10-Year Treasury Yield (`DGS10`)**: 5.04% (2026-12-28)
+- **30-Year Fixed Mortgage (`MORTGAGE30US`)**: 7.25% (2026-12-31)
+- **15-Year Fixed Mortgage (`MORTGAGE15US`)**: 6.63% (2026-12-31)
+- **Federal Reserve Target Rate (`DFEDTARU`)**: 4.25% (2026-12-31)
+- **10-Year Treasury Yield (`DGS10`)**: 5.06% (2026-12-30)
 
 ## Insurance Highlights (Public-Domain Filings & BLS CPI)
 - **U.S. Auto Insurance CPI (`CUUR0000SETE`)**: 858.676 (November 2026), YoY change: -3.57%.
