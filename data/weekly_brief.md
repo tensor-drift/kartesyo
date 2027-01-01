@@ -3,7 +3,7 @@
 ## Mortgages & Federal Reserve Highlights (FRED)
 - **30-Year Fixed Mortgage (`MORTGAGE30US`)**: 7.25% (2026-12-31)
 - **15-Year Fixed Mortgage (`MORTGAGE15US`)**: 6.63% (2026-12-31)
-- **Federal Reserve Target Rate (`DFEDTARU`)**: 4.25% (2026-12-31)
+- **Federal Reserve Target Rate (`DFEDTARU`)**: 4.25% (2027-01-01)
 - **10-Year Treasury Yield (`DGS10`)**: 5.06% (2026-12-30)
 
 ## Insurance Highlights (Public-Domain Filings & BLS CPI)

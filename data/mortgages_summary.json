@@ -1,5 +1,5 @@
 {
-  "synced_at": "2027-01-01T13:00:06Z",
+  "synced_at": "2027-01-01T15:00:49Z",
   "sources": [
     {
       "name": "Federal Reserve Bank of St. Louis (FRED \u2014 MORTGAGE30US, MORTGAGE15US, DFEDTARU, DGS10, MSPUS)",
@@ -35,8 +35,8 @@
     },
     "fed_target_upper": {
       "latest": {
-        "date": "2026-12-31",
-        "label": "2026-12-31",
+        "date": "2027-01-01",
+        "label": "2027-01-01",
         "value": 4.25
       },
       "yoy_pts": 0.5
@@ -9462,8 +9462,8 @@
         "value": 4.25
       },
       {
-        "date": "2026-12-31",
-        "label": "2026-12-31",
+        "date": "2027-01-01",
+        "label": "2027-01-01",
         "value": 4.25
       }
     ],
